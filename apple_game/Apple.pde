@@ -81,7 +81,7 @@ void drawApple() {
 
     float distanceToCursor = dist(mouseX, mouseY, appleCenterX, appleCenterY);
     float lookAmount = constrain(distanceToCursor / (min(width, height) / 2.0), 0, 1);
-    float pupilOffset = 8 * lookAmount;
+    float pupilOffset = 8 * 2 * lookAmount;
     float pupilOffsetX = cos(appleEyeRotation) * pupilOffset;
     float pupilOffsetY = sin(appleEyeRotation) * pupilOffset;
     image(

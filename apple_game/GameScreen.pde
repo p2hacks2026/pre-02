@@ -3,7 +3,9 @@ final int GAME_APPLE_HEIGHT = 420;
 
 void drawGameScreen() {
   updateAppleReaction();
-  if (isFallPitAnimationPlaying) {
+  if (doorReactionStage != DOOR_REACTION_NONE) {
+    drawDoorReaction();
+  } else if (isFallPitAnimationPlaying) {
     drawFallPitAnimation();
   } else if (isVanishAnimationPlaying) {
     drawVanishAnimation();
@@ -11,11 +13,20 @@ void drawGameScreen() {
     drawApple();
   }
 
-  if (isGameInputLocked && !isFallPitAnimationPlaying && !isVanishAnimationPlaying) {
+  boolean canShowResetHint = isGameInputLocked
+    && !isFallPitAnimationPlaying
+    && !isVanishAnimationPlaying
+    && (doorReactionStage == DOOR_REACTION_NONE
+      || doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
+      || doorReactionStage == DOOR_REACTION_COMPLETE);
+  if (canShowResetHint) {
     pushStyle();
     textAlign(CENTER, CENTER);
     textSize(24);
     fill(35);
+    if (doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK || doorReactionStage == DOOR_REACTION_COMPLETE) {
+      text("Push more apple", width / 2.0, height * 0.82);
+    }
     text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
     popStyle();
   }

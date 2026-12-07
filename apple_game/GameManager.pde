@@ -28,6 +28,10 @@ void resetAppleReactionState() {
   vanishFrameIndex = 0;
   lastVanishFrameTime = 0;
   isVanishAnimationPlaying = false;
+  doorReactionStage = DOOR_REACTION_NONE;
+  doorReactionFrameIndex = 0;
+  lastDoorReactionFrameTime = 0;
+  doorReactionStageStartedAt = 0;
 }
 
 void resetGameState() {

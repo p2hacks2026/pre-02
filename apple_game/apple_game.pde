@@ -25,6 +25,8 @@ void draw() {
 void mousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN) {
+    handleAppleReactionMousePressed();
   }
 }
 

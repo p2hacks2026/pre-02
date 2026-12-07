@@ -24,8 +24,10 @@ float appleVisibleLeftRatio;
 float appleVisibleTopRatio;
 float appleVisibleRightRatio;
 float appleVisibleBottomRatio;
-final float APPLE_CROWN_SCALE = 0.7;
-final float APPLE_CROWN_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
+final float APPLE_CROWN_SCALE = 0.28;
+final float APPLE_CROWN_ROTATION_DEGREES = 40;
+final float APPLE_CROWN_CENTER_X = 534;
+final float APPLE_CROWN_CENTER_Y = 184;
 final float APPLE_BEARD_SCALE = 0.7;
 final float APPLE_BEARD_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
 final float APPLE_SMILE_SCALE = 1.0;
@@ -95,13 +97,17 @@ void drawApple() {
   image(baseImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
 
   if (appleHasCrown) {
+    pushMatrix();
+    translate(APPLE_CROWN_CENTER_X, APPLE_CROWN_CENTER_Y);
+    rotate(radians(APPLE_CROWN_ROTATION_DEGREES));
     image(
       crownOverlayImage,
-      appleCenterX,
-      appleCenterY - height * APPLE_CROWN_VERTICAL_OFFSET_RATIO,
+      0,
+      0,
       GAME_APPLE_WIDTH * APPLE_CROWN_SCALE,
       GAME_APPLE_HEIGHT * APPLE_CROWN_SCALE
     );
+    popMatrix();
   }
 
   if (appleHasBeard) {

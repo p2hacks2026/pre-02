@@ -11,6 +11,7 @@ PImage eyePupilImage;
 
 boolean appleIsAngry = false;
 boolean appleHasEyes = false;
+boolean appleHasStaticEyes = false;
 boolean appleHasCrown = false;
 boolean appleHasBeard = false;
 boolean appleHasSmile = false;
@@ -29,7 +30,8 @@ final float APPLE_BEARD_SCALE = 0.7;
 final float APPLE_BEARD_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
 final float APPLE_SMILE_SCALE = 1.0;
 final float APPLE_SMILE_CENTER_X = 405;
-final float APPLE_SMILE_CENTER_Y = 254;
+final float APPLE_SMILE_CENTER_Y = 294;
+final float APPLE_STATIC_EYES_VERTICAL_OFFSET = -10;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
@@ -124,6 +126,12 @@ void drawApple() {
 
   if (appleIsAngry) {
     image(angryOverlayImage, 520, 225, GAME_APPLE_WIDTH/3, GAME_APPLE_HEIGHT/3);
+  }
+
+  if (appleHasStaticEyes) {
+    float staticEyesCenterY = appleCenterY + APPLE_STATIC_EYES_VERTICAL_OFFSET;
+    image(eyeWhiteImage, appleCenterX, staticEyesCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
+    image(eyePupilImage, appleCenterX, staticEyesCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
   }
 
   if (appleHasEyes) {

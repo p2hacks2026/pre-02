@@ -20,6 +20,7 @@ void resetAppleReactionState() {
   appleIsAngry = false;
   appleColorImage = null;
   appleHasEyes = false;
+  appleHasStaticEyes = false;
   appleHasCrown = false;
   appleHasBeard = false;
   appleHasSmile = false;

@@ -35,6 +35,7 @@ void handleAppleReactionKey(char pressedKey) {
     appleHasBeard = true;
   } else if (reactionKey == 'S') {
     appleHasSmile = true;
+    appleHasStaticEyes = true;
   } else if (reactionKey == 'Y') {
     appleColorImage = yellowAppleImage;
   }

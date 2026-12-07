@@ -1,7 +1,10 @@
-void setup() {
-  size(800, 600);
-  resetApplePosition();
+public void settings() {
+  size(GAME_WIDTH, GAME_HEIGHT);
   smooth();
+}
+
+void setup() {
+  resetApplePosition();
   loadAppleAssets();
   loadAppleReactionAssets();
   setupTitleScreen();
@@ -24,47 +27,13 @@ void draw() {
 }
 
 void mousePressed() {
-  if (screenState == TITLE_SCREEN) {
-    handleTitleScreenMousePressed();
-  } else if (screenState == GAME_SCREEN) {
-    handleAppleReactionMousePressed();
-  }
+  handleGameMousePressed();
 }
 
 void keyPressed() {
-  if (screenState == GAME_SCREEN && isControlRPressed()) {
-    resetGameState();
-    return;
-  }
-
-  if (screenState != GAME_SCREEN) {
-    return;
-  }
-
-  if (isAppleMoveMode) {
-    setAppleMoveKeyState(key, true);
-    return;
-  }
-
-  if (isGameInputLocked) {
-    return;
-  }
-
-  if (Character.toUpperCase(key) == 'M') {
-    beginAppleMoveMode();
-    return;
-  }
-
-  handleAppleReactionKey(key);
+  handleGameKeyPressed();
 }
 
 void keyReleased() {
-  if (screenState == GAME_SCREEN && isAppleMoveMode) {
-    setAppleMoveKeyState(key, false);
-  }
-}
-
-boolean isControlRPressed() {
-  return keyEvent.isControlDown()
-    && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_R;
+  handleGameKeyReleased();
 }

@@ -1,0 +1,45 @@
+void handleGameMousePressed() {
+  if (screenState == TITLE_SCREEN) {
+    handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN) {
+    handleAppleReactionMousePressed();
+  }
+}
+
+void handleGameKeyPressed() {
+  if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetGameState();
+    return;
+  }
+
+  if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (isAppleMoveMode) {
+    setAppleMoveKeyState(key, true);
+    return;
+  }
+
+  if (isGameInputLocked) {
+    return;
+  }
+
+  if (Character.toUpperCase(key) == 'M') {
+    beginAppleMoveMode();
+    return;
+  }
+
+  handleAppleReactionKey(key);
+}
+
+void handleGameKeyReleased() {
+  if (screenState == GAME_SCREEN && isAppleMoveMode) {
+    setAppleMoveKeyState(key, false);
+  }
+}
+
+boolean isControlRPressed() {
+  return keyEvent.isControlDown()
+    && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_R;
+}

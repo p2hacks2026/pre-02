@@ -5,6 +5,31 @@ final int GAME_SCREEN = 3;
 
 int screenState = TITLE_SCREEN;
 int startAnimationStartedAt = 0;
+boolean isGameInputLocked = false;
+
+boolean beginGameAction() {
+  if (screenState != GAME_SCREEN || isGameInputLocked) {
+    return false;
+  }
+
+  isGameInputLocked = true;
+  return true;
+}
+
+void resetAppleReactionState() {
+  appleIsAngry = false;
+  appleIsBlue = false;
+  appleHasEyes = false;
+  appleEyeRotation = 0;
+  fallPitFrameIndex = 0;
+  lastFallPitFrameTime = 0;
+  isFallPitAnimationPlaying = false;
+}
+
+void resetGameState() {
+  resetAppleReactionState();
+  isGameInputLocked = false;
+}
 
 void beginTitleAppleZoom() {
   startAnimationStartedAt = millis();

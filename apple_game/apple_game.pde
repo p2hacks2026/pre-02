@@ -29,7 +29,19 @@ void mousePressed() {
 }
 
 void keyPressed() {
-  if (screenState == GAME_SCREEN) {
-    handleAppleReactionKey(key);
+  if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetGameState();
+    return;
   }
+
+  if (screenState != GAME_SCREEN || isGameInputLocked) {
+    return;
+  }
+
+  handleAppleReactionKey(key);
+}
+
+boolean isControlRPressed() {
+  return keyEvent.isControlDown()
+    && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_R;
 }

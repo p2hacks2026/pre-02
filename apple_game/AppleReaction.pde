@@ -13,13 +13,21 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D') {
+    return;
+  }
+  if (!beginGameAction()) {
+    return;
+  }
+
   if (reactionKey == 'A') {
     appleIsAngry = true;
   } else if (reactionKey == 'B') {
     appleIsBlue = true;
   } else if (reactionKey == 'E') {
     appleHasEyes = true;
-  } else if (reactionKey == 'D' && !isFallPitAnimationPlaying) {
+    appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
+  } else if (reactionKey == 'D') {
     fallPitFrameIndex = 0;
     lastFallPitFrameTime = millis();
     isFallPitAnimationPlaying = true;
@@ -27,7 +35,7 @@ void handleAppleReactionKey(char pressedKey) {
 }
 
 void updateAppleReaction() {
-  if (appleHasEyes) {
+  if (appleHasEyes && !isGameInputLocked) {
     appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
   }
 }
@@ -39,8 +47,7 @@ void drawFallPitAnimation() {
     lastFallPitFrameTime = millis();
     fallPitFrameIndex++;
     if (fallPitFrameIndex >= fallPitFrames.length) {
-      fallPitFrameIndex = 0;
-      isFallPitAnimationPlaying = false;
+      resetAppleReactionState();
     }
   }
 }

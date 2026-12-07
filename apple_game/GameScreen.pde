@@ -8,4 +8,13 @@ void drawGameScreen() {
   } else {
     drawApple();
   }
+
+  if (isGameInputLocked && !isFallPitAnimationPlaying) {
+    pushStyle();
+    textAlign(CENTER, CENTER);
+    textSize(24);
+    fill(35);
+    text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
+    popStyle();
+  }
 }

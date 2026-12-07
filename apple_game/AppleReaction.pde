@@ -33,6 +33,7 @@ void handleAppleReactionKey(char pressedKey) {
   } else if (reactionKey == 'K') {
     appleHasCrown = true;
     appleHasBeard = true;
+    appleHasStaticEyes = true;
   } else if (reactionKey == 'S') {
     appleHasSmile = true;
     appleHasStaticEyes = true;

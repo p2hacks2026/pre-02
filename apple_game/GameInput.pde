@@ -1,6 +1,8 @@
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
+    handleAppleJumpMousePressed();
   } else if (screenState == GAME_SCREEN) {
     handleAppleReactionMousePressed();
   }
@@ -16,6 +18,21 @@ void handleGameKeyPressed() {
     return;
   }
 
+  char pressedKey = Character.toUpperCase(key);
+  if (isAppleJumpWaiting) {
+    if (pressedKey == 'J') {
+      startAppleJumpAnimation();
+    }
+    return;
+  }
+
+  if (isDoorReactionWaiting()) {
+    if (pressedKey == 'O') {
+      handleDoorReactionKeyPressed();
+    }
+    return;
+  }
+
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, true);
     return;
@@ -25,7 +42,7 @@ void handleGameKeyPressed() {
     return;
   }
 
-  if (Character.toUpperCase(key) == 'M') {
+  if (pressedKey == 'M') {
     beginAppleMoveMode();
     return;
   }

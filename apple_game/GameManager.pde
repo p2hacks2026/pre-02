@@ -18,10 +18,14 @@ boolean beginGameAction() {
 
 void resetAppleReactionState() {
   appleIsAngry = false;
-  appleIsBlue = false;
+  appleColorImage = null;
   appleHasEyes = false;
+  appleHasCrown = false;
+  appleHasBeard = false;
+  appleHasSmile = false;
   appleIsVisible = true;
   appleEyeRotation = 0;
+  resetAppleJumpAnimation();
   resetFallPitAnimation();
   resetVanishAnimation();
   resetDoorReaction();

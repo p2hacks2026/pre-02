@@ -1,13 +1,21 @@
 PImage appleImage;
 PImage blueAppleImage;
+PImage greenAppleImage;
+PImage yellowAppleImage;
 PImage angryOverlayImage;
+PImage crownOverlayImage;
+PImage beardOverlayImage;
+PImage smileOverlayImage;
 PImage eyeWhiteImage;
 PImage eyePupilImage;
 
 boolean appleIsAngry = false;
-boolean appleIsBlue = false;
 boolean appleHasEyes = false;
+boolean appleHasCrown = false;
+boolean appleHasBeard = false;
+boolean appleHasSmile = false;
 boolean appleIsVisible = true;
+PImage appleColorImage;
 float appleEyeRotation = 0;
 float appleCenterX;
 float appleCenterY;
@@ -15,12 +23,24 @@ float appleVisibleLeftRatio;
 float appleVisibleTopRatio;
 float appleVisibleRightRatio;
 float appleVisibleBottomRatio;
+final float APPLE_CROWN_SCALE = 0.7;
+final float APPLE_CROWN_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
+final float APPLE_BEARD_SCALE = 0.7;
+final float APPLE_BEARD_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
+final float APPLE_SMILE_SCALE = 1.0;
+final float APPLE_SMILE_CENTER_X = 405;
+final float APPLE_SMILE_CENTER_Y = 254;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
   calculateAppleVisibleBounds();
   blueAppleImage = loadRequiredImage("apple_color/blue.PNG");
+  greenAppleImage = loadRequiredImage("apple_color/green.PNG");
+  yellowAppleImage = loadRequiredImage("apple_color/yellow.PNG");
   angryOverlayImage = loadRequiredImage("apple_face/angry.PNG");
+  crownOverlayImage = loadRequiredImage("apple_face/crown.PNG");
+  beardOverlayImage = loadRequiredImage("apple_face/beard.PNG");
+  smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
 }
@@ -69,8 +89,38 @@ void resetApplePosition() {
 }
 
 void drawApple() {
-  PImage baseImage = appleIsBlue ? blueAppleImage : appleImage;
+  PImage baseImage = appleColorImage == null ? appleImage : appleColorImage;
   image(baseImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
+
+  if (appleHasCrown) {
+    image(
+      crownOverlayImage,
+      appleCenterX,
+      appleCenterY - height * APPLE_CROWN_VERTICAL_OFFSET_RATIO,
+      GAME_APPLE_WIDTH * APPLE_CROWN_SCALE,
+      GAME_APPLE_HEIGHT * APPLE_CROWN_SCALE
+    );
+  }
+
+  if (appleHasBeard) {
+    image(
+      beardOverlayImage,
+      appleCenterX,
+      appleCenterY + height * APPLE_BEARD_VERTICAL_OFFSET_RATIO,
+      GAME_APPLE_WIDTH * APPLE_BEARD_SCALE,
+      GAME_APPLE_HEIGHT * APPLE_BEARD_SCALE
+    );
+  }
+
+  if (appleHasSmile) {
+    image(
+      smileOverlayImage,
+      APPLE_SMILE_CENTER_X,
+      APPLE_SMILE_CENTER_Y,
+      GAME_APPLE_WIDTH * APPLE_SMILE_SCALE,
+      GAME_APPLE_HEIGHT * APPLE_SMILE_SCALE
+    );
+  }
 
   if (appleIsAngry) {
     image(angryOverlayImage, 520, 225, GAME_APPLE_WIDTH/3, GAME_APPLE_HEIGHT/3);
@@ -92,4 +142,11 @@ void drawApple() {
       GAME_APPLE_HEIGHT
     );
   }
+}
+
+boolean isMouseOverApple() {
+  return mouseX >= appleCenterX - GAME_APPLE_WIDTH / 2.0
+    && mouseX <= appleCenterX + GAME_APPLE_WIDTH / 2.0
+    && mouseY >= appleCenterY - GAME_APPLE_HEIGHT / 2.0
+    && mouseY <= appleCenterY + GAME_APPLE_HEIGHT / 2.0;
 }

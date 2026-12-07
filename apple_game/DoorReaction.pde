@@ -35,19 +35,26 @@ void startDoorReaction() {
   lastDoorReactionFrameTime = millis();
 }
 
+boolean isDoorReactionWaiting() {
+  return doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
+    || doorReactionStage == DOOR_REACTION_COMPLETE;
+}
+
 void handleDoorReactionMousePressed() {
-  if (doorReactionStage != DOOR_REACTION_WAITING_FOR_CLICK && doorReactionStage != DOOR_REACTION_COMPLETE) {
+  if (!isDoorReactionWaiting() || !isMouseOverApple()) {
     return;
   }
 
-  float appleLeft = width / 2.0 - GAME_APPLE_WIDTH / 2.0;
-  float appleRight = width / 2.0 + GAME_APPLE_WIDTH / 2.0;
-  float appleTop = height / 2.0 - GAME_APPLE_HEIGHT / 2.0;
-  float appleBottom = height / 2.0 + GAME_APPLE_HEIGHT / 2.0;
-  if (mouseX < appleLeft || mouseX > appleRight || mouseY < appleTop || mouseY > appleBottom) {
-    return;
-  }
+  advanceDoorReaction();
+}
 
+void handleDoorReactionKeyPressed() {
+  if (isDoorReactionWaiting()) {
+    advanceDoorReaction();
+  }
+}
+
+void advanceDoorReaction() {
   doorReactionStage = doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
     ? DOOR_REACTION_BUG_OPENING
     : DOOR_REACTION_REOPENING;

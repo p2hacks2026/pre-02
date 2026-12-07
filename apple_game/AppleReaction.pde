@@ -6,7 +6,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'V' && reactionKey != 'O') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -16,7 +16,7 @@ void handleAppleReactionKey(char pressedKey) {
   if (reactionKey == 'A') {
     appleIsAngry = true;
   } else if (reactionKey == 'B') {
-    appleIsBlue = true;
+    appleColorImage = blueAppleImage;
   } else if (reactionKey == 'E') {
     appleHasEyes = true;
     appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
@@ -26,6 +26,17 @@ void handleAppleReactionKey(char pressedKey) {
     startVanishAnimation();
   } else if (reactionKey == 'O') {
     startDoorReaction();
+  } else if (reactionKey == 'G') {
+    appleColorImage = greenAppleImage;
+  } else if (reactionKey == 'J') {
+    startAppleJumpAnimation();
+  } else if (reactionKey == 'K') {
+    appleHasCrown = true;
+    appleHasBeard = true;
+  } else if (reactionKey == 'S') {
+    appleHasSmile = true;
+  } else if (reactionKey == 'Y') {
+    appleColorImage = yellowAppleImage;
   }
 }
 

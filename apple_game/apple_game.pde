@@ -7,6 +7,7 @@ void setup() {
 }
 
 void draw() {
+  println(mouseX + ", " + mouseY);
   background(255);
   imageMode(CENTER);
 

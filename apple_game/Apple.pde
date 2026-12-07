@@ -64,7 +64,7 @@ void drawApple() {
   image(baseImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
 
   if (appleIsAngry) {
-    image(angryOverlayImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
+    image(angryOverlayImage, 520, 225, GAME_APPLE_WIDTH/3, GAME_APPLE_HEIGHT/3);
   }
 
   if (appleHasEyes) {

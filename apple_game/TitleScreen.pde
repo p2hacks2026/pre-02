@@ -19,8 +19,8 @@ void setupTitleScreen() {
   float titleTextWidth = textWidth(TITLE_TEXT);
   titleTextX = (width - titleTextWidth - TITLE_APPLE_WIDTH) / 2;
   titleTextBaselineY = (height - textAscent() - textDescent()) / 2 + textAscent();
-  titleAppleX = titleTextX + titleTextWidth + TITLE_APPLE_WIDTH / 2;
-  titleAppleY = titleTextBaselineY - TITLE_APPLE_HEIGHT / 2 + 6;
+  titleAppleX = 580;
+  titleAppleY = 310;
 }
 
 void drawTitleScreen() {

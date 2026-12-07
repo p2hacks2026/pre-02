@@ -7,6 +7,7 @@ PImage eyePupilImage;
 boolean appleIsAngry = false;
 boolean appleIsBlue = false;
 boolean appleHasEyes = false;
+boolean appleIsVisible = true;
 float appleEyeRotation = 0;
 
 void loadAppleAssets() {

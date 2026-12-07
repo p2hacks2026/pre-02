@@ -20,10 +20,14 @@ void resetAppleReactionState() {
   appleIsAngry = false;
   appleIsBlue = false;
   appleHasEyes = false;
+  appleIsVisible = true;
   appleEyeRotation = 0;
   fallPitFrameIndex = 0;
   lastFallPitFrameTime = 0;
   isFallPitAnimationPlaying = false;
+  vanishFrameIndex = 0;
+  lastVanishFrameTime = 0;
+  isVanishAnimationPlaying = false;
 }
 
 void resetGameState() {

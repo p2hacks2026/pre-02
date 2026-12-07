@@ -5,11 +5,13 @@ void drawGameScreen() {
   updateAppleReaction();
   if (isFallPitAnimationPlaying) {
     drawFallPitAnimation();
-  } else {
+  } else if (isVanishAnimationPlaying) {
+    drawVanishAnimation();
+  } else if (appleIsVisible) {
     drawApple();
   }
 
-  if (isGameInputLocked && !isFallPitAnimationPlaying) {
+  if (isGameInputLocked && !isFallPitAnimationPlaying && !isVanishAnimationPlaying) {
     pushStyle();
     textAlign(CENTER, CENTER);
     textSize(24);

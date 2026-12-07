@@ -126,8 +126,8 @@ void drawDoorReaction() {
     getDoorReactionFrame(),
     width / 2.0,
     height / 2.0,
-    GAME_APPLE_WIDTH,
-    GAME_APPLE_WIDTH
+    530,
+    530
   );
 
   if (doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK || doorReactionStage == DOOR_REACTION_COMPLETE) {

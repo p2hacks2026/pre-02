@@ -1,8 +1,12 @@
 {
-  "mcpServers": {
+  "servers": {
     "notion": {
-      "url": "https://mcp.notion.com/mcp",
-      "type": "http"
+      "type": "http",
+      "url": "https://mcp.notion.com/mcp"
     }
+  },
+  "notion": {
+    "url": "https://mcp.notion.com/mcp",
+    "type": "http"
   }
 }

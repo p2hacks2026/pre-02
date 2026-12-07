@@ -8,8 +8,6 @@ boolean appleIsAngry = false;
 boolean appleIsBlue = false;
 boolean appleHasEyes = false;
 float appleEyeRotation = 0;
-float appleEyeCenterX;
-float appleEyeCenterY;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
@@ -17,7 +15,6 @@ void loadAppleAssets() {
   angryOverlayImage = loadRequiredImage("apple_face/angry.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
-  calculateAppleEyeCenter();
 }
 
 PImage loadRequiredImage(String assetPath) {
@@ -26,35 +23,6 @@ PImage loadRequiredImage(String assetPath) {
     throw new RuntimeException("画像を読み込めません: data/" + assetPath);
   }
   return loadedImage;
-}
-
-void calculateAppleEyeCenter() {
-  PImage[] eyeLayers = {eyeWhiteImage, eyePupilImage};
-  float totalAlpha = 0;
-  float weightedX = 0;
-  float weightedY = 0;
-
-  for (int layerIndex = 0; layerIndex < eyeLayers.length; layerIndex++) {
-    PImage eyeLayer = eyeLayers[layerIndex];
-    eyeLayer.loadPixels();
-    for (int y = 0; y < eyeLayer.height; y++) {
-      for (int x = 0; x < eyeLayer.width; x++) {
-        float pixelAlpha = alpha(eyeLayer.pixels[y * eyeLayer.width + x]) / 255.0;
-        if (pixelAlpha > 0) {
-          totalAlpha += pixelAlpha;
-          weightedX += (x + 0.5) * pixelAlpha;
-          weightedY += (y + 0.5) * pixelAlpha;
-        }
-      }
-    }
-  }
-
-  if (totalAlpha == 0) {
-    throw new RuntimeException("目の画像に表示可能な画素がありません");
-  }
-
-  appleEyeCenterX = weightedX / totalAlpha;
-  appleEyeCenterY = weightedY / totalAlpha;
 }
 
 void drawApple() {
@@ -68,17 +36,19 @@ void drawApple() {
   }
 
   if (appleHasEyes) {
-    float eyeCenterX = appleCenterX
-      + (appleEyeCenterX - appleImage.width / 2.0) * GAME_APPLE_WIDTH / appleImage.width;
-    float eyeCenterY = appleCenterY
-      + (appleEyeCenterY - appleImage.height / 2.0) * GAME_APPLE_HEIGHT / appleImage.height;
-
-    pushMatrix();
-    translate(eyeCenterX, eyeCenterY);
-    rotate(appleEyeRotation);
-    translate(-eyeCenterX, -eyeCenterY);
     image(eyeWhiteImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
-    image(eyePupilImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
-    popMatrix();
+
+    float distanceToCursor = dist(mouseX, mouseY, appleCenterX, appleCenterY);
+    float lookAmount = constrain(distanceToCursor / (min(width, height) / 2.0), 0, 1);
+    float pupilOffset = 8 * lookAmount;
+    float pupilOffsetX = cos(appleEyeRotation) * pupilOffset;
+    float pupilOffsetY = sin(appleEyeRotation) * pupilOffset;
+    image(
+      eyePupilImage,
+      appleCenterX + pupilOffsetX,
+      appleCenterY + pupilOffsetY,
+      GAME_APPLE_WIDTH,
+      GAME_APPLE_HEIGHT
+    );
   }
 }

@@ -35,7 +35,7 @@ void handleAppleReactionKey(char pressedKey) {
 }
 
 void updateAppleReaction() {
-  if (appleHasEyes && !isGameInputLocked) {
+  if (appleHasEyes) {
     appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
   }
 }

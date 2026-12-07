@@ -1,5 +1,6 @@
 void setup() {
   size(800, 600);
+  resetApplePosition();
   smooth();
   loadAppleAssets();
   loadAppleReactionAssets();
@@ -36,11 +37,31 @@ void keyPressed() {
     return;
   }
 
-  if (screenState != GAME_SCREEN || isGameInputLocked) {
+  if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (isAppleMoveMode) {
+    setAppleMoveKeyState(key, true);
+    return;
+  }
+
+  if (isGameInputLocked) {
+    return;
+  }
+
+  if (Character.toUpperCase(key) == 'M') {
+    beginAppleMoveMode();
     return;
   }
 
   handleAppleReactionKey(key);
+}
+
+void keyReleased() {
+  if (screenState == GAME_SCREEN && isAppleMoveMode) {
+    setAppleMoveKeyState(key, false);
+  }
 }
 
 boolean isControlRPressed() {

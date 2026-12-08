@@ -4,6 +4,7 @@ PImage greenAppleImage;
 PImage yellowAppleImage;
 PImage angryOverlayImage;
 PImage crownOverlayImage;
+PImage santaHatOverlayImage;
 PImage beardOverlayImage;
 PImage smileOverlayImage;
 PImage eyeWhiteImage;
@@ -13,6 +14,7 @@ boolean appleIsAngry = false;
 boolean appleHasEyes = false;
 boolean appleHasStaticEyes = false;
 boolean appleHasCrown = false;
+boolean appleHasSantaHat = false;
 boolean appleHasBeard = false;
 boolean appleHasSmile = false;
 boolean appleIsVisible = true;
@@ -28,6 +30,9 @@ final float APPLE_CROWN_SCALE = 0.28;
 final float APPLE_CROWN_ROTATION_DEGREES = 40;
 final float APPLE_CROWN_CENTER_X = 534;
 final float APPLE_CROWN_CENTER_Y = 184;
+final float APPLE_SANTA_HAT_SCALE = 0.5;
+final float APPLE_SANTA_HAT_CENTER_X_OFFSET = 21;
+final float APPLE_SANTA_HAT_CENTER_Y_OFFSET_RATIO = -0.46;
 final float APPLE_BEARD_SCALE = 0.7;
 final float APPLE_BEARD_VERTICAL_OFFSET_RATIO = 1.0 / 4.0;
 final float APPLE_SMILE_SCALE = 1.0;
@@ -43,6 +48,7 @@ void loadAppleAssets() {
   yellowAppleImage = loadRequiredImage("apple_color/yellow.PNG");
   angryOverlayImage = loadRequiredImage("apple_face/angry.PNG");
   crownOverlayImage = loadRequiredImage("apple_face/crown.PNG");
+  santaHatOverlayImage = loadRequiredImage("apple_face/santa_hat.PNG");
   beardOverlayImage = loadRequiredImage("apple_face/beard.PNG");
   smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
@@ -108,6 +114,16 @@ void drawApple() {
       GAME_APPLE_HEIGHT * APPLE_CROWN_SCALE
     );
     popMatrix();
+  }
+
+  if (appleHasSantaHat) {
+    image(
+      santaHatOverlayImage,
+      appleCenterX + APPLE_SANTA_HAT_CENTER_X_OFFSET,
+      appleCenterY + GAME_APPLE_HEIGHT * APPLE_SANTA_HAT_CENTER_Y_OFFSET_RATIO + 41,
+      GAME_APPLE_WIDTH * APPLE_SANTA_HAT_SCALE,
+      GAME_APPLE_HEIGHT * APPLE_SANTA_HAT_SCALE
+    );
   }
 
   if (appleHasBeard) {

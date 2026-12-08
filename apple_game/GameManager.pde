@@ -22,6 +22,7 @@ void resetAppleReactionState() {
   appleHasEyes = false;
   appleHasStaticEyes = false;
   appleHasCrown = false;
+  appleHasSantaHat = false;
   appleHasBeard = false;
   appleHasSmile = false;
   appleIsVisible = true;

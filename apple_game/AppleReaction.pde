@@ -7,7 +7,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -46,6 +46,8 @@ void handleAppleReactionKey(char pressedKey) {
     appleHasStaticEyes = true;
   } else if (reactionKey == 'W') {
     startWashAnimation();
+  } else if (reactionKey == 'X') {
+    appleHasSantaHat = true;
   } else if (reactionKey == 'Y') {
     appleColorImage = yellowAppleImage;
   }

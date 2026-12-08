@@ -5,6 +5,8 @@ void drawGameScreen() {
   updateAppleReaction();
   if (doorReactionStage != DOOR_REACTION_NONE) {
     drawDoorReaction();
+  } else if (isAppleFlyAnimationPlaying) {
+    drawAppleFlyAnimation();
   } else if (isFallPitAnimationPlaying) {
     drawFallPitAnimation();
   } else if (isVanishAnimationPlaying) {
@@ -25,6 +27,7 @@ void drawGameScreen() {
     && !isFallPitAnimationPlaying
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
+    && !isAppleFlyAnimationPlaying
     && !isAppleJumpPlaying
     && !isAppleRotationPlaying
     && (isAppleMoveMode

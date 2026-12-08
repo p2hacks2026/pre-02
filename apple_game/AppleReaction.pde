@@ -7,7 +7,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -23,6 +23,8 @@ void handleAppleReactionKey(char pressedKey) {
     appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
   } else if (reactionKey == 'D') {
     startFallPitAnimation();
+  } else if (reactionKey == 'F') {
+    startAppleFlyAnimation();
   } else if (reactionKey == 'V') {
     startVanishAnimation();
   } else if (reactionKey == 'O') {

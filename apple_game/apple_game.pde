@@ -7,6 +7,7 @@ void setup() {
   resetApplePosition();
   loadAppleAssets();
   loadAppleReactionAssets();
+  loadAppleFlyAssets();
   setupTitleScreen();
 }
 

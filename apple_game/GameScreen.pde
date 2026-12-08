@@ -13,6 +13,8 @@ void drawGameScreen() {
     drawWashAnimation();
   } else if (isAppleJumpPlaying) {
     drawAppleJumpAnimation();
+  } else if (isAppleRotationPlaying) {
+    drawAppleRotationAnimation();
   } else if (appleIsVisible) {
     drawApple();
   }
@@ -22,8 +24,10 @@ void drawGameScreen() {
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
     && !isAppleJumpPlaying
+    && !isAppleRotationPlaying
     && (isAppleMoveMode
       || isAppleJumpWaiting
+      || isAppleRotationWaiting
       || doorReactionStage == DOOR_REACTION_NONE
       || doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
       || doorReactionStage == DOOR_REACTION_COMPLETE);
@@ -32,7 +36,7 @@ void drawGameScreen() {
     textAlign(CENTER, CENTER);
     textSize(24);
     fill(35);
-    if (isAppleJumpWaiting || isDoorReactionWaiting()) {
+    if (isAppleJumpWaiting || isAppleRotationWaiting || isDoorReactionWaiting()) {
       text("Push more apple", width / 2.0, height * 0.82);
     }
     text("Ctrl+Rでリセット", width / 2.0, height * 0.875);

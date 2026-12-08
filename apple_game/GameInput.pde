@@ -3,6 +3,8 @@ void handleGameMousePressed() {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
     handleAppleJumpMousePressed();
+  } else if (screenState == GAME_SCREEN && isAppleRotationWaiting) {
+    handleAppleRotationMousePressed();
   } else if (screenState == GAME_SCREEN) {
     handleAppleReactionMousePressed();
   }
@@ -22,6 +24,13 @@ void handleGameKeyPressed() {
   if (isAppleJumpWaiting) {
     if (pressedKey == 'J') {
       startAppleJumpAnimation();
+    }
+    return;
+  }
+
+  if (isAppleRotationWaiting) {
+    if (pressedKey == 'T') {
+      startAppleRotationAnimation();
     }
     return;
   }

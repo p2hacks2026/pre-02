@@ -27,6 +27,7 @@ void resetAppleReactionState() {
   appleIsVisible = true;
   appleEyeRotation = 0;
   resetAppleJumpAnimation();
+  resetAppleRotationAnimation();
   resetFallPitAnimation();
   resetVanishAnimation();
   resetWashAnimation();

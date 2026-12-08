@@ -63,6 +63,7 @@ void advanceDoorReaction() {
 }
 
 void drawDoorReaction() {
+  drawApple();
   image(
     getDoorReactionFrame(),
     width / 2.0,

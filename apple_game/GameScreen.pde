@@ -15,6 +15,8 @@ void drawGameScreen() {
     drawAppleJumpAnimation();
   } else if (isAppleRotationPlaying) {
     drawAppleRotationAnimation();
+  } else if (isAppleShakePlaying) {
+    drawAppleShakeAnimation();
   } else if (appleIsVisible) {
     drawApple();
   }

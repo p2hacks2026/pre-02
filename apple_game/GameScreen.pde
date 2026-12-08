@@ -9,6 +9,8 @@ void drawGameScreen() {
     drawFallPitAnimation();
   } else if (isVanishAnimationPlaying) {
     drawVanishAnimation();
+  } else if (isWashAnimationPlaying) {
+    drawWashAnimation();
   } else if (isAppleJumpPlaying) {
     drawAppleJumpAnimation();
   } else if (appleIsVisible) {
@@ -18,6 +20,7 @@ void drawGameScreen() {
   boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode)
     && !isFallPitAnimationPlaying
     && !isVanishAnimationPlaying
+    && !isWashAnimationPlaying
     && !isAppleJumpPlaying
     && (isAppleMoveMode
       || isAppleJumpWaiting

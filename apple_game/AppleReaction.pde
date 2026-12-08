@@ -1,12 +1,13 @@
 void loadAppleReactionAssets() {
   loadFallPitAssets();
   loadVanishAssets();
+  loadWashAssets();
   loadDoorReactionAssets();
 }
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'W' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -37,6 +38,8 @@ void handleAppleReactionKey(char pressedKey) {
   } else if (reactionKey == 'S') {
     appleHasSmile = true;
     appleHasStaticEyes = true;
+  } else if (reactionKey == 'W') {
+    startWashAnimation();
   } else if (reactionKey == 'Y') {
     appleColorImage = yellowAppleImage;
   }

@@ -29,6 +29,7 @@ void resetAppleReactionState() {
   resetAppleJumpAnimation();
   resetFallPitAnimation();
   resetVanishAnimation();
+  resetWashAnimation();
   resetDoorReaction();
 }
 

@@ -31,6 +31,14 @@ void mousePressed() {
   handleGameMousePressed();
 }
 
+void mouseReleased() {
+  handleGameMouseReleased();
+}
+
+void mouseWheel(processing.event.MouseEvent event) {
+  handleGameMouseWheel(event);
+}
+
 void keyPressed() {
   handleGameKeyPressed();
 }

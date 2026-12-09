@@ -48,19 +48,32 @@ void updateAppleMoveMode() {
   moveX /= moveMagnitude;
   moveY /= moveMagnitude;
   float moveDistance = APPLE_MOVE_SPEED * elapsedSeconds;
-  float visibleLeftOffset = appleVisibleLeftRatio * GAME_APPLE_WIDTH;
-  float visibleRightOffset = appleVisibleRightRatio * GAME_APPLE_WIDTH;
-  float visibleTopOffset = appleVisibleTopRatio * GAME_APPLE_HEIGHT;
-  float visibleBottomOffset = appleVisibleBottomRatio * GAME_APPLE_HEIGHT;
+  float zoomScale = getAppleZoomScale();
+  float visibleLeftOffset = appleVisibleLeftRatio * GAME_APPLE_WIDTH * zoomScale;
+  float visibleRightOffset = appleVisibleRightRatio * GAME_APPLE_WIDTH * zoomScale;
+  float visibleTopOffset = appleVisibleTopRatio * GAME_APPLE_HEIGHT * zoomScale;
+  float visibleBottomOffset = appleVisibleBottomRatio * GAME_APPLE_HEIGHT * zoomScale;
+  float minX = -visibleLeftOffset;
+  float maxX = width - visibleRightOffset;
+  float minY = -visibleTopOffset;
+  float maxY = height - visibleBottomOffset;
+  if (minX > maxX) {
+    minX = width / 2.0;
+    maxX = minX;
+  }
+  if (minY > maxY) {
+    minY = height / 2.0;
+    maxY = minY;
+  }
   appleCenterX = constrain(
     appleCenterX + moveX * moveDistance,
-    -visibleLeftOffset,
-    width - visibleRightOffset
+    minX,
+    maxX
   );
   appleCenterY = constrain(
     appleCenterY + moveY * moveDistance,
-    -visibleTopOffset,
-    height - visibleBottomOffset
+    minY,
+    maxY
   );
 }
 

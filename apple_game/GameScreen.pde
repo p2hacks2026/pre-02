@@ -1,4 +1,7 @@
 void drawGameScreen() {
+  if (isAppleZoomMode) {
+    updateAppleZoomButtonHold();
+  }
   if (isAppleMoveMode) {
     updateAppleMoveMode();
   }
@@ -23,7 +26,7 @@ void drawGameScreen() {
     drawApple();
   }
 
-  boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode)
+  boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode || isAppleZoomMode)
     && !isFallPitAnimationPlaying
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
@@ -44,11 +47,17 @@ void drawGameScreen() {
     if (isAppleJumpWaiting || isAppleRotationWaiting || isDoorReactionWaiting()) {
       text("Push more apple", width / 2.0, height * 0.82);
     }
+    if (isAppleZoomMode) {
+      text("up_wheel：＋    down_wheel：ー", width / 2.0, height * 0.82);
+    }
     text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
     popStyle();
   }
 
   if (isAppleMoveMode) {
     drawAppleMovementControls();
+  }
+  if (isAppleZoomMode) {
+    drawAppleZoomControls();
   }
 }

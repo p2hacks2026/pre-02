@@ -1,6 +1,8 @@
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
+    handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
     handleAppleJumpMousePressed();
   } else if (screenState == GAME_SCREEN && isAppleRotationWaiting) {
@@ -21,6 +23,16 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
+  if (pressedKey == 'Z') {
+    toggleAppleZoomMode();
+    return;
+  }
+
+  if (isAppleZoomMode) {
+    handleAppleZoomKeyPressed(key);
+    return;
+  }
+
   if (isAppleJumpWaiting) {
     if (pressedKey == 'J') {
       startAppleJumpAnimation();
@@ -60,9 +72,20 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyReleased() {
+  if (isAppleZoomMode) {
+    handleAppleZoomKeyReleased(key);
+  }
   if (screenState == GAME_SCREEN && isAppleMoveMode) {
     setAppleMoveKeyState(key, false);
   }
+}
+
+void handleGameMouseReleased() {
+  handleAppleZoomMouseReleased();
+}
+
+void handleGameMouseWheel(processing.event.MouseEvent event) {
+  handleAppleZoomWheel(event);
 }
 
 boolean isControlRPressed() {

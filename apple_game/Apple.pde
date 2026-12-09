@@ -102,6 +102,11 @@ void resetApplePosition() {
 }
 
 void drawApple() {
+  pushMatrix();
+  translate(appleCenterX, appleCenterY);
+  scale(getAppleZoomScale());
+  translate(-appleCenterX, -appleCenterY);
+
   PImage baseImage = appleIsCut
     ? halfAppleImage
     : appleColorImage == null ? appleImage : appleColorImage;
@@ -184,11 +189,18 @@ void drawApple() {
       GAME_APPLE_HEIGHT
     );
   }
+
+  popMatrix();
 }
 
 boolean isMouseOverApple() {
-  return mouseX >= appleCenterX - GAME_APPLE_WIDTH / 2.0
-    && mouseX <= appleCenterX + GAME_APPLE_WIDTH / 2.0
-    && mouseY >= appleCenterY - GAME_APPLE_HEIGHT / 2.0
-    && mouseY <= appleCenterY + GAME_APPLE_HEIGHT / 2.0;
+  float appleScale = getAppleZoomScale() * (appleIsCut ? 1.32 : 1);
+  float appleWidth = GAME_APPLE_WIDTH * appleScale;
+  float appleHeight = GAME_APPLE_HEIGHT * appleScale;
+  float appleHitCenterX = appleCenterX + (appleIsCut ? 20 * getAppleZoomScale() : 0);
+  float appleHitCenterY = appleCenterY + (appleIsCut ? 8 * getAppleZoomScale() : 0);
+  return mouseX >= appleHitCenterX - appleWidth / 2.0
+    && mouseX <= appleHitCenterX + appleWidth / 2.0
+    && mouseY >= appleHitCenterY - appleHeight / 2.0
+    && mouseY <= appleHitCenterY + appleHeight / 2.0;
 }

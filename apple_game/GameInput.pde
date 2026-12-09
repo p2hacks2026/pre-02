@@ -1,6 +1,10 @@
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
+    startFallingApple();
+  } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
+    appleQuarterReverseVisible = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {
@@ -21,6 +25,10 @@ void handleGameKeyPressed() {
   }
 
   if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (hasSpawnedFallingApple && Character.toUpperCase(key) != 'I') {
     return;
   }
 
@@ -88,6 +96,11 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (pressedKey == 'Q') {
+    handleQuarterAppleKeyPressed();
+    return;
+  }
+
   if (isGameInputLocked) {
     return;
   }
@@ -101,10 +114,16 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (hasSpawnedFallingApple) {
+    return;
+  }
   handleAppleNameKeyTyped();
 }
 
 void handleGameKeyReleased() {
+  if (hasSpawnedFallingApple) {
+    return;
+  }
   if (isAppleZoomMode) {
     handleAppleZoomKeyReleased(key);
   }

@@ -1,5 +1,7 @@
 PImage appleImage;
 PImage halfAppleImage;
+PImage quarterAppleImage;
+PImage quarterAppleReverseImage;
 PImage rabbitAppleImage;
 PImage blueAppleImage;
 PImage greenAppleImage;
@@ -21,6 +23,8 @@ boolean appleHasBeard = false;
 boolean appleHasSmile = false;
 boolean appleIsVisible = true;
 boolean appleIsCut = false;
+boolean appleIsQuarter = false;
+boolean appleQuarterReverseVisible = false;
 boolean appleIsRabbit = false;
 PImage appleColorImage;
 float appleEyeRotation = 0;
@@ -48,6 +52,8 @@ final float APPLE_RABBIT_CENTER_X_OFFSET = 20;
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
   halfAppleImage = loadRequiredImage("cut_apple/half.PNG");
+  quarterAppleImage = loadRequiredImage("cut_apple/quarter_apple.PNG");
+  quarterAppleReverseImage = loadRequiredImage("cut_apple/quarter_apple_reverse.png");
   rabbitAppleImage = loadRequiredImage("apple_face/rabbit_apple.PNG");
   calculateAppleVisibleBounds();
   blueAppleImage = loadRequiredImage("apple_color/blue.PNG");
@@ -111,19 +117,32 @@ void drawApple() {
   scale(getAppleZoomScale());
   translate(-appleCenterX, -appleCenterY);
 
-  PImage baseImage = appleIsCut
-    ? halfAppleImage
-    : appleIsRabbit
-      ? rabbitAppleImage
-      : appleColorImage == null ? appleImage : appleColorImage;
-  float appleScale = appleIsCut ? 1.32 : 1.0;
-  image(
-    baseImage,
-    appleCenterX + (appleIsCut ? 20 : appleIsRabbit ? APPLE_RABBIT_CENTER_X_OFFSET : 0),
-    appleCenterY + (appleIsCut ? 8 : 0),
-    GAME_APPLE_WIDTH * appleScale,
-    GAME_APPLE_HEIGHT * appleScale
-  );
+  if (appleIsQuarter) {
+    PImage quarterImage = appleQuarterReverseVisible
+      ? quarterAppleReverseImage
+      : quarterAppleImage;
+    image(
+      quarterImage,
+      appleCenterX,
+      appleCenterY,
+      GAME_APPLE_WIDTH * 1.32,
+      GAME_APPLE_HEIGHT * 1.32
+    );
+  } else {
+    PImage baseImage = appleIsCut
+      ? halfAppleImage
+      : appleIsRabbit
+        ? rabbitAppleImage
+        : appleColorImage == null ? appleImage : appleColorImage;
+    float appleScale = appleIsCut ? 1.32 : 1.0;
+    image(
+      baseImage,
+      appleCenterX + (appleIsCut ? 20 : appleIsRabbit ? APPLE_RABBIT_CENTER_X_OFFSET : 0),
+      appleCenterY + (appleIsCut ? 8 : 0),
+      GAME_APPLE_WIDTH * appleScale,
+      GAME_APPLE_HEIGHT * appleScale
+    );
+  }
 
   if (appleHasCrown) {
     pushMatrix();

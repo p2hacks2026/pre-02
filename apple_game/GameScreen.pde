@@ -30,6 +30,7 @@ void drawGameScreen() {
   drawFallingApples();
 
   boolean canShowResetHint = (isGameInputLocked
+      || hasSpawnedFallingApple
       || isAppleMoveMode
       || isAppleZoomMode
       || isAppleNameMode)

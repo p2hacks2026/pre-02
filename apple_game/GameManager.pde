@@ -45,6 +45,7 @@ void resetGameState() {
   resetAppleMoveMode();
   resetAppleZoomMode();
   resetAppleNameMode();
+  resetFallingApples();
   isGameInputLocked = false;
 }
 

@@ -1,28 +1,77 @@
-final int MAX_FALLING_APPLES = 80;
+final int MAX_FALLING_APPLES = 50;
 final float FALLING_APPLE_SIZE = 90;
 boolean[] fallingAppleActive = new boolean[MAX_FALLING_APPLES];
 float[] fallingAppleX = new float[MAX_FALLING_APPLES];
 float[] fallingAppleY = new float[MAX_FALLING_APPLES];
 float[] fallingAppleAngle = new float[MAX_FALLING_APPLES];
 float[] fallingAppleSpeed = new float[MAX_FALLING_APPLES];
-float[] fallingAppleRotationSpeed = new float[MAX_FALLING_APPLES];
+float[] fallingAppleStartX = new float[MAX_FALLING_APPLES];
+float[] fallingAppleStartY = new float[MAX_FALLING_APPLES];
+float[] fallingAppleTargetX = new float[MAX_FALLING_APPLES];
+float[] fallingAppleTargetY = new float[MAX_FALLING_APPLES];
+float[] fallingAppleElapsed = new float[MAX_FALLING_APPLES];
+PImage[] fallingAppleImages = new PImage[MAX_FALLING_APPLES];
+long[] fallingAppleOrder = new long[MAX_FALLING_APPLES];
+long nextFallingAppleOrder = 1;
 int lastFallingAppleUpdateAt = 0;
+boolean hasSpawnedFallingApple = false;
 
 void startFallingApple() {
-  for (int i = 0; i < MAX_FALLING_APPLES; i++) {
-    if (fallingAppleActive[i]) {
-      continue;
-    }
+  appleIsVisible = false;
 
-    fallingAppleActive[i] = true;
-    fallingAppleX[i] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
-    fallingAppleY[i] = -FALLING_APPLE_SIZE / 2;
-    fallingAppleAngle[i] = random(TWO_PI);
-    fallingAppleSpeed[i] = random(180, 320);
-    fallingAppleRotationSpeed[i] = random(-2, 2);
-    lastFallingAppleUpdateAt = millis();
-    return;
+  int spawnIndex = -1;
+  for (int i = 0; i < MAX_FALLING_APPLES; i++) {
+    if (!fallingAppleActive[i]) {
+      spawnIndex = i;
+      break;
+    }
+    if (spawnIndex == -1 || fallingAppleOrder[i] < fallingAppleOrder[spawnIndex]) {
+      spawnIndex = i;
+    }
   }
+
+  fallingAppleActive[spawnIndex] = true;
+  fallingAppleOrder[spawnIndex] = nextFallingAppleOrder++;
+  int spawnSide = int(random(4));
+  if (spawnSide == 0) {
+    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
+    fallingAppleStartY[spawnIndex] = -FALLING_APPLE_SIZE / 2;
+  } else if (spawnSide == 1) {
+    fallingAppleStartX[spawnIndex] = width + FALLING_APPLE_SIZE / 2;
+    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+  } else if (spawnSide == 2) {
+    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
+    fallingAppleStartY[spawnIndex] = height + FALLING_APPLE_SIZE / 2;
+  } else {
+    fallingAppleStartX[spawnIndex] = -FALLING_APPLE_SIZE / 2;
+    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+  }
+  fallingAppleTargetX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
+  fallingAppleTargetY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+  fallingAppleX[spawnIndex] = fallingAppleStartX[spawnIndex];
+  fallingAppleY[spawnIndex] = fallingAppleStartY[spawnIndex];
+  fallingAppleAngle[spawnIndex] = random(TWO_PI);
+  fallingAppleSpeed[spawnIndex] = random(180, 320);
+  fallingAppleElapsed[spawnIndex] = 0;
+
+  if (random(20) < 1) {
+    PImage[] colorAppleImages = {blueAppleImage, greenAppleImage, yellowAppleImage};
+    fallingAppleImages[spawnIndex] = colorAppleImages[int(random(colorAppleImages.length))];
+  } else {
+    fallingAppleImages[spawnIndex] = appleImage;
+  }
+
+  hasSpawnedFallingApple = true;
+  lastFallingAppleUpdateAt = millis();
+}
+
+void resetFallingApples() {
+  for (int i = 0; i < MAX_FALLING_APPLES; i++) {
+    fallingAppleActive[i] = false;
+  }
+  nextFallingAppleOrder = 1;
+  lastFallingAppleUpdateAt = 0;
+  hasSpawnedFallingApple = false;
 }
 
 void drawFallingApples() {
@@ -37,18 +86,22 @@ void drawFallingApples() {
       continue;
     }
 
-    fallingAppleY[i] += fallingAppleSpeed[i] * elapsedSeconds;
-    fallingAppleAngle[i] += fallingAppleRotationSpeed[i] * elapsedSeconds;
-
-    if (fallingAppleY[i] - FALLING_APPLE_SIZE / 2 > height) {
-      fallingAppleActive[i] = false;
-      continue;
-    }
+    fallingAppleElapsed[i] += elapsedSeconds;
+    float fallDistance = dist(
+      fallingAppleStartX[i],
+      fallingAppleStartY[i],
+      fallingAppleTargetX[i],
+      fallingAppleTargetY[i]
+    );
+    float fallDuration = fallDistance / fallingAppleSpeed[i];
+    float progress = constrain(fallingAppleElapsed[i] / fallDuration, 0, 1);
+    fallingAppleX[i] = lerp(fallingAppleStartX[i], fallingAppleTargetX[i], progress);
+    fallingAppleY[i] = lerp(fallingAppleStartY[i], fallingAppleTargetY[i], progress);
 
     pushMatrix();
     translate(fallingAppleX[i], fallingAppleY[i]);
     rotate(fallingAppleAngle[i]);
-    image(appleImage, 0, 0, FALLING_APPLE_SIZE, FALLING_APPLE_SIZE);
+    image(fallingAppleImages[i], 0, 0, FALLING_APPLE_SIZE, FALLING_APPLE_SIZE);
     popMatrix();
   }
 }

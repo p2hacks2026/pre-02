@@ -26,6 +26,8 @@ void drawGameScreen() {
   } else if (appleIsVisible) {
     drawApple();
   }
+  drawHeartReaction();
+  drawFallingApples();
 
   boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode || isAppleZoomMode)
     && !isFallPitAnimationPlaying

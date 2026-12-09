@@ -25,6 +25,11 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
+  if (pressedKey == 'I') {
+    startFallingApple();
+    return;
+  }
+
   if (appleIsRabbit && pressedKey == 'R') {
     beginAppleRabbitMovement();
     return;

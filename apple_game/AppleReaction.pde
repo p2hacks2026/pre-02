@@ -7,7 +7,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'H' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'R' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'H' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'L' && reactionKey != 'R' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -45,6 +45,8 @@ void handleAppleReactionKey(char pressedKey) {
     appleHasCrown = true;
     appleHasBeard = true;
     appleHasStaticEyes = true;
+  } else if (reactionKey == 'L') {
+    startHeartReaction();
   } else if (reactionKey == 'S') {
     appleHasSmile = true;
     appleHasStaticEyes = true;

@@ -49,6 +49,7 @@ void drawGameScreen() {
     textSize(24);
     fill(35);
     if ((appleIsRabbit && !isAppleRabbitMoving)
+      || isFallPitWaiting
       || isAppleJumpWaiting
       || isAppleRotationWaiting
       || isDoorReactionWaiting()) {

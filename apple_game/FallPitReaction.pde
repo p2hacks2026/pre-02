@@ -2,6 +2,7 @@ PImage[] fallPitFrames = new PImage[19];
 int fallPitFrameIndex = 0;
 int lastFallPitFrameTime = 0;
 boolean isFallPitAnimationPlaying = false;
+boolean isFallPitWaiting = false;
 final int FALL_PIT_FRAME_DURATION_MS = 80;
 
 void loadFallPitAssets() {
@@ -14,6 +15,7 @@ void loadFallPitAssets() {
 void startFallPitAnimation() {
   fallPitFrameIndex = 0;
   lastFallPitFrameTime = millis();
+  isFallPitWaiting = false;
   isFallPitAnimationPlaying = true;
 }
 
@@ -24,8 +26,15 @@ void drawFallPitAnimation() {
     lastFallPitFrameTime = millis();
     fallPitFrameIndex++;
     if (fallPitFrameIndex >= fallPitFrames.length) {
-      resetAppleReactionState();
+      isFallPitAnimationPlaying = false;
+      isFallPitWaiting = true;
     }
+  }
+}
+
+void handleFallPitMousePressed() {
+  if (isFallPitWaiting && isMouseOverApple()) {
+    startFallPitAnimation();
   }
 }
 
@@ -33,4 +42,5 @@ void resetFallPitAnimation() {
   fallPitFrameIndex = 0;
   lastFallPitFrameTime = 0;
   isFallPitAnimationPlaying = false;
+  isFallPitWaiting = false;
 }

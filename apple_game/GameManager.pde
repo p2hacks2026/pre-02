@@ -17,6 +17,7 @@ boolean beginGameAction() {
 }
 
 void resetAppleReactionState() {
+  resetAppleRabbitMovement();
   appleIsAngry = false;
   appleColorImage = null;
   appleHasEyes = false;
@@ -27,6 +28,7 @@ void resetAppleReactionState() {
   appleHasSmile = false;
   appleIsVisible = true;
   appleIsCut = false;
+  appleIsRabbit = false;
   appleEyeRotation = 0;
   resetAppleJumpAnimation();
   resetAppleRotationAnimation();

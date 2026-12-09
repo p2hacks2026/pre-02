@@ -7,6 +7,10 @@ float appleMoveStartX;
 float appleMoveStartY;
 int lastAppleMoveUpdateAt;
 final float APPLE_MOVE_SPEED = 240;
+boolean isAppleRabbitMoving = false;
+boolean hasAppleRabbitWrapped = false;
+float appleRabbitMoveStartX;
+final float APPLE_RABBIT_MOVE_SPEED_PER_TICK = 4;
 
 boolean beginAppleMoveMode() {
   if (screenState != GAME_SCREEN || isGameInputLocked || isAppleMoveMode) {
@@ -62,6 +66,44 @@ void updateAppleMoveMode() {
     -visibleTopOffset,
     height - visibleBottomOffset
   );
+}
+
+void beginAppleRabbitMovement() {
+  if (!appleIsRabbit || isAppleRabbitMoving) {
+    return;
+  }
+
+  appleRabbitMoveStartX = appleCenterX;
+  hasAppleRabbitWrapped = false;
+  isAppleRabbitMoving = true;
+}
+
+void updateAppleRabbitMovement() {
+  if (!isAppleRabbitMoving) {
+    return;
+  }
+
+  appleCenterX -= APPLE_RABBIT_MOVE_SPEED_PER_TICK;
+  float rabbitCenterX = appleCenterX + APPLE_RABBIT_CENTER_X_OFFSET;
+  if (rabbitCenterX + GAME_APPLE_WIDTH / 2.0 < 0) {
+    appleCenterX = width + GAME_APPLE_WIDTH / 2.0 - APPLE_RABBIT_CENTER_X_OFFSET;
+    hasAppleRabbitWrapped = true;
+  }
+
+  if (hasAppleRabbitWrapped && appleCenterX <= appleRabbitMoveStartX) {
+    appleCenterX = appleRabbitMoveStartX;
+    isAppleRabbitMoving = false;
+    hasAppleRabbitWrapped = false;
+  }
+}
+
+void resetAppleRabbitMovement() {
+  if (isAppleRabbitMoving) {
+    appleCenterX = appleRabbitMoveStartX;
+  }
+  isAppleRabbitMoving = false;
+  hasAppleRabbitWrapped = false;
+  appleRabbitMoveStartX = 0;
 }
 
 void resetAppleMoveMode() {

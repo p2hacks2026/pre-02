@@ -1,5 +1,6 @@
 PImage appleImage;
 PImage halfAppleImage;
+PImage rabbitAppleImage;
 PImage blueAppleImage;
 PImage greenAppleImage;
 PImage yellowAppleImage;
@@ -20,6 +21,7 @@ boolean appleHasBeard = false;
 boolean appleHasSmile = false;
 boolean appleIsVisible = true;
 boolean appleIsCut = false;
+boolean appleIsRabbit = false;
 PImage appleColorImage;
 float appleEyeRotation = 0;
 float appleCenterX;
@@ -41,10 +43,12 @@ final float APPLE_SMILE_SCALE = 1.0;
 final float APPLE_SMILE_CENTER_X = 405;
 final float APPLE_SMILE_CENTER_Y = 294;
 final float APPLE_STATIC_EYES_VERTICAL_OFFSET = -10;
+final float APPLE_RABBIT_CENTER_X_OFFSET = 20;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
   halfAppleImage = loadRequiredImage("cut_apple/half.PNG");
+  rabbitAppleImage = loadRequiredImage("apple_face/rabbit_apple.PNG");
   calculateAppleVisibleBounds();
   blueAppleImage = loadRequiredImage("apple_color/blue.PNG");
   greenAppleImage = loadRequiredImage("apple_color/green.PNG");
@@ -104,11 +108,13 @@ void resetApplePosition() {
 void drawApple() {
   PImage baseImage = appleIsCut
     ? halfAppleImage
-    : appleColorImage == null ? appleImage : appleColorImage;
+    : appleIsRabbit
+      ? rabbitAppleImage
+      : appleColorImage == null ? appleImage : appleColorImage;
   float appleScale = appleIsCut ? 1.32 : 1.0;
   image(
     baseImage,
-    appleCenterX + (appleIsCut ? 20 : 0),
+    appleCenterX + (appleIsCut ? 20 : appleIsRabbit ? APPLE_RABBIT_CENTER_X_OFFSET : 0),
     appleCenterY + (appleIsCut ? 8 : 0),
     GAME_APPLE_WIDTH * appleScale,
     GAME_APPLE_HEIGHT * appleScale

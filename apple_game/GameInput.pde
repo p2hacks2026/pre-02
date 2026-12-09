@@ -1,6 +1,8 @@
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && appleIsRabbit) {
+    beginAppleRabbitMovement();
   } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
     handleAppleJumpMousePressed();
   } else if (screenState == GAME_SCREEN && isAppleRotationWaiting) {
@@ -21,6 +23,11 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
+  if (appleIsRabbit && pressedKey == 'R') {
+    beginAppleRabbitMovement();
+    return;
+  }
+
   if (isAppleJumpWaiting) {
     if (pressedKey == 'J') {
       startAppleJumpAnimation();

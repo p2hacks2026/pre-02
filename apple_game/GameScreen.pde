@@ -1,4 +1,5 @@
 void drawGameScreen() {
+  updateAppleRabbitMovement();
   if (isAppleMoveMode) {
     updateAppleMoveMode();
   }
@@ -41,7 +42,10 @@ void drawGameScreen() {
     textAlign(CENTER, CENTER);
     textSize(24);
     fill(35);
-    if (isAppleJumpWaiting || isAppleRotationWaiting || isDoorReactionWaiting()) {
+    if ((appleIsRabbit && !isAppleRabbitMoving)
+      || isAppleJumpWaiting
+      || isAppleRotationWaiting
+      || isDoorReactionWaiting()) {
       text("Push more apple", width / 2.0, height * 0.82);
     }
     text("Ctrl+Rでリセット", width / 2.0, height * 0.875);

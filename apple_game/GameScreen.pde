@@ -51,7 +51,8 @@ void drawGameScreen() {
     textAlign(CENTER, CENTER);
     textSize(24);
     fill(35);
-    if (appleIsQuarter
+    if (hasSpawnedFallingApple
+      || appleIsQuarter
       || (appleIsRabbit && !isAppleRabbitMoving)
       || isFallPitWaiting
       || isAppleJumpWaiting

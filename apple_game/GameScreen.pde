@@ -45,12 +45,13 @@ void drawGameScreen() {
     textAlign(CENTER, CENTER);
     textSize(24);
     fill(35);
-    if ((appleIsRabbit && !isAppleRabbitMoving)
+    if (appleIsQuarter
+      || (appleIsRabbit && !isAppleRabbitMoving)
       || isFallPitWaiting
       || isAppleJumpWaiting
       || isAppleRotationWaiting
       || isDoorReactionWaiting()) {
-      text("Push more apple", width / 2.0, height * 0.82);
+      text("Let's try pushing the apple more.", width / 2.0, height * 0.82);
     }
     if (isAppleZoomMode) {
       text("up_wheel：＋    down_wheel：ー", width / 2.0, height * 0.82);

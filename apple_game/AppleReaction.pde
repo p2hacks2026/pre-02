@@ -57,6 +57,17 @@ void handleAppleReactionKey(char pressedKey) {
   }
 }
 
+void handleQuarterAppleKeyPressed() {
+  if (appleIsQuarter) {
+    appleQuarterReverseVisible = !appleQuarterReverseVisible;
+    return;
+  }
+  if (!beginGameAction()) {
+    return;
+  }
+  appleIsQuarter = true;
+}
+
 void handleAppleReactionMousePressed() {
   handleFallPitMousePressed();
   handleDoorReactionMousePressed();

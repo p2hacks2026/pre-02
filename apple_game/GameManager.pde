@@ -28,6 +28,8 @@ void resetAppleReactionState() {
   appleHasSmile = false;
   appleIsVisible = true;
   appleIsCut = false;
+  appleIsQuarter = false;
+  appleQuarterReverseVisible = false;
   appleIsRabbit = false;
   appleEyeRotation = 0;
   resetAppleJumpAnimation();

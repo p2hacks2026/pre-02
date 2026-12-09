@@ -1,6 +1,8 @@
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
+    appleQuarterReverseVisible = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {
@@ -70,6 +72,11 @@ void handleGameKeyPressed() {
 
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, true);
+    return;
+  }
+
+  if (pressedKey == 'Q') {
+    handleQuarterAppleKeyPressed();
     return;
   }
 

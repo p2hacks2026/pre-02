@@ -1,3 +1,5 @@
+boolean[] gameKeysDown = new boolean[65536];
+
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
@@ -19,6 +21,9 @@ void handleGameMousePressed() {
 }
 
 void handleGameKeyPressed() {
+  int pressedKeyCode = keyEvent.getKeyCode();
+  setGameKeyState(pressedKeyCode, true);
+
   if (screenState == GAME_SCREEN && isControlRPressed()) {
     resetGameState();
     return;
@@ -39,6 +44,13 @@ void handleGameKeyPressed() {
 
   char pressedKey = Character.toUpperCase(key);
   if (pressedKey == 'I') {
+    if (isAnotherGameKeyDown(pressedKeyCode)
+      || isGameInputLocked
+      || isAppleMoveMode
+      || isAppleZoomMode
+      || isAppleRabbitMoving) {
+      return;
+    }
     startFallingApple();
     return;
   }
@@ -121,6 +133,8 @@ void handleGameKeyTyped() {
 }
 
 void handleGameKeyReleased() {
+  setGameKeyState(keyEvent.getKeyCode(), false);
+
   if (hasSpawnedFallingApple) {
     return;
   }
@@ -143,4 +157,19 @@ void handleGameMouseWheel(processing.event.MouseEvent event) {
 boolean isControlRPressed() {
   return keyEvent.isControlDown()
     && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_R;
+}
+
+void setGameKeyState(int keyCode, boolean isDown) {
+  if (keyCode > 0 && keyCode < gameKeysDown.length) {
+    gameKeysDown[keyCode] = isDown;
+  }
+}
+
+boolean isAnotherGameKeyDown(int excludedKeyCode) {
+  for (int keyCode = 1; keyCode < gameKeysDown.length; keyCode++) {
+    if (keyCode != excludedKeyCode && gameKeysDown[keyCode]) {
+      return true;
+    }
+  }
+  return false;
 }

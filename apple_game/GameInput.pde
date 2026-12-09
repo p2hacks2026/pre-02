@@ -24,6 +24,11 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isAppleNameMode) {
+    handleAppleNameKeyPressed();
+    return;
+  }
+
   char pressedKey = Character.toUpperCase(key);
   if (pressedKey == 'I') {
     startFallingApple();
@@ -37,6 +42,11 @@ void handleGameKeyPressed() {
 
   if (pressedKey == 'Z') {
     toggleAppleZoomMode();
+    return;
+  }
+
+  if (pressedKey == 'N') {
+    toggleAppleNameMode();
     return;
   }
 
@@ -66,6 +76,13 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isFallPitWaiting) {
+    if (pressedKey == 'D') {
+      startFallPitAnimation();
+    }
+    return;
+  }
+
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, true);
     return;
@@ -81,6 +98,10 @@ void handleGameKeyPressed() {
   }
 
   handleAppleReactionKey(key);
+}
+
+void handleGameKeyTyped() {
+  handleAppleNameKeyTyped();
 }
 
 void handleGameKeyReleased() {

@@ -8,6 +8,8 @@ void handleGameMousePressed() {
     if (isMouseOverClickReactionArea()) {
       hasClickReactionAreaBeenClicked = true;
     }
+  } else if (screenState == GAME_SCREEN && isHeartReactionWaiting) {
+    handleHeartReactionMousePressed();
   } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
     hasClickReactionAreaBeenClicked = true;
   } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
@@ -48,6 +50,13 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
+  if (isHeartReactionWaiting) {
+    if (pressedKey == 'L') {
+      startHeartReaction();
+    }
+    return;
+  }
+
   if (pressedKey == 'I') {
     if (isAnotherGameKeyDown(pressedKeyCode)
       || isGameInputLocked

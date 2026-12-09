@@ -72,6 +72,7 @@ void drawGameScreen() {
     && !isWashAnimationPlaying
     && !isAppleFlyAnimationPlaying
     && !isAppleJumpPlaying
+    && !isHeartReactionPlaying
     && !isAppleRotationPlaying
     && (isAppleMoveMode
       || isAppleJumpWaiting
@@ -89,6 +90,7 @@ void drawGameScreen() {
       || (appleIsRabbit && !isAppleRabbitMoving)
       || isFallPitWaiting
       || isAppleJumpWaiting
+      || isHeartReactionWaiting
       || isAppleRotationWaiting
       || isDoorReactionWaiting()) {
       text("Let's try pushing the apple more.", width / 2.0, height * 0.82);

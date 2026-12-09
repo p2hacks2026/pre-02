@@ -1,5 +1,6 @@
 PImage heartImage;
 boolean isHeartReactionPlaying = false;
+boolean isHeartReactionWaiting = false;
 int heartReactionStartedAt = 0;
 float heartReactionStartX;
 float heartReactionStartY;
@@ -16,6 +17,7 @@ void startHeartReaction() {
   heartReactionStartX = appleCenterX;
   heartReactionStartY = appleCenterY;
   heartReactionStartedAt = millis();
+  isHeartReactionWaiting = false;
   isHeartReactionPlaying = true;
 }
 
@@ -39,5 +41,18 @@ void drawHeartReaction() {
 
   if (progress >= 1) {
     isHeartReactionPlaying = false;
+    isHeartReactionWaiting = true;
   }
+}
+
+void handleHeartReactionMousePressed() {
+  if (isHeartReactionWaiting && isMouseOverApple()) {
+    startHeartReaction();
+  }
+}
+
+void resetHeartReaction() {
+  isHeartReactionPlaying = false;
+  isHeartReactionWaiting = false;
+  heartReactionStartedAt = 0;
 }

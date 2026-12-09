@@ -26,8 +26,14 @@ void drawGameScreen() {
   } else if (appleIsVisible) {
     drawApple();
   }
+  drawHeartReaction();
+  drawFallingApples();
 
-  boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode || isAppleZoomMode)
+  boolean canShowResetHint = (isGameInputLocked
+      || hasSpawnedFallingApple
+      || isAppleMoveMode
+      || isAppleZoomMode
+      || isAppleNameMode)
     && !isFallPitAnimationPlaying
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
@@ -65,5 +71,8 @@ void drawGameScreen() {
   }
   if (isAppleZoomMode) {
     drawAppleZoomControls();
+  }
+  if (isAppleNameMode) {
+    drawAppleNameInput();
   }
 }

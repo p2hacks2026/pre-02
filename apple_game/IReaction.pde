@@ -1,5 +1,6 @@
 final int MAX_FALLING_APPLES = 50;
-final float FALLING_APPLE_SIZE = 90;
+final float FALLING_APPLE_WIDTH = 90;
+final float FALLING_APPLE_HEIGHT = FALLING_APPLE_WIDTH * GAME_APPLE_HEIGHT / GAME_APPLE_WIDTH;
 boolean[] fallingAppleActive = new boolean[MAX_FALLING_APPLES];
 float[] fallingAppleX = new float[MAX_FALLING_APPLES];
 float[] fallingAppleY = new float[MAX_FALLING_APPLES];
@@ -34,20 +35,20 @@ void startFallingApple() {
   fallingAppleOrder[spawnIndex] = nextFallingAppleOrder++;
   int spawnSide = int(random(4));
   if (spawnSide == 0) {
-    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
-    fallingAppleStartY[spawnIndex] = -FALLING_APPLE_SIZE / 2;
+    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_WIDTH / 2, width - FALLING_APPLE_WIDTH / 2);
+    fallingAppleStartY[spawnIndex] = -FALLING_APPLE_HEIGHT / 2;
   } else if (spawnSide == 1) {
-    fallingAppleStartX[spawnIndex] = width + FALLING_APPLE_SIZE / 2;
-    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+    fallingAppleStartX[spawnIndex] = width + FALLING_APPLE_WIDTH / 2;
+    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_HEIGHT / 2, height - FALLING_APPLE_HEIGHT / 2);
   } else if (spawnSide == 2) {
-    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
-    fallingAppleStartY[spawnIndex] = height + FALLING_APPLE_SIZE / 2;
+    fallingAppleStartX[spawnIndex] = random(FALLING_APPLE_WIDTH / 2, width - FALLING_APPLE_WIDTH / 2);
+    fallingAppleStartY[spawnIndex] = height + FALLING_APPLE_HEIGHT / 2;
   } else {
-    fallingAppleStartX[spawnIndex] = -FALLING_APPLE_SIZE / 2;
-    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+    fallingAppleStartX[spawnIndex] = -FALLING_APPLE_WIDTH / 2;
+    fallingAppleStartY[spawnIndex] = random(FALLING_APPLE_HEIGHT / 2, height - FALLING_APPLE_HEIGHT / 2);
   }
-  fallingAppleTargetX[spawnIndex] = random(FALLING_APPLE_SIZE / 2, width - FALLING_APPLE_SIZE / 2);
-  fallingAppleTargetY[spawnIndex] = random(FALLING_APPLE_SIZE / 2, height - FALLING_APPLE_SIZE / 2);
+  fallingAppleTargetX[spawnIndex] = random(FALLING_APPLE_WIDTH / 2, width - FALLING_APPLE_WIDTH / 2);
+  fallingAppleTargetY[spawnIndex] = random(FALLING_APPLE_HEIGHT / 2, height - FALLING_APPLE_HEIGHT / 2);
   fallingAppleX[spawnIndex] = fallingAppleStartX[spawnIndex];
   fallingAppleY[spawnIndex] = fallingAppleStartY[spawnIndex];
   fallingAppleAngle[spawnIndex] = random(TWO_PI);
@@ -101,7 +102,7 @@ void drawFallingApples() {
     pushMatrix();
     translate(fallingAppleX[i], fallingAppleY[i]);
     rotate(fallingAppleAngle[i]);
-    image(fallingAppleImages[i], 0, 0, FALLING_APPLE_SIZE, FALLING_APPLE_SIZE);
+    image(fallingAppleImages[i], 0, 0, FALLING_APPLE_WIDTH, FALLING_APPLE_HEIGHT);
     popMatrix();
   }
 }

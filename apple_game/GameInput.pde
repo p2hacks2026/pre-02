@@ -61,6 +61,13 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isFallPitWaiting) {
+    if (pressedKey == 'D') {
+      startFallPitAnimation();
+    }
+    return;
+  }
+
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, true);
     return;

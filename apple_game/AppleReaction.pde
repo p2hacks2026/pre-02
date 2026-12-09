@@ -58,6 +58,7 @@ void handleAppleReactionKey(char pressedKey) {
 }
 
 void handleAppleReactionMousePressed() {
+  handleFallPitMousePressed();
   handleDoorReactionMousePressed();
 }
 

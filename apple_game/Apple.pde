@@ -5,6 +5,7 @@ PImage quarterAppleReverseImage;
 PImage rabbitAppleImage;
 PImage blueAppleImage;
 PImage greenAppleImage;
+PImage pixelAppleImage;
 PImage yellowAppleImage;
 PImage angryOverlayImage;
 PImage crownOverlayImage;
@@ -58,6 +59,7 @@ void loadAppleAssets() {
   calculateAppleVisibleBounds();
   blueAppleImage = loadRequiredImage("apple_color/blue.PNG");
   greenAppleImage = loadRequiredImage("apple_color/green.PNG");
+  pixelAppleImage = loadRequiredImage("apple_color/pixel_apple.PNG");
   yellowAppleImage = loadRequiredImage("apple_color/yellow.PNG");
   angryOverlayImage = loadRequiredImage("apple_face/angry.PNG");
   crownOverlayImage = loadRequiredImage("apple_face/crown.PNG");

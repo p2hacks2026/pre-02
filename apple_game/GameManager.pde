@@ -48,6 +48,7 @@ void resetGameState() {
   resetAppleZoomMode();
   resetAppleNameMode();
   resetFallingApples();
+  hasClickReactionAreaBeenClicked = false;
   isGameInputLocked = false;
 }
 

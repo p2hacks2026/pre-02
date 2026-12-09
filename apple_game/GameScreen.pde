@@ -1,3 +1,36 @@
+final float CLICK_REACTION_AREA_SIZE = 50;
+final float CLICK_REACTION_AREA_X_OFFSET = 40;
+final float CLICK_REACTION_AREA_Y_OFFSET = 130;
+boolean hasClickReactionAreaBeenClicked = false;
+
+boolean isMouseOverClickReactionArea() {
+  float centerX = width / 2.0 + CLICK_REACTION_AREA_X_OFFSET;
+  float centerY = height / 2.0 - CLICK_REACTION_AREA_Y_OFFSET;
+  return mouseX >= centerX - CLICK_REACTION_AREA_SIZE / 2
+    && mouseX <= centerX + CLICK_REACTION_AREA_SIZE / 2
+    && mouseY >= centerY - CLICK_REACTION_AREA_SIZE / 2
+    && mouseY <= centerY + CLICK_REACTION_AREA_SIZE / 2;
+}
+
+void drawClickReactionArea() {
+  pushStyle();
+  rectMode(CENTER);
+  stroke(255, 0, 0);
+  strokeWeight(2);
+  fill(255, 0, 0, 80);
+  float centerX = width / 2.0 + CLICK_REACTION_AREA_X_OFFSET;
+  float centerY = height / 2.0 - CLICK_REACTION_AREA_Y_OFFSET;
+  rect(centerX, centerY, CLICK_REACTION_AREA_SIZE, CLICK_REACTION_AREA_SIZE);
+  if (hasClickReactionAreaBeenClicked) {
+    fill(0);
+    noStroke();
+    textAlign(CENTER, CENTER);
+    textSize(14);
+    text("Clicked!", centerX, centerY);
+  }
+  popStyle();
+}
+
 void drawGameScreen() {
   updateAppleRabbitMovement();
   if (isAppleZoomMode) {
@@ -76,4 +109,5 @@ void drawGameScreen() {
   if (isAppleNameMode) {
     drawAppleNameInput();
   }
+  drawClickReactionArea();
 }

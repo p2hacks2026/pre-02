@@ -43,6 +43,7 @@ void resetAppleReactionState() {
 void resetGameState() {
   resetAppleReactionState();
   resetAppleMoveMode();
+  resetAppleZoomMode();
   isGameInputLocked = false;
 }
 

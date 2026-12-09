@@ -7,7 +7,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'H' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -31,6 +31,8 @@ void handleAppleReactionKey(char pressedKey) {
     startDoorReaction();
   } else if (reactionKey == 'G') {
     appleColorImage = greenAppleImage;
+  } else if (reactionKey == 'H') {
+    appleIsCut = true;
   } else if (reactionKey == 'J') {
     startAppleJumpAnimation();
   } else if (reactionKey == 'T') {

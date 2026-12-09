@@ -1,4 +1,5 @@
 PImage appleImage;
+PImage halfAppleImage;
 PImage blueAppleImage;
 PImage greenAppleImage;
 PImage yellowAppleImage;
@@ -18,6 +19,7 @@ boolean appleHasSantaHat = false;
 boolean appleHasBeard = false;
 boolean appleHasSmile = false;
 boolean appleIsVisible = true;
+boolean appleIsCut = false;
 PImage appleColorImage;
 float appleEyeRotation = 0;
 float appleCenterX;
@@ -42,6 +44,7 @@ final float APPLE_STATIC_EYES_VERTICAL_OFFSET = -10;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
+  halfAppleImage = loadRequiredImage("cut_apple/half.PNG");
   calculateAppleVisibleBounds();
   blueAppleImage = loadRequiredImage("apple_color/blue.PNG");
   greenAppleImage = loadRequiredImage("apple_color/green.PNG");
@@ -99,8 +102,17 @@ void resetApplePosition() {
 }
 
 void drawApple() {
-  PImage baseImage = appleColorImage == null ? appleImage : appleColorImage;
-  image(baseImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
+  PImage baseImage = appleIsCut
+    ? halfAppleImage
+    : appleColorImage == null ? appleImage : appleColorImage;
+  float appleScale = appleIsCut ? 1.32 : 1.0;
+  image(
+    baseImage,
+    appleCenterX + (appleIsCut ? 20 : 0),
+    appleCenterY + (appleIsCut ? 8 : 0),
+    GAME_APPLE_WIDTH * appleScale,
+    GAME_APPLE_HEIGHT * appleScale
+  );
 
   if (appleHasCrown) {
     pushMatrix();

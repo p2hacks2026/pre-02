@@ -26,6 +26,7 @@ void resetAppleReactionState() {
   appleHasBeard = false;
   appleHasSmile = false;
   appleIsVisible = true;
+  appleIsCut = false;
   appleEyeRotation = 0;
   resetAppleJumpAnimation();
   resetAppleRotationAnimation();

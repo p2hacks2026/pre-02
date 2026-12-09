@@ -10,10 +10,10 @@ void handleGameMousePressed() {
     }
   } else if (screenState == GAME_SCREEN && isHeartReactionWaiting) {
     handleHeartReactionMousePressed();
+  } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
+    handleQuarterAppleKeyPressed();
   } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
     hasClickReactionAreaBeenClicked = true;
-  } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
-    appleQuarterReverseVisible = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {

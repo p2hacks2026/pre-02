@@ -26,6 +26,10 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (hasSpawnedFallingApple && Character.toUpperCase(key) != 'I') {
+    return;
+  }
+
   if (isAppleNameMode) {
     handleAppleNameKeyPressed();
     return;
@@ -108,10 +112,16 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (hasSpawnedFallingApple) {
+    return;
+  }
   handleAppleNameKeyTyped();
 }
 
 void handleGameKeyReleased() {
+  if (hasSpawnedFallingApple) {
+    return;
+  }
   if (isAppleZoomMode) {
     handleAppleZoomKeyReleased(key);
   }

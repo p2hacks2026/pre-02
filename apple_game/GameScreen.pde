@@ -89,6 +89,7 @@ void drawGameScreen() {
       || appleIsQuarter
       || (appleIsRabbit && !isAppleRabbitMoving)
       || isFallPitWaiting
+      || isWashWaiting
       || isAppleJumpWaiting
       || isHeartReactionWaiting
       || isAppleRotationWaiting

@@ -10,6 +10,8 @@ void handleGameMousePressed() {
     }
   } else if (screenState == GAME_SCREEN && isHeartReactionWaiting) {
     handleHeartReactionMousePressed();
+  } else if (screenState == GAME_SCREEN && isWashWaiting) {
+    handleWashAnimationMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
     handleQuarterAppleKeyPressed();
   } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
@@ -113,6 +115,13 @@ void handleGameKeyPressed() {
   if (isFallPitWaiting) {
     if (pressedKey == 'D') {
       startFallPitAnimation();
+    }
+    return;
+  }
+
+  if (isWashWaiting) {
+    if (pressedKey == 'W') {
+      startWashAnimation();
     }
     return;
   }

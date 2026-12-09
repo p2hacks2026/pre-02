@@ -74,6 +74,7 @@ void handleQuarterAppleKeyPressed() {
 
 void handleAppleReactionMousePressed() {
   handleFallPitMousePressed();
+  handleWashAnimationMousePressed();
   handleDoorReactionMousePressed();
 }
 

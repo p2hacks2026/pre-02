@@ -27,7 +27,10 @@ void drawGameScreen() {
     drawApple();
   }
 
-  boolean canShowResetHint = (isGameInputLocked || isAppleMoveMode || isAppleZoomMode)
+  boolean canShowResetHint = (isGameInputLocked
+      || isAppleMoveMode
+      || isAppleZoomMode
+      || isAppleNameMode)
     && !isFallPitAnimationPlaying
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
@@ -63,5 +66,8 @@ void drawGameScreen() {
   }
   if (isAppleZoomMode) {
     drawAppleZoomControls();
+  }
+  if (isAppleNameMode) {
+    drawAppleNameInput();
   }
 }

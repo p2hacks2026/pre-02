@@ -43,6 +43,10 @@ void keyPressed() {
   handleGameKeyPressed();
 }
 
+void keyTyped() {
+  handleGameKeyTyped();
+}
+
 void keyReleased() {
   handleGameKeyReleased();
 }

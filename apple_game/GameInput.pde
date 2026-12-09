@@ -24,6 +24,11 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isAppleNameMode) {
+    handleAppleNameKeyPressed();
+    return;
+  }
+
   char pressedKey = Character.toUpperCase(key);
   if (appleIsRabbit && pressedKey == 'R') {
     beginAppleRabbitMovement();
@@ -32,6 +37,11 @@ void handleGameKeyPressed() {
 
   if (pressedKey == 'Z') {
     toggleAppleZoomMode();
+    return;
+  }
+
+  if (pressedKey == 'N') {
+    toggleAppleNameMode();
     return;
   }
 
@@ -76,6 +86,10 @@ void handleGameKeyPressed() {
   }
 
   handleAppleReactionKey(key);
+}
+
+void handleGameKeyTyped() {
+  handleAppleNameKeyTyped();
 }
 
 void handleGameKeyReleased() {

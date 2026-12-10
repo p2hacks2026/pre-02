@@ -7,27 +7,14 @@ void handleGameMousePressed() {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
-    if (isMouseOverClickReactionArea()) {
-      hasClickReactionAreaBeenClicked = true;
-    }
-  } else if (screenState == GAME_SCREEN && isHeartReactionWaiting) {
-    handleHeartReactionMousePressed();
-  } else if (screenState == GAME_SCREEN && isWashWaiting) {
-    handleWashAnimationMousePressed();
   } else if (screenState == GAME_SCREEN && isAppleCuttingMode) {
     handleAppleCuttingMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
     handleQuarterAppleKeyPressed();
-  } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
-    hasClickReactionAreaBeenClicked = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {
     beginAppleRabbitMovement();
-  } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
-    handleAppleJumpMousePressed();
-  } else if (screenState == GAME_SCREEN && isAppleRotationWaiting) {
-    handleAppleRotationMousePressed();
   } else if (screenState == GAME_SCREEN) {
     handleAppleReactionMousePressed();
   }
@@ -66,13 +53,6 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
-  if (isHeartReactionWaiting) {
-    if (pressedKey == 'L') {
-      startHeartReaction();
-    }
-    return;
-  }
-
   if (pressedKey == 'I') {
     if (isAnotherGameKeyDown(pressedKeyCode)
       || isGameInputLocked
@@ -105,37 +85,9 @@ void handleGameKeyPressed() {
     return;
   }
 
-  if (isAppleJumpWaiting) {
-    if (pressedKey == 'J') {
-      startAppleJumpAnimation();
-    }
-    return;
-  }
-
-  if (isAppleRotationWaiting) {
-    if (pressedKey == 'T') {
-      startAppleRotationAnimation();
-    }
-    return;
-  }
-
   if (isDoorReactionWaiting()) {
     if (pressedKey == 'O') {
       handleDoorReactionKeyPressed();
-    }
-    return;
-  }
-
-  if (isFallPitWaiting) {
-    if (pressedKey == 'D') {
-      startFallPitAnimation();
-    }
-    return;
-  }
-
-  if (isWashWaiting) {
-    if (pressedKey == 'W') {
-      startWashAnimation();
     }
     return;
   }

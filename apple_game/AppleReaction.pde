@@ -1,4 +1,5 @@
 void loadAppleReactionAssets() {
+  loadExplosionAssets();
   loadFallPitAssets();
   loadVanishAssets();
   loadWashAssets();

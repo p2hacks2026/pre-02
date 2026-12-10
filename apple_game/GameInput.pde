@@ -5,6 +5,8 @@ void handleGameMousePressed() {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && isCommandPromptOpen) {
     return;
+  } else if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
+    return;
   } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
@@ -41,7 +43,12 @@ void handleGameKeyPressed() {
     return;
   }
 
-  if (key == '/' || pressedKeyCode == java.awt.event.KeyEvent.VK_SLASH) {
+  if (isExplosionAnimationPlaying) {
+    return;
+  }
+
+  if ((key == '/' || pressedKeyCode == java.awt.event.KeyEvent.VK_SLASH)
+    && isAppleInInitialState()) {
     startCommandPrompt();
     return;
   }
@@ -132,7 +139,13 @@ void handleGameKeyTyped() {
     return;
   }
 
-  if (screenState == GAME_SCREEN && key == '/') {
+  if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
+    return;
+  }
+
+  if (screenState == GAME_SCREEN
+    && key == '/'
+    && isAppleInInitialState()) {
     startCommandPrompt();
     suppressNextCommandSlashTyped = false;
     return;
@@ -142,6 +155,48 @@ void handleGameKeyTyped() {
     return;
   }
   handleAppleNameKeyTyped();
+}
+
+boolean isAppleInInitialState() {
+  return appleIsVisible
+    && appleCenterX == width / 2.0
+    && appleCenterY == height / 2.0
+    && appleColorImage == null
+    && !appleIsAngry
+    && !appleHasEyes
+    && !appleHasStaticEyes
+    && !appleHasCrown
+    && !appleHasSantaHat
+    && !appleHasBeard
+    && !appleHasSmile
+    && !appleIsCut
+    && !appleIsQuarter
+    && !appleQuarterReverseVisible
+    && !appleIsRabbit
+    && !isGameInputLocked
+    && appleBreakClickCount == 0
+    && !isAppleCuttingMode
+    && !appleIsCutIntoHalves
+    && !isLeftAppleHalfQuartered
+    && !isRightAppleHalfQuartered
+    && !isAppleMoveMode
+    && !isAppleZoomMode
+    && appleZoomOffset == 0
+    && !isAppleNameMode
+    && !hasSpawnedFallingApple
+    && !isAppleRabbitMoving
+    && !isAppleJumpPlaying
+    && !isHeartReactionPlaying
+    && !isAppleRotationPlaying
+    && !isAppleShakePlaying
+    && !isExplosionAnimationPlaying
+    && !isExplosionCommandComplete
+    && !isAppleFlyAnimationPlaying
+    && !isAppleFlyAnimationComplete
+    && !isFallPitAnimationPlaying
+    && !isVanishAnimationPlaying
+    && !isWashAnimationPlaying
+    && doorReactionStage == DOOR_REACTION_NONE;
 }
 
 void handleGameKeyReleased() {

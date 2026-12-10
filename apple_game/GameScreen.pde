@@ -11,6 +11,8 @@ void drawGameScreen() {
     drawAppleCuttingState();
   } else if (doorReactionStage != DOOR_REACTION_NONE) {
     drawDoorReaction();
+  } else if (isExplosionAnimationPlaying) {
+    drawExplosionAnimation();
   } else if (isAppleFlyAnimationPlaying) {
     drawAppleFlyAnimation();
   } else if (isFallPitAnimationPlaying) {
@@ -34,10 +36,12 @@ void drawGameScreen() {
   boolean canShowResetHint = (isGameInputLocked
       || hasSpawnedFallingApple
       || appleBreakClickCount >= 30
+      || isExplosionCommandComplete
       || isAppleMoveMode
       || isAppleZoomMode
       || isAppleNameMode)
     && !isFallPitAnimationPlaying
+    && !isExplosionAnimationPlaying
     && !isVanishAnimationPlaying
     && !isWashAnimationPlaying
     && !isAppleFlyAnimationPlaying

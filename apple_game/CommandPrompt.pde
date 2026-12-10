@@ -76,6 +76,15 @@ void submitCommandPrompt() {
   if (commandPromptInput.length() > 1) {
     commandPromptHistory.add(commandPromptInput);
   }
+
+  if (commandPromptInput.equals("/explosion")) {
+    resetAppleBreakReaction();
+    resetGameState();
+    commandMessage = "";
+    startExplosionAnimation();
+    return;
+  }
+
   resetAppleBreakReaction();
   resetGameState();
   commandMessage = "This command does not exist.";
@@ -104,6 +113,8 @@ void drawCommandPrompt() {
   textAlign(LEFT, TOP);
   textSize(20);
   text("Ctrl+R：リセット", 20, 16);
+  textSize(16);
+  text("/explosion：爆破", 20, 42);
 
   float inputTop = 540;
   float inputHeight = height - inputTop;

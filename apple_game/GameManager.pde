@@ -37,6 +37,7 @@ void resetAppleReactionState() {
   resetHeartReaction();
   resetAppleRotationAnimation();
   resetAppleShakeAnimation();
+  resetExplosionAnimation();
   resetAppleFlyAnimation();
   resetFallPitAnimation();
   resetVanishAnimation();

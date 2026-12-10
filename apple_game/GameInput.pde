@@ -5,11 +5,6 @@ void handleGameMousePressed() {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
-    if (isMouseOverClickReactionArea()) {
-      hasClickReactionAreaBeenClicked = true;
-    }
-  } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
-    hasClickReactionAreaBeenClicked = true;
   } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
     appleQuarterReverseVisible = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {

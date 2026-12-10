@@ -33,6 +33,7 @@ void resetAppleReactionState() {
   appleIsRabbit = false;
   appleEyeRotation = 0;
   resetAppleJumpAnimation();
+  resetHeartReaction();
   resetAppleRotationAnimation();
   resetAppleShakeAnimation();
   resetAppleFlyAnimation();

@@ -221,7 +221,7 @@ void drawApple() {
 }
 
 boolean isMouseOverApple() {
-  float appleScale = getAppleZoomScale() * (appleIsCut ? 1.32 : 1);
+  float appleScale = getAppleZoomScale() * ((appleIsCut || appleIsQuarter) ? 1.32 : 1);
   float appleWidth = GAME_APPLE_WIDTH * appleScale;
   float appleHeight = GAME_APPLE_HEIGHT * appleScale;
   float appleHitCenterX = appleCenterX + (appleIsCut ? 20 * getAppleZoomScale() : 0);

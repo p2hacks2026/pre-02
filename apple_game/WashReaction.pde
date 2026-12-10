@@ -5,6 +5,7 @@ int washStage = 0;
 int washFrameIndex = 0;
 int lastWashFrameTime = 0;
 boolean isWashAnimationPlaying = false;
+boolean isWashWaiting = false;
 final int WASH_FRAME_DURATION_MS = 80;
 
 void loadWashAssets() {
@@ -21,6 +22,7 @@ void startWashAnimation() {
   washStage = 0;
   washFrameIndex = 0;
   lastWashFrameTime = millis();
+  isWashWaiting = false;
   isWashAnimationPlaying = true;
 }
 
@@ -42,7 +44,14 @@ void drawWashAnimation() {
     washFrameIndex = 0;
     if (washStage >= 3) {
       isWashAnimationPlaying = false;
+      isWashWaiting = true;
     }
+  }
+}
+
+void handleWashAnimationMousePressed() {
+  if (isWashWaiting && isMouseOverApple()) {
+    startWashAnimation();
   }
 }
 
@@ -51,4 +60,5 @@ void resetWashAnimation() {
   washFrameIndex = 0;
   lastWashFrameTime = 0;
   isWashAnimationPlaying = false;
+  isWashWaiting = false;
 }

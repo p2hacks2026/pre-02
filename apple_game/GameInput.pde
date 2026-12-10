@@ -8,10 +8,14 @@ void handleGameMousePressed() {
     if (isMouseOverClickReactionArea()) {
       hasClickReactionAreaBeenClicked = true;
     }
+  } else if (screenState == GAME_SCREEN && isHeartReactionWaiting) {
+    handleHeartReactionMousePressed();
+  } else if (screenState == GAME_SCREEN && isWashWaiting) {
+    handleWashAnimationMousePressed();
+  } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
+    handleQuarterAppleKeyPressed();
   } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
     hasClickReactionAreaBeenClicked = true;
-  } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
-    appleQuarterReverseVisible = true;
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {
@@ -48,6 +52,13 @@ void handleGameKeyPressed() {
   }
 
   char pressedKey = Character.toUpperCase(key);
+  if (isHeartReactionWaiting) {
+    if (pressedKey == 'L') {
+      startHeartReaction();
+    }
+    return;
+  }
+
   if (pressedKey == 'I') {
     if (isAnotherGameKeyDown(pressedKeyCode)
       || isGameInputLocked
@@ -104,6 +115,13 @@ void handleGameKeyPressed() {
   if (isFallPitWaiting) {
     if (pressedKey == 'D') {
       startFallPitAnimation();
+    }
+    return;
+  }
+
+  if (isWashWaiting) {
+    if (pressedKey == 'W') {
+      startWashAnimation();
     }
     return;
   }

@@ -40,7 +40,9 @@ void drawGameScreen() {
     updateAppleMoveMode();
   }
   updateAppleReaction();
-  if (doorReactionStage != DOOR_REACTION_NONE) {
+  if (isAppleCuttingMode) {
+    drawAppleCuttingState();
+  } else if (doorReactionStage != DOOR_REACTION_NONE) {
     drawDoorReaction();
   } else if (isAppleFlyAnimationPlaying) {
     drawAppleFlyAnimation();
@@ -76,8 +78,6 @@ void drawGameScreen() {
     && !isHeartReactionPlaying
     && !isAppleRotationPlaying
     && (isAppleMoveMode
-      || isAppleJumpWaiting
-      || isAppleRotationWaiting
       || doorReactionStage == DOOR_REACTION_NONE
       || doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
       || doorReactionStage == DOOR_REACTION_COMPLETE);
@@ -89,11 +89,6 @@ void drawGameScreen() {
     if (hasSpawnedFallingApple
       || appleIsQuarter
       || (appleIsRabbit && !isAppleRabbitMoving)
-      || isFallPitWaiting
-      || isWashWaiting
-      || isAppleJumpWaiting
-      || isHeartReactionWaiting
-      || isAppleRotationWaiting
       || isDoorReactionWaiting()) {
       text("Let's try pushing the apple more.", width / 2.0, height * 0.82);
     }

@@ -69,6 +69,7 @@ void loadAppleAssets() {
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
   loadAppleBreakAssets();
+  loadAppleCuttingAssets();
 }
 
 PImage loadRequiredImage(String assetPath) {

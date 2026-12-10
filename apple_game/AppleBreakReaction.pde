@@ -13,6 +13,7 @@ void loadAppleBreakAssets() {
 boolean handleAppleBreakMousePressed() {
   if (screenState != GAME_SCREEN
     || !appleIsVisible
+    || isAppleCuttingMode
     || isGameInputLocked
     || isAnotherGameKeyDown(-1)
     || appleIsCut

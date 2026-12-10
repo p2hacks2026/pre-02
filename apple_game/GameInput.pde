@@ -14,6 +14,8 @@ void handleGameMousePressed() {
     handleHeartReactionMousePressed();
   } else if (screenState == GAME_SCREEN && isWashWaiting) {
     handleWashAnimationMousePressed();
+  } else if (screenState == GAME_SCREEN && isAppleCuttingMode) {
+    handleAppleCuttingMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
     handleQuarterAppleKeyPressed();
   } else if (screenState == GAME_SCREEN && isMouseOverClickReactionArea()) {
@@ -42,6 +44,10 @@ void handleGameKeyPressed() {
   }
 
   if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (isAppleCuttingMode) {
     return;
   }
 

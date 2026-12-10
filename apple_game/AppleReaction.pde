@@ -7,7 +7,7 @@ void loadAppleReactionAssets() {
 
 void handleAppleReactionKey(char pressedKey) {
   char reactionKey = Character.toUpperCase(pressedKey);
-  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'H' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'L' && reactionKey != 'P' && reactionKey != 'R' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
+  if (reactionKey != 'A' && reactionKey != 'B' && reactionKey != 'C' && reactionKey != 'E' && reactionKey != 'D' && reactionKey != 'F' && reactionKey != 'V' && reactionKey != 'O' && reactionKey != 'G' && reactionKey != 'H' && reactionKey != 'J' && reactionKey != 'K' && reactionKey != 'L' && reactionKey != 'P' && reactionKey != 'R' && reactionKey != 'S' && reactionKey != 'T' && reactionKey != 'U' && reactionKey != 'W' && reactionKey != 'X' && reactionKey != 'Y') {
     return;
   }
   if (!beginGameAction()) {
@@ -18,6 +18,8 @@ void handleAppleReactionKey(char pressedKey) {
     appleIsAngry = true;
   } else if (reactionKey == 'B') {
     appleColorImage = blueAppleImage;
+  } else if (reactionKey == 'C') {
+    startAppleCuttingMode();
   } else if (reactionKey == 'E') {
     appleHasEyes = true;
     appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
@@ -73,7 +75,6 @@ void handleQuarterAppleKeyPressed() {
 }
 
 void handleAppleReactionMousePressed() {
-  handleFallPitMousePressed();
   handleDoorReactionMousePressed();
 }
 

@@ -1,11 +1,9 @@
 boolean isAppleRotationPlaying = false;
-boolean isAppleRotationWaiting = false;
 int appleRotationStartedAt = 0;
 final int APPLE_ROTATION_DURATION_MS = 700;
 
 void startAppleRotationAnimation() {
   appleRotationStartedAt = millis();
-  isAppleRotationWaiting = false;
   isAppleRotationPlaying = true;
 }
 
@@ -24,18 +22,11 @@ void drawAppleRotationAnimation() {
 
   if (progress >= 1) {
     isAppleRotationPlaying = false;
-    isAppleRotationWaiting = true;
-  }
-}
-
-void handleAppleRotationMousePressed() {
-  if (isAppleRotationWaiting && isMouseOverApple()) {
-    startAppleRotationAnimation();
+    resetGameState();
   }
 }
 
 void resetAppleRotationAnimation() {
   isAppleRotationPlaying = false;
-  isAppleRotationWaiting = false;
   appleRotationStartedAt = 0;
 }

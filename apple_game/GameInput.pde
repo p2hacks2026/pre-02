@@ -5,16 +5,14 @@ void handleGameMousePressed() {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
-  } else if (screenState == GAME_SCREEN && appleIsQuarter && !appleQuarterReverseVisible) {
-    appleQuarterReverseVisible = true;
+  } else if (screenState == GAME_SCREEN && isAppleCuttingMode) {
+    handleAppleCuttingMousePressed();
+  } else if (screenState == GAME_SCREEN && appleIsQuarter && isMouseOverApple()) {
+    handleQuarterAppleKeyPressed();
   } else if (screenState == GAME_SCREEN && isAppleZoomMode) {
     handleAppleZoomMousePressed();
   } else if (screenState == GAME_SCREEN && appleIsRabbit) {
     beginAppleRabbitMovement();
-  } else if (screenState == GAME_SCREEN && isAppleJumpWaiting) {
-    handleAppleJumpMousePressed();
-  } else if (screenState == GAME_SCREEN && isAppleRotationWaiting) {
-    handleAppleRotationMousePressed();
   } else if (screenState == GAME_SCREEN) {
     handleAppleReactionMousePressed();
   }
@@ -30,6 +28,10 @@ void handleGameKeyPressed() {
   }
 
   if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (isAppleCuttingMode) {
     return;
   }
 
@@ -75,30 +77,9 @@ void handleGameKeyPressed() {
     return;
   }
 
-  if (isAppleJumpWaiting) {
-    if (pressedKey == 'J') {
-      startAppleJumpAnimation();
-    }
-    return;
-  }
-
-  if (isAppleRotationWaiting) {
-    if (pressedKey == 'T') {
-      startAppleRotationAnimation();
-    }
-    return;
-  }
-
   if (isDoorReactionWaiting()) {
     if (pressedKey == 'O') {
       handleDoorReactionKeyPressed();
-    }
-    return;
-  }
-
-  if (isFallPitWaiting) {
-    if (pressedKey == 'D') {
-      startFallPitAnimation();
     }
     return;
   }

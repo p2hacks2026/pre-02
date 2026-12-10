@@ -68,6 +68,7 @@ void loadAppleAssets() {
   smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
+  loadAppleCuttingAssets();
 }
 
 PImage loadRequiredImage(String assetPath) {
@@ -221,7 +222,7 @@ void drawApple() {
 }
 
 boolean isMouseOverApple() {
-  float appleScale = getAppleZoomScale() * (appleIsCut ? 1.32 : 1);
+  float appleScale = getAppleZoomScale() * ((appleIsCut || appleIsQuarter) ? 1.32 : 1);
   float appleWidth = GAME_APPLE_WIDTH * appleScale;
   float appleHeight = GAME_APPLE_HEIGHT * appleScale;
   float appleHitCenterX = appleCenterX + (appleIsCut ? 20 * getAppleZoomScale() : 0);

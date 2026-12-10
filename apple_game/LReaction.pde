@@ -39,5 +39,11 @@ void drawHeartReaction() {
 
   if (progress >= 1) {
     isHeartReactionPlaying = false;
+    resetGameState();
   }
+}
+
+void resetHeartReaction() {
+  isHeartReactionPlaying = false;
+  heartReactionStartedAt = 0;
 }

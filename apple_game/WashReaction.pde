@@ -6,6 +6,7 @@ int washFrameIndex = 0;
 int lastWashFrameTime = 0;
 boolean isWashAnimationPlaying = false;
 final int WASH_FRAME_DURATION_MS = 80;
+final int WASH_SHINE5_FRAME_DURATION_MS = 420;
 
 void loadWashAssets() {
   for (int i = 0; i < bubbleFrames.length; i++) {
@@ -32,7 +33,11 @@ void drawWashAnimation() {
     : washStage == 1 ? waterFrames : shineFrames;
   image(frames[washFrameIndex], width / 2.0, height / 2.0, 640, 640);
 
-  if (millis() - lastWashFrameTime < WASH_FRAME_DURATION_MS) {
+  int frameDuration = WASH_FRAME_DURATION_MS;
+  if (washStage == 2 && washFrameIndex == 4) {
+    frameDuration = WASH_SHINE5_FRAME_DURATION_MS;
+  }
+  if (millis() - lastWashFrameTime < frameDuration) {
     return;
   }
   lastWashFrameTime = millis();
@@ -42,6 +47,7 @@ void drawWashAnimation() {
     washFrameIndex = 0;
     if (washStage >= 3) {
       isWashAnimationPlaying = false;
+      resetGameState();
     }
   }
 }

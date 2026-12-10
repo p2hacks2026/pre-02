@@ -40,7 +40,9 @@ void drawGameScreen() {
     updateAppleMoveMode();
   }
   updateAppleReaction();
-  if (doorReactionStage != DOOR_REACTION_NONE) {
+  if (isAppleCuttingMode) {
+    drawAppleCuttingState();
+  } else if (doorReactionStage != DOOR_REACTION_NONE) {
     drawDoorReaction();
   } else if (isAppleFlyAnimationPlaying) {
     drawAppleFlyAnimation();

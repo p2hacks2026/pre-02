@@ -68,6 +68,7 @@ void loadAppleAssets() {
   smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
+  loadAppleBreakAssets();
 }
 
 PImage loadRequiredImage(String assetPath) {
@@ -118,6 +119,23 @@ void drawApple() {
   translate(appleCenterX, appleCenterY);
   scale(getAppleZoomScale());
   translate(-appleCenterX, -appleCenterY);
+
+  PImage breakImage = getAppleBreakImage();
+  if (breakImage != null) {
+    float breakScale = min(
+      GAME_APPLE_WIDTH / (float) breakImage.width,
+      GAME_APPLE_HEIGHT / (float) breakImage.height
+    );
+    image(
+      breakImage,
+      appleCenterX,
+      appleCenterY,
+      breakImage.width * breakScale,
+      breakImage.height * breakScale
+    );
+    popMatrix();
+    return;
+  }
 
   if (appleIsQuarter) {
     PImage quarterImage = appleQuarterReverseVisible

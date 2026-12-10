@@ -3,6 +3,8 @@ boolean[] gameKeysDown = new boolean[65536];
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
+    return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
     if (isMouseOverClickReactionArea()) {
@@ -34,12 +36,18 @@ void handleGameKeyPressed() {
   setGameKeyState(pressedKeyCode, true);
 
   if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetAppleBreakReaction();
     resetGameState();
     return;
   }
 
   if (screenState != GAME_SCREEN) {
     return;
+  }
+
+  if (appleBreakClickCount > 0) {
+    resetAppleBreakReaction();
+    isGameInputLocked = false;
   }
 
   if (hasSpawnedFallingApple && Character.toUpperCase(key) != 'I') {

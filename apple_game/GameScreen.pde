@@ -64,6 +64,7 @@ void drawGameScreen() {
 
   boolean canShowResetHint = (isGameInputLocked
       || hasSpawnedFallingApple
+      || appleBreakClickCount >= 30
       || isAppleMoveMode
       || isAppleZoomMode
       || isAppleNameMode)

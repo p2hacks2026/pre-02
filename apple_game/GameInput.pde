@@ -3,6 +3,8 @@ boolean[] gameKeysDown = new boolean[65536];
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && isCommandPromptOpen) {
+    return;
   } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
@@ -31,6 +33,16 @@ void handleGameKeyPressed() {
   }
 
   if (screenState != GAME_SCREEN) {
+    return;
+  }
+
+  if (isCommandPromptOpen) {
+    handleCommandPromptKeyPressed(pressedKeyCode, key);
+    return;
+  }
+
+  if (key == '/' || pressedKeyCode == java.awt.event.KeyEvent.VK_SLASH) {
+    startCommandPrompt();
     return;
   }
 
@@ -115,6 +127,17 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (screenState == GAME_SCREEN && isCommandPromptOpen) {
+    handleCommandPromptKeyTyped();
+    return;
+  }
+
+  if (screenState == GAME_SCREEN && key == '/') {
+    startCommandPrompt();
+    suppressNextCommandSlashTyped = false;
+    return;
+  }
+
   if (hasSpawnedFallingApple) {
     return;
   }
@@ -123,6 +146,10 @@ void handleGameKeyTyped() {
 
 void handleGameKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+
+  if (isCommandPromptOpen) {
+    return;
+  }
 
   if (hasSpawnedFallingApple) {
     return;
@@ -140,6 +167,9 @@ void handleGameMouseReleased() {
 }
 
 void handleGameMouseWheel(processing.event.MouseEvent event) {
+  if (isCommandPromptOpen) {
+    return;
+  }
   handleAppleZoomWheel(event);
 }
 

@@ -75,4 +75,9 @@ void drawGameScreen() {
   if (isAppleNameMode) {
     drawAppleNameInput();
   }
+  if (isCommandPromptOpen) {
+    drawCommandPrompt();
+  } else {
+    drawCommandMessage();
+  }
 }

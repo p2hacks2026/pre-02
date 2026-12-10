@@ -1,6 +1,9 @@
 boolean isCommandPromptOpen = false;
 boolean suppressNextCommandSlashTyped = false;
 String commandPromptInput = "";
+ArrayList<String> commandPromptHistory = new ArrayList<String>();
+int commandPromptHistoryIndex = 0;
+String commandPromptDraft = "/";
 String commandMessage = "";
 int commandMessageStartedAt = 0;
 PFont commandPromptFont;
@@ -10,10 +13,33 @@ final int COMMAND_MESSAGE_FADE_DURATION_MS = 500;
 void startCommandPrompt() {
   isCommandPromptOpen = true;
   commandPromptInput = "/";
+  commandPromptHistoryIndex = commandPromptHistory.size();
+  commandPromptDraft = commandPromptInput;
   suppressNextCommandSlashTyped = true;
 }
 
 void handleCommandPromptKeyPressed(int pressedKeyCode, char pressedKey) {
+  if (pressedKeyCode == java.awt.event.KeyEvent.VK_UP) {
+    if (commandPromptHistoryIndex == commandPromptHistory.size()) {
+      commandPromptDraft = commandPromptInput;
+    }
+    if (commandPromptHistoryIndex > 0) {
+      commandPromptHistoryIndex--;
+      commandPromptInput = commandPromptHistory.get(commandPromptHistoryIndex);
+    }
+    return;
+  }
+
+  if (pressedKeyCode == java.awt.event.KeyEvent.VK_DOWN) {
+    if (commandPromptHistoryIndex < commandPromptHistory.size()) {
+      commandPromptHistoryIndex++;
+      commandPromptInput = commandPromptHistoryIndex == commandPromptHistory.size()
+        ? commandPromptDraft
+        : commandPromptHistory.get(commandPromptHistoryIndex);
+    }
+    return;
+  }
+
   if (pressedKeyCode == java.awt.event.KeyEvent.VK_ENTER
     || pressedKey == ENTER
     || pressedKey == RETURN) {
@@ -47,6 +73,9 @@ void handleCommandPromptKeyTyped() {
 }
 
 void submitCommandPrompt() {
+  if (commandPromptInput.length() > 1) {
+    commandPromptHistory.add(commandPromptInput);
+  }
   resetAppleBreakReaction();
   resetGameState();
   commandMessage = "This command does not exist.";

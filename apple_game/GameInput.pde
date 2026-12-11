@@ -57,6 +57,10 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (appleBreakStage > 0) {
+    return;
+  }
+
   if (appleBreakClickCount > 0) {
     resetAppleBreakReaction();
     isGameInputLocked = false;

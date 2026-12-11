@@ -143,7 +143,7 @@ void drawApple() {
     float breakScale = min(
       GAME_APPLE_WIDTH / (float) breakImage.width,
       GAME_APPLE_HEIGHT / (float) breakImage.height
-    );
+    ) * 1.0659;
     image(
       breakImage,
       appleCenterX,

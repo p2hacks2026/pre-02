@@ -1,4 +1,4 @@
-# P2HACKS2025 アピールシート
+<img width="3279" height="123" alt="image" src="https://github.com/user-attachments/assets/5d5d6a09-9caf-421c-b006-2dbb785dcced" /># P2HACKS2025 アピールシート
 
 ## プロダクト名
 <img width="329" height="65" alt="image" src="https://github.com/user-attachments/assets/06a3cb51-ca3e-4a9b-a770-cd44891bd0f9" />
@@ -6,6 +6,9 @@
 
 ## コンセプト
 ここにはプロダクトのコンセプトを書きます。プロダクトの本質的な考え方、発想などを一文か二文で簡潔にまとめるとよいです。
+「！」という課題に対して人が驚く瞬間は何だろうと考えた。
+その結果ただのリンゴから新しい発見を見つけたらびっくりするし、面白いんじゃないかと思いついた。
+
 
 ## 対象ユーザ
 ここにはプロダクトがターゲットにしているユーザーを書きます。

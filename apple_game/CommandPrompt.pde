@@ -96,6 +96,22 @@ void submitCommandPrompt() {
     return;
   }
 
+  if (requestedCommand.equals("sad")) {
+    resetAppleBreakReaction();
+    resetGameState();
+    appleColorImage = sadAppleImage;
+    beginGameAction();
+    return;
+  }
+
+  if (requestedCommand.equals("party")) {
+    resetAppleBreakReaction();
+    resetGameState();
+    startPartyMode();
+    beginGameAction();
+    return;
+  }
+
   if (commandPromptInput.equals("/explosion")) {
     resetAppleBreakReaction();
     resetGameState();
@@ -142,6 +158,8 @@ void drawCommandPrompt() {
   text("/sky：水色リンゴ", 20, 174);
   text("/white：白リンゴ", 20, 196);
   text("/yellow_green：黄緑リンゴ", 20, 218);
+  text("/sad：悲しいリンゴ", 20, 240);
+  text("/party：リンゴで画面を埋める", 20, 262);
 
   float inputTop = 540;
   float inputHeight = height - inputTop;

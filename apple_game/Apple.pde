@@ -85,6 +85,7 @@ void loadAppleAssets() {
   smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
+  sadAppleImage = loadSadAppleImage();
   loadAppleBreakAssets();
   loadAppleCuttingAssets();
 }
@@ -180,13 +181,27 @@ void drawApple() {
         ? APPLE_RABBIT_CENTER_X_OFFSET
         : isRealApple ? -30 : 0;
     float appleOffsetY = appleIsCut ? 8 : isRealApple ? -30 : 0;
-    image(
-      baseImage,
-      appleCenterX + appleOffsetX,
-      appleCenterY + appleOffsetY,
-      GAME_APPLE_WIDTH * appleScale,
-      GAME_APPLE_HEIGHT * appleScale
-    );
+    if (baseImage == sadAppleImage) {
+      float sadScale = min(
+        GAME_APPLE_WIDTH / (float) baseImage.width,
+        GAME_APPLE_HEIGHT / (float) baseImage.height
+      ) * 0.9;
+      image(
+        baseImage,
+        appleCenterX,
+        appleCenterY,
+        baseImage.width * sadScale,
+        baseImage.height * sadScale
+      );
+    } else {
+      image(
+        baseImage,
+        appleCenterX + appleOffsetX,
+        appleCenterY + appleOffsetY,
+        GAME_APPLE_WIDTH * appleScale,
+        GAME_APPLE_HEIGHT * appleScale
+      );
+    }
   }
 
   if (appleHasCrown) {

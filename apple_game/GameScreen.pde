@@ -32,6 +32,7 @@ void drawGameScreen() {
   }
   drawHeartReaction();
   drawFallingApples();
+  drawPartyApples();
 
   boolean canShowResetHint = (isGameInputLocked
       || hasSpawnedFallingApple

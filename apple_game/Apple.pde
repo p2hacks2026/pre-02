@@ -7,6 +7,16 @@ PImage blueAppleImage;
 PImage greenAppleImage;
 PImage pixelAppleImage;
 PImage yellowAppleImage;
+final String[] commandAppleColorNames = {
+  "black",
+  "orange",
+  "pink",
+  "purple",
+  "sky",
+  "white",
+  "yellow_green"
+};
+PImage[] commandAppleColorImages = new PImage[commandAppleColorNames.length];
 PImage angryOverlayImage;
 PImage crownOverlayImage;
 PImage santaHatOverlayImage;
@@ -61,6 +71,11 @@ void loadAppleAssets() {
   greenAppleImage = loadRequiredImage("apple_color/green.PNG");
   pixelAppleImage = loadRequiredImage("apple_color/pixel_apple.PNG");
   yellowAppleImage = loadRequiredImage("apple_color/yellow.PNG");
+  for (int i = 0; i < commandAppleColorNames.length; i++) {
+    commandAppleColorImages[i] = loadRequiredImage(
+      "apple_color/" + commandAppleColorNames[i] + ".PNG"
+    );
+  }
   angryOverlayImage = loadRequiredImage("apple_face/angry.PNG");
   crownOverlayImage = loadRequiredImage("apple_face/crown.PNG");
   santaHatOverlayImage = loadRequiredImage("apple_face/santa_hat.PNG");

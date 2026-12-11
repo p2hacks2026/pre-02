@@ -77,6 +77,17 @@ void submitCommandPrompt() {
     commandPromptHistory.add(commandPromptInput);
   }
 
+  String requestedCommand = commandPromptInput.substring(1);
+  for (int i = 0; i < commandAppleColorNames.length; i++) {
+    if (requestedCommand.equals(commandAppleColorNames[i])) {
+      resetAppleBreakReaction();
+      resetGameState();
+      appleColorImage = commandAppleColorImages[i];
+      beginGameAction();
+      return;
+    }
+  }
+
   if (commandPromptInput.equals("/explosion")) {
     resetAppleBreakReaction();
     resetGameState();
@@ -114,7 +125,14 @@ void drawCommandPrompt() {
   textSize(20);
   text("Ctrl+R：リセット", 20, 16);
   textSize(16);
-  text("/explosion：爆破", 20, 42);
+  text("/black：黒リンゴ", 20, 42);
+  text("/explosion：爆破", 20, 64);
+  text("/orange：オレンジリンゴ", 20, 86);
+  text("/pink：ピンクリンゴ", 20, 108);
+  text("/purple：紫リンゴ", 20, 130);
+  text("/sky：水色リンゴ", 20, 152);
+  text("/white：白リンゴ", 20, 174);
+  text("/yellow_green：黄緑リンゴ", 20, 196);
 
   float inputTop = 540;
   float inputHeight = height - inputTop;

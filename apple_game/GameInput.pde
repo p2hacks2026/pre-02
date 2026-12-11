@@ -28,6 +28,11 @@ void handleGameKeyPressed() {
   int pressedKeyCode = keyEvent.getKeyCode();
   setGameKeyState(pressedKeyCode, true);
 
+  if (screenState == TITLE_SCREEN) {
+    handleTitleScreenKeyPressed(pressedKeyCode, key);
+    return;
+  }
+
   if (screenState == GAME_SCREEN && isControlRPressed()) {
     resetAppleBreakReaction();
     resetGameState();

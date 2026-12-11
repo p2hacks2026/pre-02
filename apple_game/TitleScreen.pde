@@ -49,6 +49,15 @@ void handleTitleScreenMousePressed() {
   }
 }
 
+void handleTitleScreenKeyPressed(int pressedKeyCode, char pressedKey) {
+  if (pressedKeyCode == java.awt.event.KeyEvent.VK_SPACE
+    || pressedKeyCode == java.awt.event.KeyEvent.VK_ENTER
+    || pressedKey == ENTER
+    || pressedKey == RETURN) {
+    beginTitleAppleFall();
+  }
+}
+
 void drawTitleAppleZoom() {
   float progress = constrain((millis() - startAnimationStartedAt) / (float)TITLE_APPLE_ZOOM_DURATION_MS, 0, 1);
   float easedProgress = 1 - pow(1 - progress, 3);

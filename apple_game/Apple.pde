@@ -85,6 +85,7 @@ void loadAppleAssets() {
   smileOverlayImage = loadRequiredImage("apple_face/smile.PNG");
   eyeWhiteImage = loadRequiredImage("apple_face/sirome.PNG");
   eyePupilImage = loadRequiredImage("apple_face/hitomi.PNG");
+  loadAppleMovementAssets();
   loadAppleBreakAssets();
   loadAppleCuttingAssets();
 }

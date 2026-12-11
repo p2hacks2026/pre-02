@@ -6,6 +6,10 @@ void drawGameScreen() {
   if (isAppleMoveMode) {
     updateAppleMoveMode();
   }
+  if (isAppleSwordScene) {
+    drawAppleSwordScene();
+    return;
+  }
   updateAppleReaction();
   if (isAppleCuttingMode) {
     drawAppleCuttingState();

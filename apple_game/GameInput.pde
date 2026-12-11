@@ -3,6 +3,12 @@ boolean[] gameKeysDown = new boolean[65536];
 void handleGameMousePressed() {
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
+  } else if (screenState == GAME_SCREEN && isCommandPromptOpen) {
+    return;
+  } else if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
+    return;
+  } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
+    return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
   } else if (screenState == GAME_SCREEN && isAppleCuttingMode) {
@@ -23,6 +29,7 @@ void handleGameKeyPressed() {
   setGameKeyState(pressedKeyCode, true);
 
   if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetAppleBreakReaction();
     resetGameState();
     return;
   }
@@ -31,8 +38,28 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isCommandPromptOpen) {
+    handleCommandPromptKeyPressed(pressedKeyCode, key);
+    return;
+  }
+
+  if (isExplosionAnimationPlaying) {
+    return;
+  }
+
+  if ((key == '/' || pressedKeyCode == java.awt.event.KeyEvent.VK_SLASH)
+    && isAppleInInitialState()) {
+    startCommandPrompt();
+    return;
+  }
+
   if (isAppleCuttingMode) {
     return;
+  }
+
+  if (appleBreakClickCount > 0) {
+    resetAppleBreakReaction();
+    isGameInputLocked = false;
   }
 
   if (hasSpawnedFallingApple && Character.toUpperCase(key) != 'I') {
@@ -107,14 +134,77 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (screenState == GAME_SCREEN && isCommandPromptOpen) {
+    handleCommandPromptKeyTyped();
+    return;
+  }
+
+  if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
+    return;
+  }
+
+  if (screenState == GAME_SCREEN
+    && key == '/'
+    && isAppleInInitialState()) {
+    startCommandPrompt();
+    suppressNextCommandSlashTyped = false;
+    return;
+  }
+
   if (hasSpawnedFallingApple) {
     return;
   }
   handleAppleNameKeyTyped();
 }
 
+boolean isAppleInInitialState() {
+  return appleIsVisible
+    && appleCenterX == width / 2.0
+    && appleCenterY == height / 2.0
+    && appleColorImage == null
+    && !appleIsAngry
+    && !appleHasEyes
+    && !appleHasStaticEyes
+    && !appleHasCrown
+    && !appleHasSantaHat
+    && !appleHasBeard
+    && !appleHasSmile
+    && !appleIsCut
+    && !appleIsQuarter
+    && !appleQuarterReverseVisible
+    && !appleIsRabbit
+    && !isGameInputLocked
+    && appleBreakClickCount == 0
+    && !isAppleCuttingMode
+    && !appleIsCutIntoHalves
+    && !isLeftAppleHalfQuartered
+    && !isRightAppleHalfQuartered
+    && !isAppleMoveMode
+    && !isAppleZoomMode
+    && appleZoomOffset == 0
+    && !isAppleNameMode
+    && !hasSpawnedFallingApple
+    && !isAppleRabbitMoving
+    && !isAppleJumpPlaying
+    && !isHeartReactionPlaying
+    && !isAppleRotationPlaying
+    && !isAppleShakePlaying
+    && !isExplosionAnimationPlaying
+    && !isExplosionCommandComplete
+    && !isAppleFlyAnimationPlaying
+    && !isAppleFlyAnimationComplete
+    && !isFallPitAnimationPlaying
+    && !isVanishAnimationPlaying
+    && !isWashAnimationPlaying
+    && doorReactionStage == DOOR_REACTION_NONE;
+}
+
 void handleGameKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+
+  if (isCommandPromptOpen) {
+    return;
+  }
 
   if (hasSpawnedFallingApple) {
     return;
@@ -132,6 +222,9 @@ void handleGameMouseReleased() {
 }
 
 void handleGameMouseWheel(processing.event.MouseEvent event) {
+  if (isCommandPromptOpen) {
+    return;
+  }
   handleAppleZoomWheel(event);
 }
 

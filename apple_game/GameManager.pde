@@ -37,6 +37,7 @@ void resetAppleReactionState() {
   resetHeartReaction();
   resetAppleRotationAnimation();
   resetAppleShakeAnimation();
+  resetExplosionAnimation();
   resetAppleFlyAnimation();
   resetFallPitAnimation();
   resetVanishAnimation();
@@ -50,6 +51,7 @@ void resetGameState() {
   resetAppleZoomMode();
   resetAppleNameMode();
   resetFallingApples();
+  resetCommandPrompt();
   isGameInputLocked = false;
 }
 

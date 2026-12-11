@@ -7,6 +7,8 @@ void handleGameMousePressed() {
     return;
   } else if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
     return;
+  } else if (screenState == GAME_SCREEN && isAppleSwordScene) {
+    return;
   } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
@@ -121,6 +123,14 @@ void handleGameKeyPressed() {
   }
 
   if (isAppleMoveMode) {
+    if (isAppleSwordScene
+      && pressedKeyCode == java.awt.event.KeyEvent.VK_SPACE) {
+      if (!isSecretSwordSwingKeyDown) {
+        beginSecretSwordSwing();
+      }
+      isSecretSwordSwingKeyDown = true;
+      return;
+    }
     setAppleMoveKeyState(key, true);
     return;
   }
@@ -210,6 +220,9 @@ boolean isAppleInInitialState() {
 
 void handleGameKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+  if (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
+    isSecretSwordSwingKeyDown = false;
+  }
 
   if (isCommandPromptOpen) {
     return;

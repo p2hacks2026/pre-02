@@ -1,6 +1,9 @@
+import processing.sound.SoundFile;
+
 PImage breakApple1Image;
 PImage breakApple2Image;
 PImage breakApple3Image;
+SoundFile appleBreakSound;
 int appleBreakClickCount = 0;
 int appleBreakStage = 0;
 
@@ -8,6 +11,7 @@ void loadAppleBreakAssets() {
   breakApple1Image = loadRequiredImage("break_apple/break_apple1.PNG");
   breakApple2Image = loadRequiredImage("break_apple/break_apple2.PNG");
   breakApple3Image = loadRequiredImage("break_apple/break_apple3.png");
+  appleBreakSound = new SoundFile(this, "break_apple/busyu.mp3");
 }
 
 boolean handleAppleBreakMousePressed() {
@@ -26,6 +30,11 @@ boolean handleAppleBreakMousePressed() {
 
   appleBreakClickCount++;
   appleBreakStage = min(appleBreakClickCount / 10, 3);
+  if (appleBreakStage < 3) {
+    appleBreakSound.play();
+  } else {
+    appleBreakSound.stop();
+  }
   return true;
 }
 

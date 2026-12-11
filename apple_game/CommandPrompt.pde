@@ -88,6 +88,14 @@ void submitCommandPrompt() {
     }
   }
 
+  if (requestedCommand.equals("real")) {
+    resetAppleBreakReaction();
+    resetGameState();
+    appleColorImage = realAppleImage;
+    beginGameAction();
+    return;
+  }
+
   if (commandPromptInput.equals("/explosion")) {
     resetAppleBreakReaction();
     resetGameState();
@@ -130,9 +138,10 @@ void drawCommandPrompt() {
   text("/orange：オレンジリンゴ", 20, 86);
   text("/pink：ピンクリンゴ", 20, 108);
   text("/purple：紫リンゴ", 20, 130);
-  text("/sky：水色リンゴ", 20, 152);
-  text("/white：白リンゴ", 20, 174);
-  text("/yellow_green：黄緑リンゴ", 20, 196);
+  text("/real：リアルリンゴ", 20, 152);
+  text("/sky：水色リンゴ", 20, 174);
+  text("/white：白リンゴ", 20, 196);
+  text("/yellow_green：黄緑リンゴ", 20, 218);
 
   float inputTop = 540;
   float inputHeight = height - inputTop;

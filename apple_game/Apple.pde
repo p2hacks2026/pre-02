@@ -1,4 +1,5 @@
 PImage appleImage;
+PImage realAppleImage;
 PImage halfAppleImage;
 PImage quarterAppleImage;
 PImage quarterAppleReverseImage;
@@ -62,6 +63,7 @@ final float APPLE_RABBIT_CENTER_X_OFFSET = 20;
 
 void loadAppleAssets() {
   appleImage = loadRequiredImage("apple_face/normal_apple.PNG");
+  realAppleImage = loadRequiredImage("apple_face/real_apple.png");
   halfAppleImage = loadRequiredImage("cut_apple/half.PNG");
   quarterAppleImage = loadRequiredImage("cut_apple/quarter_apple.PNG");
   quarterAppleReverseImage = loadRequiredImage("cut_apple/quarter_apple_reverse.png");
@@ -170,11 +172,18 @@ void drawApple() {
       : appleIsRabbit
         ? rabbitAppleImage
         : appleColorImage == null ? appleImage : appleColorImage;
-    float appleScale = appleIsCut ? 1.32 : 1.0;
+    boolean isRealApple = isRealAppleDisplayed();
+    float appleScale = appleIsCut ? 1.32 : isRealApple ? 1.43 : 1.0;
+    float appleOffsetX = appleIsCut
+      ? 20
+      : appleIsRabbit
+        ? APPLE_RABBIT_CENTER_X_OFFSET
+        : isRealApple ? -30 : 0;
+    float appleOffsetY = appleIsCut ? 8 : isRealApple ? -30 : 0;
     image(
       baseImage,
-      appleCenterX + (appleIsCut ? 20 : appleIsRabbit ? APPLE_RABBIT_CENTER_X_OFFSET : 0),
-      appleCenterY + (appleIsCut ? 8 : 0),
+      appleCenterX + appleOffsetX,
+      appleCenterY + appleOffsetY,
       GAME_APPLE_WIDTH * appleScale,
       GAME_APPLE_HEIGHT * appleScale
     );
@@ -254,12 +263,23 @@ void drawApple() {
   popMatrix();
 }
 
+boolean isRealAppleDisplayed() {
+  return appleColorImage == realAppleImage
+    && !appleIsCut
+    && !appleIsQuarter
+    && !appleIsRabbit;
+}
+
 boolean isMouseOverApple() {
-  float appleScale = getAppleZoomScale() * ((appleIsCut || appleIsQuarter) ? 1.32 : 1);
+  boolean isRealApple = isRealAppleDisplayed();
+  float appleScale = getAppleZoomScale()
+    * ((appleIsCut || appleIsQuarter) ? 1.32 : isRealApple ? 1.43 : 1);
   float appleWidth = GAME_APPLE_WIDTH * appleScale;
   float appleHeight = GAME_APPLE_HEIGHT * appleScale;
-  float appleHitCenterX = appleCenterX + (appleIsCut ? 20 * getAppleZoomScale() : 0);
-  float appleHitCenterY = appleCenterY + (appleIsCut ? 8 * getAppleZoomScale() : 0);
+  float appleHitCenterX = appleCenterX
+    + (appleIsCut ? 20 : isRealApple ? -30 : 0) * getAppleZoomScale();
+  float appleHitCenterY = appleCenterY
+    + (appleIsCut ? 8 : isRealApple ? -30 : 0) * getAppleZoomScale();
   return mouseX >= appleHitCenterX - appleWidth / 2.0
     && mouseX <= appleHitCenterX + appleWidth / 2.0
     && mouseY >= appleHitCenterY - appleHeight / 2.0

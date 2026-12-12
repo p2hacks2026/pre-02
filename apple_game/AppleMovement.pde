@@ -15,7 +15,6 @@ final float SECRET_SWORD_SCALE = 0.156;
 final float SECRET_SWORD_VERTICAL_OFFSET = -30;
 final float SECRET_SWORD_HITBOX_SCALE = 0.20592;
 final int SECRET_SWORD_SWING_DURATION_MS = 600;
-final int SECRET_SWORD_SWING_COOLDOWN_MS = 3000;
 final float SECRET_SWORD_SWING_ANGLE = radians(190);
 final float SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE = 0.10;
 final float SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE = 0.55;
@@ -24,7 +23,6 @@ boolean hasAwakenedSword = false;
 boolean isSecretSwordSwinging = false;
 boolean isSecretSwordSwingKeyDown = false;
 int secretSwordSwingStartedAt = 0;
-int secretSwordSwingReadyAt = 0;
 float secretSwordSwingStartAngle = 0;
 float secretSwordSwingDirectionX = 0;
 float secretSwordSwingDirectionY = -1;
@@ -130,7 +128,6 @@ void updateAppleMoveMode() {
   if (isSecretSwordSwinging
     && now - secretSwordSwingStartedAt >= SECRET_SWORD_SWING_DURATION_MS) {
     isSecretSwordSwinging = false;
-    secretSwordSwingReadyAt = now + SECRET_SWORD_SWING_COOLDOWN_MS;
   }
 }
 
@@ -156,14 +153,11 @@ boolean isAppleOverSecretSwordHitbox() {
 }
 
 void beginSecretSwordSwing() {
-  int now = millis();
-  if (!hasAwakenedSword
-    || isSecretSwordSwinging
-    || now < secretSwordSwingReadyAt) {
+  if (!hasAwakenedSword || isSecretSwordSwinging) {
     return;
   }
 
-  secretSwordSwingStartedAt = now;
+  secretSwordSwingStartedAt = millis();
   secretSwordSwingDirectionX = lastAppleMoveDirectionX;
   secretSwordSwingDirectionY = lastAppleMoveDirectionY;
   secretSwordSwingStartAngle = atan2(
@@ -236,7 +230,6 @@ void resetAppleMoveMode() {
   isSecretSwordSwinging = false;
   isSecretSwordSwingKeyDown = false;
   secretSwordSwingStartedAt = 0;
-  secretSwordSwingReadyAt = 0;
   secretSwordSwingStartAngle = 0;
   secretSwordSwingDirectionX = 0;
   secretSwordSwingDirectionY = -1;
@@ -355,13 +348,9 @@ PVector getSecretSwordPivot() {
 }
 
 void drawSecretSwordSwingControls() {
-  int now = millis();
-  float cooldownSeconds = max(0, secretSwordSwingReadyAt - now) / 1000.0;
   String statusText = isSecretSwordSwinging
     ? "振り中"
-    : cooldownSeconds > 0
-      ? "あと " + nf(cooldownSeconds, 1, 1) + " 秒"
-      : "剣を振る";
+    : "剣を振る";
   float keyWidth = 140;
   float keyHeight = 36;
   float keyX = width - 18 - keyWidth / 2.0;

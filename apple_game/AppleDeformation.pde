@@ -253,6 +253,16 @@ boolean finishAppleDeformationMouse(float cursorX, float cursorY) {
   return true;
 }
 
+void releaseAppleDeformationForPause() {
+  isAppleDeformationCandidate = false;
+  isAppleDeformationDragging = false;
+  if (activeAppleDeformationField != null) {
+    activeAppleDeformationField.isDragging = false;
+    activeAppleDeformationField.lastUpdateAt = millis();
+    activeAppleDeformationField = null;
+  }
+}
+
 void updateAppleDeformation() {
   if (appleDeformationFields.isEmpty()) {
     isAppleDeforming = false;

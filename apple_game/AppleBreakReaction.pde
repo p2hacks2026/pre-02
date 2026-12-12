@@ -12,6 +12,7 @@ void loadAppleBreakAssets() {
   breakApple2Image = loadRequiredImage("break_apple/break_apple2.PNG");
   breakApple3Image = loadRequiredImage("break_apple/break_apple3.png");
   appleBreakSound = new SoundFile(this, "break_apple/busyu.mp3");
+  appleBreakSound.amp(gameVolume);
 }
 
 boolean handleAppleBreakMousePressed(float pressX, float pressY) {

@@ -24,10 +24,24 @@ void draw() {
     drawTitleAppleFall();
   } else if (screenState == GAME_SCREEN) {
     drawGameScreen();
+    if (isPauseButtonAvailable()) {
+      drawPauseButton();
+    }
+  }
+  if (isPauseMenuOpen) {
+    drawPauseMenu();
   }
 }
 
 void mousePressed() {
+  if (isPauseMenuOpen) {
+    handlePauseMenuMousePressed(mouseX, mouseY);
+    return;
+  }
+  if (isPauseButtonAvailable() && isPauseButtonHit(mouseX, mouseY)) {
+    openPauseMenu();
+    return;
+  }
   if (beginAppleDeformationCandidate(mouseX, mouseY)
     || isAppleDeformationInputLocked()) {
     return;
@@ -36,10 +50,22 @@ void mousePressed() {
 }
 
 void mouseDragged() {
+  if (isPauseMenuOpen) {
+    handlePauseMenuMouseDragged(mouseX);
+    return;
+  }
   updateAppleDeformationDrag(mouseX, mouseY);
 }
 
 void mouseReleased() {
+  if (isPauseMenuOpen) {
+    handlePauseMenuMouseReleased();
+    return;
+  }
+  if (isPauseMenuReleasePending) {
+    isPauseMenuReleasePending = false;
+    return;
+  }
   if (finishAppleDeformationMouse(mouseX, mouseY)) {
     return;
   }
@@ -47,17 +73,30 @@ void mouseReleased() {
 }
 
 void mouseWheel(processing.event.MouseEvent event) {
+  if (isPauseMenuOpen) {
+    return;
+  }
   handleGameMouseWheel(event);
 }
 
 void keyPressed() {
+  if (isPauseMenuOpen) {
+    return;
+  }
   handleGameKeyPressed();
 }
 
 void keyTyped() {
+  if (isPauseMenuOpen) {
+    return;
+  }
   handleGameKeyTyped();
 }
 
 void keyReleased() {
+  if (isPauseMenuOpen) {
+    handlePauseMenuKeyReleased();
+    return;
+  }
   handleGameKeyReleased();
 }

@@ -3,7 +3,6 @@ final int TITLE_APPLE_ZOOM_DURATION_MS = 750;
 final int TITLE_APPLE_FALL_DURATION_MS = 900;
 final float TITLE_APPLE_WIDTH = 44;
 final float TITLE_APPLE_HEIGHT = 33;
-final float TITLE_BGM_VOLUME_RATIO = 0.5;
 final String TITLE_TEXT = "リンゴがあります";
 
 PFont titleFont;
@@ -48,11 +47,7 @@ void setupTitleScreen() {
     ) {
       titleBackgroundMusic = javax.sound.sampled.AudioSystem.getClip();
       titleBackgroundMusic.open(playbackStream);
-      javax.sound.sampled.FloatControl gainControl =
-        (javax.sound.sampled.FloatControl) titleBackgroundMusic.getControl(
-          javax.sound.sampled.FloatControl.Type.MASTER_GAIN
-        );
-      gainControl.setValue((float)(20 * java.lang.Math.log10(TITLE_BGM_VOLUME_RATIO)));
+      setTitleBackgroundMusicVolume(gameVolume);
     }
   } catch (
     java.io.IOException
@@ -70,6 +65,16 @@ void startTitleBackgroundMusic() {
 
   titleBackgroundMusic.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
   titleBackgroundMusicStarted = true;
+}
+
+void stopTitleBackgroundMusic() {
+  if (titleBackgroundMusic == null) {
+    return;
+  }
+
+  titleBackgroundMusic.stop();
+  titleBackgroundMusic.setFramePosition(0);
+  titleBackgroundMusicStarted = false;
 }
 
 void drawTitleScreen() {

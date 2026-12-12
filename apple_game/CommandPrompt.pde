@@ -149,6 +149,8 @@ void drawCommandPrompt() {
   fill(0, 0, 0, 145);
   rect(0, 0, width, height);
 
+  drawCommandPromptSuggestions();
+
   textFont(commandPromptFont);
   float inputTop = 540;
   float inputHeight = height - inputTop;
@@ -174,6 +176,51 @@ void drawCommandPrompt() {
   String caret = (millis() / 500) % 2 == 0 ? "_" : "";
   fill(255);
   text(visibleInput + caret, 32, inputTop + inputHeight / 2.0);
+  popStyle();
+}
+
+void drawCommandPromptSuggestions() {
+  float panelWidth = min(width - 48, 640);
+  float panelX = (width - panelWidth) / 2.0;
+  float panelTop = height - 302;
+  float secondColumnX = panelX + panelWidth / 2.0 + 12;
+
+  pushStyle();
+  rectMode(CORNER);
+  noStroke();
+  fill(0, 0, 0, 210);
+  rect(panelX, panelTop, panelWidth, 226);
+
+  textFont(commandPromptFont);
+  textAlign(LEFT, CENTER);
+  fill(255);
+  textSize(18);
+  text("Available commands", panelX + 24, panelTop + 22);
+
+  textSize(14);
+  fill(190, 220, 255);
+  text("Colors", panelX + 24, panelTop + 48);
+  fill(255, 220, 180);
+  text("Special effects", secondColumnX, panelTop + 48);
+
+  textSize(16);
+  fill(255);
+  for (int i = 0; i < commandAppleColorNames.length; i++) {
+    text(
+      "/" + commandAppleColorNames[i],
+      panelX + 24,
+      panelTop + 70 + i * 21
+    );
+  }
+
+  String[] specialCommands = {"P2HACKS", "real", "sad", "party", "explosion"};
+  for (int i = 0; i < specialCommands.length; i++) {
+    text(
+      "/" + specialCommands[i],
+      secondColumnX,
+      panelTop + 70 + i * 21
+    );
+  }
   popStyle();
 }
 

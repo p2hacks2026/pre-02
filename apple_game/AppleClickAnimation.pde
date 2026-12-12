@@ -27,8 +27,7 @@ boolean handleAppleClickAnimationMousePressed() {
     return false;
   }
   if (screenState != GAME_SCREEN
-    || isCommandPromptOpen
-    || (!isAppleInInitialState() && appleBreakClickCount == 0)) {
+    || isCommandPromptOpen) {
     return false;
   }
 
@@ -38,6 +37,13 @@ boolean handleAppleClickAnimationMousePressed() {
     || mouseX > targetCenterX + APPLE_CLICK_TARGET_SIZE / 2.0
     || mouseY < targetCenterY - APPLE_CLICK_TARGET_SIZE / 2.0
     || mouseY > targetCenterY + APPLE_CLICK_TARGET_SIZE / 2.0) {
+    return false;
+  }
+
+  if (appleBreakStage >= 1) {
+    return true;
+  }
+  if (!isAppleInInitialState() && appleBreakClickCount == 0) {
     return false;
   }
 

@@ -3,6 +3,7 @@ final int TITLE_APPLE_ZOOM_DURATION_MS = 750;
 final int TITLE_APPLE_FALL_DURATION_MS = 900;
 final float TITLE_APPLE_WIDTH = 44;
 final float TITLE_APPLE_HEIGHT = 33;
+final float TITLE_BGM_VOLUME_RATIO = 0.5;
 final String TITLE_TEXT = "リンゴがあります";
 
 PFont titleFont;
@@ -10,6 +11,8 @@ float titleTextX;
 float titleTextBaselineY;
 float titleAppleX;
 float titleAppleY;
+javax.sound.sampled.Clip titleBackgroundMusic;
+boolean titleBackgroundMusicStarted = false;
 
 void setupTitleScreen() {
   titleFont = createFont("SansSerif", TITLE_FONT_SIZE, true);
@@ -21,6 +24,43 @@ void setupTitleScreen() {
   titleTextBaselineY = (height - textAscent() - textDescent()) / 2 + textAscent();
   titleAppleX = 580;
   titleAppleY = 310;
+
+  try (
+    javax.sound.sampled.AudioInputStream sourceStream =
+      javax.sound.sampled.AudioSystem.getAudioInputStream(
+        new java.io.File(dataPath("bgm/apple_BGM.wav"))
+      )
+  ) {
+    javax.sound.sampled.AudioFormat sourceFormat = sourceStream.getFormat();
+    javax.sound.sampled.AudioFormat playbackFormat =
+      new javax.sound.sampled.AudioFormat(
+        javax.sound.sampled.AudioFormat.Encoding.PCM_SIGNED,
+        sourceFormat.getSampleRate(),
+        16,
+        sourceFormat.getChannels(),
+        sourceFormat.getChannels() * 2,
+        sourceFormat.getSampleRate(),
+        false
+      );
+    try (
+      javax.sound.sampled.AudioInputStream playbackStream =
+        javax.sound.sampled.AudioSystem.getAudioInputStream(playbackFormat, sourceStream)
+    ) {
+      titleBackgroundMusic = javax.sound.sampled.AudioSystem.getClip();
+      titleBackgroundMusic.open(playbackStream);
+      javax.sound.sampled.FloatControl gainControl =
+        (javax.sound.sampled.FloatControl) titleBackgroundMusic.getControl(
+          javax.sound.sampled.FloatControl.Type.MASTER_GAIN
+        );
+      gainControl.setValue((float)(20 * java.lang.Math.log10(TITLE_BGM_VOLUME_RATIO)));
+    }
+  } catch (
+    java.io.IOException
+    | javax.sound.sampled.UnsupportedAudioFileException
+    | javax.sound.sampled.LineUnavailableException exception
+  ) {
+    throw new RuntimeException("BGMを読み込めません: data/bgm/apple_BGM.wav", exception);
+  }
 }
 
 void drawTitleScreen() {
@@ -39,6 +79,11 @@ void drawTitleText(float alpha) {
 void handleTitleScreenMousePressed() {
   if (screenState != TITLE_SCREEN) {
     return;
+  }
+
+  if (!titleBackgroundMusicStarted) {
+    titleBackgroundMusic.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
+    titleBackgroundMusicStarted = true;
   }
 
   float titleAppleHitRadius = TITLE_APPLE_WIDTH * 0.35;

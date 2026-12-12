@@ -19,6 +19,8 @@ boolean handleAppleBreakMousePressed(float pressX, float pressY) {
   if (screenState != GAME_SCREEN
     || !appleIsVisible
     || isAppleCuttingMode
+    || isAppleZoomMode
+    || appleZoomOffset != 0
     || isGameInputLocked
     || isAnotherGameKeyDown(-1)
     || appleIsCut

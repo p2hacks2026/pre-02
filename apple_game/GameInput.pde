@@ -487,6 +487,7 @@ void drawFullscreenBlackBars() {
   pushMatrix();
   resetMatrix();
   pushStyle();
+  hint(DISABLE_DEPTH_TEST);
   rectMode(CORNER);
   noStroke();
   fill(0);
@@ -524,6 +525,7 @@ void drawFullscreenBlackBars() {
   }
 
   popStyle();
+  hint(ENABLE_DEPTH_TEST);
   popMatrix();
 }
 

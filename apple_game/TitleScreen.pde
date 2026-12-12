@@ -98,7 +98,7 @@ void handleTitleScreenMousePressed() {
   startTitleBackgroundMusic();
 
   float titleAppleHitRadius = TITLE_APPLE_WIDTH * 0.35;
-  if (dist(mouseX, mouseY, titleAppleX, titleAppleY) <= titleAppleHitRadius) {
+  if (dist(gameMouseX(), gameMouseY(), titleAppleX, titleAppleY) <= titleAppleHitRadius) {
     beginTitleAppleZoom();
   } else {
     beginTitleAppleFall();

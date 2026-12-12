@@ -228,8 +228,8 @@ void drawAppleMagnifierCursor() {
     imageMode(CORNER);
     image(
       appleMagnifierCursorImage,
-      mouseX - 20,
-      mouseY - 20,
+      gameMouseX() - 20,
+      gameMouseY() - 20,
       APPLE_MAGNIFIER_CURSOR_SIZE,
       APPLE_MAGNIFIER_CURSOR_SIZE
     );
@@ -238,7 +238,7 @@ void drawAppleMagnifierCursor() {
 }
 
 boolean isMouseOverAppleClickTarget() {
-  return isMouseOverAppleClickTarget(mouseX, mouseY);
+  return isMouseOverAppleClickTarget(gameMouseX(), gameMouseY());
 }
 
 boolean isMouseOverAppleClickTarget(float pointX, float pointY) {
@@ -259,7 +259,7 @@ boolean isAppleClickTargetAvailable() {
 }
 
 boolean isMouseOverAppleClickLeaf10Target() {
-  return isMouseOverAppleClickLeaf10Target(mouseX, mouseY);
+  return isMouseOverAppleClickLeaf10Target(gameMouseX(), gameMouseY());
 }
 
 boolean isMouseOverAppleClickLeaf10Target(float pointX, float pointY) {
@@ -275,7 +275,7 @@ boolean isMouseOverAppleClickLeaf10Target(float pointX, float pointY) {
 }
 
 boolean isMouseOverAppleClickDrop23Target() {
-  return isMouseOverAppleClickDrop23Target(mouseX, mouseY);
+  return isMouseOverAppleClickDrop23Target(gameMouseX(), gameMouseY());
 }
 
 boolean isMouseOverAppleClickDrop23Target(float pointX, float pointY) {
@@ -291,7 +291,7 @@ boolean isMouseOverAppleClickDrop23Target(float pointX, float pointY) {
 }
 
 boolean isMouseOverAppleClickSprout7Target() {
-  return isMouseOverAppleClickSprout7Target(mouseX, mouseY);
+  return isMouseOverAppleClickSprout7Target(gameMouseX(), gameMouseY());
 }
 
 boolean isMouseOverAppleClickSprout7Target(float pointX, float pointY) {

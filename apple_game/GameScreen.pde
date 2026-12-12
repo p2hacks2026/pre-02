@@ -9,7 +9,7 @@ void drawGameScreen() {
   }
   if (isAppleSwordScene) {
     drawAppleSwordScene();
-    drawAppleHitbox();
+    drawAppleClickAnimation();
     return;
   }
   updateAppleReaction();
@@ -36,7 +36,7 @@ void drawGameScreen() {
   } else if (appleIsVisible && appleClickAnimationFrame < 0) {
     drawApple();
   }
-  drawAppleHitbox();
+  drawAppleClickAnimation();
   drawHeartReaction();
   drawFallingApples();
   drawPartyApples();
@@ -74,7 +74,9 @@ void drawGameScreen() {
     if (isAppleZoomMode) {
       text("up_wheel：＋    down_wheel：ー", width / 2.0, height * 0.82);
     }
-    text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
+    if (appleClickAnimationFrame < 0) {
+      text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
+    }
     popStyle();
   }
 

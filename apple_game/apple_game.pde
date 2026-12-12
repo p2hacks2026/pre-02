@@ -1,5 +1,5 @@
 public void settings() {
-  size(GAME_WIDTH, GAME_HEIGHT);
+  size(GAME_WIDTH, GAME_HEIGHT, P3D);
   smooth();
 }
 
@@ -10,6 +10,7 @@ void setup() {
   loadAppleReactionAssets();
   loadAppleFlyAssets();
   loadAppleClickAnimationAssets();
+  loadThreeDAppleAssets();
   setupTitleScreen();
 }
 

@@ -312,21 +312,6 @@ void drawAppleAwakenedSword() {
   translate(swordPivot.x, swordPivot.y);
   rotate(isSecretSwordSwinging ? getSecretSwordSwingAngle() : 0);
   scale(1, -1);
-  if (isSecretSwordSwinging) {
-    pushStyle();
-    rectMode(CENTER);
-    stroke(110, 220, 130, 170);
-    strokeWeight(2);
-    fill(150, 245, 165, 65);
-    rect(
-      0,
-      swordImageHeight * (SECRET_SWORD_PIVOT_Y_RATIO + 0.16),
-      width * SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE * SECRET_SWORD_SCALE,
-      height * SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE * SECRET_SWORD_SCALE
-    );
-    popStyle();
-  }
-
   image(
     awakenedSwordImage,
     0,

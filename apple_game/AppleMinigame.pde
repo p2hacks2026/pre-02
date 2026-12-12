@@ -12,6 +12,11 @@ int appleMinigameNextSpawnAt = 0;
 int appleMinigameInvulnerableUntil = 0;
 final int APPLE_MINIGAME_MAX_ENEMIES = 20;
 final int APPLE_MINIGAME_HIT_INVULNERABILITY_MS = 1000;
+final float APPLE_MINIGAME_PLAYER_HITBOX_SCALE = 0.891;
+final float APPLE_MINIGAME_PLAYER_HITBOX_TOP_TRIM_RATIO = 0.10;
+final float APPLE_MINIGAME_VIRUS_HITBOX_SCALE = 0.80;
+final float APPLE_MINIGAME_VIRUS_HITBOX_CENTER_X_OFFSET_RATIO = 0.10;
+final float APPLE_MINIGAME_VIRUS_HITBOX_TOP_TRIM_RATIO = 0.05;
 
 class VirusEnemy {
   float x;
@@ -173,10 +178,67 @@ void spawnAppleMinigameVirus() {
 }
 
 boolean isVirusTouchingApple(VirusEnemy virus) {
-  float halfWidth = getAppleSwordSceneHalfWidth();
-  float halfHeight = getAppleSwordSceneHalfHeight();
-  return abs(virus.x - appleCenterX) <= halfWidth * 2
-    && abs(virus.y - appleCenterY) <= halfHeight * 2;
+  float playerHalfWidth = getAppleMinigamePlayerHitboxHalfWidth();
+  float playerHalfHeight = getAppleMinigamePlayerHitboxHalfHeight();
+  float virusHalfWidth = getAppleMinigameVirusHitboxHalfWidth();
+  float virusHalfHeight = getAppleMinigameVirusHitboxHalfHeight();
+  float virusCenterX = virus.x + getAppleMinigameVirusHitboxCenterOffsetX();
+  float virusCenterY = virus.y + getAppleMinigameVirusHitboxCenterOffsetY();
+  float playerCenterY = appleCenterY
+    + getAppleMinigamePlayerHitboxCenterOffsetY();
+
+  return abs(virusCenterX - appleCenterX) <= playerHalfWidth + virusHalfWidth
+    && abs(virusCenterY - playerCenterY) <= playerHalfHeight + virusHalfHeight;
+}
+
+float getAppleMinigamePlayerHitboxHalfWidth() {
+  return getAppleSwordSceneHalfWidth()
+    * APPLE_MINIGAME_PLAYER_HITBOX_SCALE;
+}
+
+float getAppleMinigamePlayerHitboxHalfHeight() {
+  float originalTop = appleVisibleTopRatio
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
+  float originalBottom = appleVisibleBottomRatio
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
+  float trimmedTop = originalTop
+    + (originalBottom - originalTop)
+    * APPLE_MINIGAME_PLAYER_HITBOX_TOP_TRIM_RATIO;
+  return (originalBottom - trimmedTop)
+    * APPLE_MINIGAME_PLAYER_HITBOX_SCALE / 2.0;
+}
+
+float getAppleMinigamePlayerHitboxCenterOffsetY() {
+  float originalTop = appleVisibleTopRatio
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
+  float originalBottom = appleVisibleBottomRatio
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
+  float trimmedTop = originalTop
+    + (originalBottom - originalTop)
+    * APPLE_MINIGAME_PLAYER_HITBOX_TOP_TRIM_RATIO;
+  return (trimmedTop + originalBottom) / 2.0;
+}
+
+float getAppleMinigameVirusHitboxHalfWidth() {
+  return getAppleSwordSceneHalfWidth()
+    * APPLE_MINIGAME_VIRUS_HITBOX_SCALE;
+}
+
+float getAppleMinigameVirusHitboxHalfHeight() {
+  return getAppleSwordSceneHalfHeight()
+    * APPLE_MINIGAME_VIRUS_HITBOX_SCALE
+    * (1 - APPLE_MINIGAME_VIRUS_HITBOX_TOP_TRIM_RATIO);
+}
+
+float getAppleMinigameVirusHitboxCenterOffsetX() {
+  return -getAppleSwordSceneHalfWidth()
+    * APPLE_MINIGAME_VIRUS_HITBOX_CENTER_X_OFFSET_RATIO;
+}
+
+float getAppleMinigameVirusHitboxCenterOffsetY() {
+  return getAppleSwordSceneHalfHeight()
+    * APPLE_MINIGAME_VIRUS_HITBOX_SCALE
+    * APPLE_MINIGAME_VIRUS_HITBOX_TOP_TRIM_RATIO;
 }
 
 boolean isVirusHitBySword(
@@ -184,8 +246,10 @@ boolean isVirusHitBySword(
   PVector swordPivot,
   float swordAngle
 ) {
-  float dx = virus.x - swordPivot.x;
-  float dy = virus.y - swordPivot.y;
+  float dx = virus.x + getAppleMinigameVirusHitboxCenterOffsetX()
+    - swordPivot.x;
+  float dy = virus.y + getAppleMinigameVirusHitboxCenterOffsetY()
+    - swordPivot.y;
   float cosine = cos(swordAngle);
   float sine = sin(swordAngle);
   float localX = cosine * dx + sine * dy;
@@ -197,8 +261,8 @@ boolean isVirusHitBySword(
     width * SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE * SECRET_SWORD_SCALE / 2.0;
   float hitboxHalfHeight =
     height * SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE * SECRET_SWORD_SCALE / 2.0;
-  float virusHalfWidth = getAppleSwordSceneHalfWidth();
-  float virusHalfHeight = getAppleSwordSceneHalfHeight();
+  float virusHalfWidth = getAppleMinigameVirusHitboxHalfWidth();
+  float virusHalfHeight = getAppleMinigameVirusHitboxHalfHeight();
   float enemyExtentX = abs(cosine) * virusHalfWidth
     + abs(sine) * virusHalfHeight;
   float enemyExtentY = abs(sine) * virusHalfWidth

@@ -1,4 +1,9 @@
 void drawGameScreen() {
+  if (isP2HacksThanksScreen) {
+    drawP2HacksThanksScreen();
+    return;
+  }
+
   updateAppleRabbitMovement();
   if (isAppleZoomMode) {
     updateAppleZoomButtonHold();

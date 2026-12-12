@@ -53,6 +53,7 @@ void resetGameState() {
   resetFallingApples();
   resetPartyMode();
   resetCommandPrompt();
+  resetP2HacksThanksScreen();
   isGameInputLocked = false;
 }
 

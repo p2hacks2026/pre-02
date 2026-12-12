@@ -5,7 +5,7 @@ final float PAUSE_PANEL_WIDTH = 560;
 final float PAUSE_PANEL_HEIGHT = 400;
 final float PAUSE_VOLUME_START_X = 175;
 final float PAUSE_VOLUME_END_X = 625;
-final float PAUSE_VOLUME_Y = 251;
+final float PAUSE_VOLUME_Y_OFFSET = 140;
 final float PAUSE_DEFAULT_VOLUME = 1.0;
 
 boolean isPauseMenuOpen = false;
@@ -119,7 +119,8 @@ void drawPauseCloseButton(float panelLeft, float panelTop) {
 }
 
 void drawPauseVolumeSection(float panelLeft, float panelTop) {
-  float sectionY = panelTop + 112;
+  float sectionY = panelTop + 102;
+  float volumeY = panelTop + PAUSE_VOLUME_Y_OFFSET;
   pushStyle();
   fill(55);
   textAlign(LEFT, CENTER);
@@ -136,7 +137,7 @@ void drawPauseVolumeSection(float panelLeft, float panelTop) {
   fill(220);
   rect(
     (PAUSE_VOLUME_START_X + PAUSE_VOLUME_END_X) / 2.0,
-    PAUSE_VOLUME_Y,
+    volumeY,
     trackWidth,
     8,
     4
@@ -144,7 +145,7 @@ void drawPauseVolumeSection(float panelLeft, float panelTop) {
   fill(170, 83, 75);
   rect(
     (PAUSE_VOLUME_START_X + knobX) / 2.0,
-    PAUSE_VOLUME_Y,
+    volumeY,
     knobX - PAUSE_VOLUME_START_X,
     8,
     4
@@ -152,33 +153,33 @@ void drawPauseVolumeSection(float panelLeft, float panelTop) {
   stroke(130, 75, 68);
   strokeWeight(1.5);
   fill(255);
-  ellipse(knobX, PAUSE_VOLUME_Y, 24, 24);
+  ellipse(knobX, volumeY, 24, 24);
   popStyle();
 }
 
 void drawPauseFullscreenToggle(float panelLeft, float panelTop) {
   float buttonX = panelLeft + 58;
-  float buttonY = panelTop + 167;
+  float buttonY = panelTop + 174;
   float buttonWidth = PAUSE_PANEL_WIDTH - 116;
   float switchWidth = 42;
   float switchHeight = 22;
   float switchX = buttonX + buttonWidth - switchWidth - 14;
-  float switchY = buttonY + 6;
+  float switchY = buttonY + 8;
 
   pushStyle();
   rectMode(CORNER);
   fill(255);
   stroke(205);
   strokeWeight(1);
-  rect(buttonX, buttonY, buttonWidth, 34, 8);
+  rect(buttonX, buttonY, buttonWidth, 38, 8);
 
   fill(55);
   textAlign(LEFT, CENTER);
   textSize(16);
-  text("全画面表示", buttonX + 16, buttonY + 17);
+  text("全画面表示", buttonX + 16, buttonY + 19);
   textAlign(RIGHT, CENTER);
   fill(110);
-  text(isGameFullscreen ? "オン" : "ウィンドウ", switchX - 10, buttonY + 17);
+  text(isGameFullscreen ? "オン" : "ウィンドウ", switchX - 10, buttonY + 19);
 
   noStroke();
   fill(isGameFullscreen ? color(170, 83, 75) : color(190));
@@ -195,36 +196,36 @@ void drawPauseFullscreenToggle(float panelLeft, float panelTop) {
 
 void drawPauseTitleButton(float panelLeft, float panelTop) {
   float buttonX = panelLeft + 58;
-  float buttonY = panelTop + 205;
+  float buttonY = panelTop + 230;
   float buttonWidth = PAUSE_PANEL_WIDTH - 116;
   pushStyle();
   rectMode(CORNER);
   fill(255);
   stroke(205);
   strokeWeight(1);
-  rect(buttonX, buttonY, buttonWidth, 56, 8);
+  rect(buttonX, buttonY, buttonWidth, 52, 8);
   textAlign(CENTER, CENTER);
   fill(55);
   textSize(19);
-  text("タイトルへ戻る", width / 2.0, buttonY + 28);
+  text("タイトルへ戻る", width / 2.0, buttonY + 26);
   popStyle();
 }
 
 void drawPauseAchievementsItem(float panelLeft, float panelTop) {
   float itemX = panelLeft + 58;
-  float itemY = panelTop + 278;
+  float itemY = panelTop + 300;
   float itemWidth = PAUSE_PANEL_WIDTH - 116;
   pushStyle();
   rectMode(CORNER);
   fill(255);
   stroke(220);
   strokeWeight(1);
-  rect(itemX, itemY, itemWidth, 78, 8);
+  rect(itemX, itemY, itemWidth, 60, 8);
   textAlign(CENTER, CENTER);
   noStroke();
   fill(55);
   textSize(18);
-  text("リンゴ図鑑", width / 2.0, itemY + 39);
+  text("リンゴ図鑑", width / 2.0, itemY + 30);
   popStyle();
 }
 
@@ -250,38 +251,39 @@ void handlePauseMenuMousePressed(float pointX, float pointY) {
   }
 
   float fullscreenToggleX = panelLeft + 58;
-  float fullscreenToggleY = panelTop + 167;
+  float fullscreenToggleY = panelTop + 174;
   if (pointX >= fullscreenToggleX
     && pointX <= fullscreenToggleX + PAUSE_PANEL_WIDTH - 116
     && pointY >= fullscreenToggleY
-    && pointY <= fullscreenToggleY + 34) {
+    && pointY <= fullscreenToggleY + 38) {
     toggleGameFullscreen();
     return;
   }
 
   float titleButtonX = panelLeft + 58;
-  float titleButtonY = panelTop + 205;
+  float titleButtonY = panelTop + 230;
   if (pointX >= titleButtonX
     && pointX <= titleButtonX + PAUSE_PANEL_WIDTH - 116
     && pointY >= titleButtonY
-    && pointY <= titleButtonY + 56) {
+    && pointY <= titleButtonY + 52) {
     returnToTitleFromPause();
     return;
   }
 
-  float achievementsY = panelTop + 278;
+  float achievementsY = panelTop + 300;
   if (pointX >= panelLeft + 58
     && pointX <= panelLeft + PAUSE_PANEL_WIDTH - 58
     && pointY >= achievementsY
-    && pointY <= achievementsY + 78) {
+    && pointY <= achievementsY + 60) {
     isPauseAchievementsOpen = true;
     return;
   }
 
+  float volumeY = panelTop + PAUSE_VOLUME_Y_OFFSET;
   if (pointX >= PAUSE_VOLUME_START_X - 12
     && pointX <= PAUSE_VOLUME_END_X + 12
-    && pointY >= PAUSE_VOLUME_Y - 18
-    && pointY <= PAUSE_VOLUME_Y + 18) {
+    && pointY >= volumeY - 18
+    && pointY <= volumeY + 18) {
     isPauseVolumeDragging = true;
     updatePauseVolumeFromMouse(pointX);
   }

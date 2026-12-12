@@ -353,13 +353,13 @@ void exitGameFullscreen() {
   java.awt.Frame frame = (java.awt.Frame) window;
   frame.dispose();
   frame.setUndecorated(false);
-  width = gameFullscreenWidth;
-  height = gameFullscreenHeight;
   surface.setSize(GAME_WIDTH, GAME_HEIGHT);
   frame.setBounds(gameWindowedBounds);
   frame.setVisible(true);
 
   isGameFullscreen = false;
+  width = GAME_WIDTH;
+  height = GAME_HEIGHT;
   gameFullscreenOffsetX = 0;
   gameFullscreenOffsetY = 0;
   gameFullscreenWidth = 0;

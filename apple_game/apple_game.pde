@@ -30,7 +30,13 @@ void draw() {
   imageMode(CENTER);
 
   if (isGameScreenFrozen && frozenGameFrame != null) {
-    image(frozenGameFrame, width / 2.0, height / 2.0);
+    image(
+      frozenGameFrame,
+      GAME_WIDTH / 2.0,
+      GAME_HEIGHT / 2.0,
+      GAME_WIDTH,
+      GAME_HEIGHT
+    );
   } else {
     if (screenState == TITLE_SCREEN) {
       drawTitleScreen();
@@ -42,14 +48,23 @@ void draw() {
       drawGameScreen();
     }
     if (shouldFreezeAfterFrame) {
-      frozenGameFrame = isGameFullscreen
-        ? get(
-          (int) gameFullscreenOffsetX,
-          (int) gameFullscreenOffsetY,
-          GAME_WIDTH,
-          GAME_HEIGHT
-        )
-        : get(0, 0, GAME_WIDTH, GAME_HEIGHT);
+      // Pixel reads use backing-pixel coordinates on high-density displays.
+      float captureScaleX = pixelWidth / (float) g.width;
+      float captureScaleY = pixelHeight / (float) g.height;
+      int captureX = round(
+        (isGameFullscreen ? gameFullscreenOffsetX : 0) * captureScaleX
+      );
+      int captureY = round(
+        (isGameFullscreen ? gameFullscreenOffsetY : 0) * captureScaleY
+      );
+      int captureWidth = round(GAME_WIDTH * captureScaleX);
+      int captureHeight = round(GAME_HEIGHT * captureScaleY);
+      frozenGameFrame = get(
+        captureX,
+        captureY,
+        captureWidth,
+        captureHeight
+      );
       isGameScreenFrozen = true;
       shouldFreezeAfterFrame = false;
     }

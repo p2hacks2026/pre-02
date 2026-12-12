@@ -1,5 +1,6 @@
 boolean[] gameKeysDown = new boolean[65536];
-boolean isGameFullscreen = false;
+volatile boolean isGameFullscreen = false;
+volatile boolean isGameFullscreenTransitionPending = false;
 boolean isFullscreenShortcutDown = false;
 float gameFullscreenOffsetX = 0;
 float gameFullscreenOffsetY = 0;
@@ -312,28 +313,33 @@ void enterGameFullscreen() {
     return;
   }
 
-  java.awt.Component nativeSurface = (java.awt.Component) surface.getNative();
-  java.awt.Window window = javax.swing.SwingUtilities.getWindowAncestor(nativeSurface);
-  if (!(window instanceof java.awt.Frame)) {
-    throw new IllegalStateException("全画面表示に切り替えるウィンドウを取得できません");
-  }
-
-  java.awt.Frame frame = (java.awt.Frame) window;
-  gameWindowedBounds = frame.getBounds();
-  java.awt.Rectangle screenBounds = frame.getGraphicsConfiguration().getBounds();
-  gameFullscreenWidth = screenBounds.width;
-  gameFullscreenHeight = screenBounds.height;
-  gameFullscreenOffsetX =
-    (screenBounds.width - GAME_WIDTH) / 2.0;
-  gameFullscreenOffsetY =
-    (screenBounds.height - GAME_HEIGHT) / 2.0;
-  frame.dispose();
-  frame.setUndecorated(true);
-  surface.setSize(screenBounds.width, screenBounds.height);
-  frame.setBounds(screenBounds);
-  frame.setVisible(true);
-  isGameFullscreen = true;
-  useGameLogicalViewport();
+  com.jogamp.newt.opengl.GLWindow nativeWindow = getGameFullscreenWindow();
+  com.jogamp.nativewindow.util.InsetsImmutable insets =
+    nativeWindow.getInsets();
+  gameWindowedBounds = new java.awt.Rectangle(
+    nativeWindow.getX() - insets.getLeftWidth(),
+    nativeWindow.getY() - insets.getTopHeight(),
+    nativeWindow.getWidth() + insets.getTotalWidth(),
+    nativeWindow.getHeight() + insets.getTotalHeight()
+  );
+  com.jogamp.newt.Screen display = nativeWindow.getScreen();
+  final int displayX = display.getX();
+  final int displayY = display.getY();
+  final int displayWidth = display.getWidth();
+  final int displayHeight = display.getHeight();
+  isGameFullscreenTransitionPending = true;
+  runGameFullscreenWindowChange(nativeWindow, new Runnable() {
+    public void run() {
+      try {
+        nativeWindow.setUndecorated(true);
+        nativeWindow.setTopLevelPosition(displayX, displayY);
+        nativeWindow.setTopLevelSize(displayWidth, displayHeight);
+        isGameFullscreen = true;
+      } finally {
+        isGameFullscreenTransitionPending = false;
+      }
+    }
+  });
 }
 
 void exitGameFullscreen() {
@@ -341,33 +347,53 @@ void exitGameFullscreen() {
     return;
   }
 
-  java.awt.Component nativeSurface = (java.awt.Component) surface.getNative();
-  java.awt.Window window = javax.swing.SwingUtilities.getWindowAncestor(nativeSurface);
-  if (!(window instanceof java.awt.Frame)) {
-    throw new IllegalStateException("全画面表示を解除するウィンドウを取得できません");
-  }
   if (gameWindowedBounds == null) {
     throw new IllegalStateException("ウィンドウ表示時のサイズを復元できません");
   }
 
-  java.awt.Frame frame = (java.awt.Frame) window;
-  frame.dispose();
-  frame.setUndecorated(false);
-  surface.setSize(GAME_WIDTH, GAME_HEIGHT);
-  frame.setBounds(gameWindowedBounds);
-  frame.setVisible(true);
+  com.jogamp.newt.opengl.GLWindow nativeWindow = getGameFullscreenWindow();
+  final java.awt.Rectangle windowedBounds = gameWindowedBounds;
+  isGameFullscreenTransitionPending = true;
+  runGameFullscreenWindowChange(nativeWindow, new Runnable() {
+    public void run() {
+      try {
+        nativeWindow.setUndecorated(false);
+        nativeWindow.setTopLevelPosition(windowedBounds.x, windowedBounds.y);
+        nativeWindow.setTopLevelSize(
+          windowedBounds.width,
+          windowedBounds.height
+        );
+        isGameFullscreen = false;
+        gameWindowedBounds = null;
+      } finally {
+        isGameFullscreenTransitionPending = false;
+      }
+    }
+  });
+}
 
-  isGameFullscreen = false;
-  width = GAME_WIDTH;
-  height = GAME_HEIGHT;
-  gameFullscreenOffsetX = 0;
-  gameFullscreenOffsetY = 0;
-  gameFullscreenWidth = 0;
-  gameFullscreenHeight = 0;
-  gameWindowedBounds = null;
+void runGameFullscreenWindowChange(
+  com.jogamp.newt.opengl.GLWindow nativeWindow,
+  Runnable change
+) {
+  nativeWindow.getScreen().getDisplay().getEDTUtil().invoke(false, change);
+}
+
+com.jogamp.newt.opengl.GLWindow getGameFullscreenWindow() {
+  Object nativeWindow = surface.getNative();
+  if (!(nativeWindow instanceof com.jogamp.newt.opengl.GLWindow)) {
+    throw new IllegalStateException(
+      "全画面表示に対応するGLWindowを取得できません: "
+        + nativeWindow.getClass().getName()
+    );
+  }
+  return (com.jogamp.newt.opengl.GLWindow) nativeWindow;
 }
 
 void toggleGameFullscreen() {
+  if (isGameFullscreenTransitionPending) {
+    return;
+  }
   if (isGameFullscreen) {
     exitGameFullscreen();
   } else {
@@ -377,9 +403,16 @@ void toggleGameFullscreen() {
 
 void useGameLogicalViewport() {
   if (!isGameFullscreen) {
+    width = GAME_WIDTH;
+    height = GAME_HEIGHT;
+    gameFullscreenOffsetX = 0;
+    gameFullscreenOffsetY = 0;
+    gameFullscreenWidth = 0;
+    gameFullscreenHeight = 0;
     return;
   }
 
+  updateGameFullscreenViewport();
   width = GAME_WIDTH;
   height = GAME_HEIGHT;
 }
@@ -400,8 +433,35 @@ boolean isInsideGameViewport(float x, float y) {
   return x >= 0 && x < GAME_WIDTH && y >= 0 && y < GAME_HEIGHT;
 }
 
+boolean shouldIgnoreFullscreenMousePress() {
+  return isGameFullscreen
+    && !isInsideGameViewport(gameMouseX(), gameMouseY())
+    && !isAppleMinigameActive();
+}
+
 boolean isAppleMinigameActive() {
-  return isAppleSwordScene && hasAwakenedSword && !isAppleMinigameGameOver;
+  return isAppleMoveMode
+    && isAppleSwordScene
+    && hasAwakenedSword
+    && !isAppleMinigameGameOver;
+}
+
+void updateGameFullscreenViewport() {
+  if (!isGameFullscreen) {
+    return;
+  }
+
+  com.jogamp.newt.opengl.GLWindow nativeWindow = getGameFullscreenWindow();
+  int surfaceWidth = nativeWindow.getWidth();
+  int surfaceHeight = nativeWindow.getHeight();
+  if (surfaceWidth <= 0 || surfaceHeight <= 0) {
+    return;
+  }
+
+  gameFullscreenWidth = surfaceWidth;
+  gameFullscreenHeight = surfaceHeight;
+  gameFullscreenOffsetX = (surfaceWidth - GAME_WIDTH) / 2.0;
+  gameFullscreenOffsetY = (surfaceHeight - GAME_HEIGHT) / 2.0;
 }
 
 void drawFullscreenBlackBars() {

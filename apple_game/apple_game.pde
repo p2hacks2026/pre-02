@@ -85,9 +85,7 @@ void draw() {
 
 void mousePressed() {
   useGameLogicalViewport();
-  if (isGameFullscreen
-    && !isInsideGameViewport(gameMouseX(), gameMouseY())
-    && !isAppleMinigameActive()) {
+  if (shouldIgnoreFullscreenMousePress()) {
     return;
   }
   if (isPauseMenuOpen) {

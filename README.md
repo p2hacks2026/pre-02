@@ -56,7 +56,7 @@
 - processing
 
 ### 利用したフレームワーク・ライブラリ
-- ここには利用したフレームワークやライブラリを書きます。
+- Processing Sound Library（効果音の再生に使用。Processing の Contribution Manager からインストール）
 
 ### その他開発に使用したツール・サービス
 - ここにはその他開発に使用したツールやサービスを書きます。

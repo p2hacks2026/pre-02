@@ -1,4 +1,5 @@
 void drawGameScreen() {
+  updateAppleClickAnimation();
   updateAppleRabbitMovement();
   if (isAppleZoomMode) {
     updateAppleZoomButtonHold();
@@ -8,6 +9,7 @@ void drawGameScreen() {
   }
   if (isAppleSwordScene) {
     drawAppleSwordScene();
+    drawAppleHitbox();
     return;
   }
   updateAppleReaction();
@@ -34,6 +36,7 @@ void drawGameScreen() {
   } else if (appleIsVisible) {
     drawApple();
   }
+  drawAppleHitbox();
   drawHeartReaction();
   drawFallingApples();
   drawPartyApples();

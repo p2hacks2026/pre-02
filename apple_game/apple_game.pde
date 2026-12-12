@@ -8,6 +8,7 @@ void setup() {
   loadAppleAssets();
   loadAppleReactionAssets();
   loadAppleFlyAssets();
+  loadAppleClickAnimationAssets();
   setupTitleScreen();
 }
 

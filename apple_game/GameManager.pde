@@ -46,6 +46,7 @@ void resetAppleReactionState() {
 }
 
 void resetGameState() {
+  resetAppleClickAnimation();
   resetAppleReactionState();
   resetAppleMoveMode();
   resetAppleZoomMode();

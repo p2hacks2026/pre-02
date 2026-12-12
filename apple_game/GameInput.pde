@@ -1,7 +1,9 @@
 boolean[] gameKeysDown = new boolean[65536];
 
 void handleGameMousePressed() {
-  if (screenState == TITLE_SCREEN) {
+  if (handleAppleClickAnimationMousePressed()) {
+    return;
+  } else if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && isCommandPromptOpen) {
     return;

@@ -23,7 +23,7 @@ void handleAppleReactionKey(char pressedKey) {
     startAppleCuttingMode();
   } else if (reactionKey == 'E') {
     appleHasEyes = true;
-    appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
+    appleEyeRotation = atan2(gameMouseY() - height / 2.0, gameMouseX() - width / 2.0);
   } else if (reactionKey == 'D') {
     startFallPitAnimation();
   } else if (reactionKey == 'F') {
@@ -81,6 +81,6 @@ void handleAppleReactionMousePressed() {
 
 void updateAppleReaction() {
   if (appleHasEyes) {
-    appleEyeRotation = atan2(mouseY - height / 2.0, mouseX - width / 2.0);
+    appleEyeRotation = atan2(gameMouseY() - height / 2.0, gameMouseX() - width / 2.0);
   }
 }

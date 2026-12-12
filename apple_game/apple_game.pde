@@ -14,7 +14,19 @@ void setup() {
 }
 
 void draw() {
-  background(255);
+  useGameLogicalViewport();
+  if (isGameFullscreen) {
+    background(0);
+    translate(gameFullscreenOffsetX, gameFullscreenOffsetY);
+    pushStyle();
+    rectMode(CORNER);
+    noStroke();
+    fill(255);
+    rect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+    popStyle();
+  } else {
+    background(255);
+  }
   imageMode(CENTER);
 
   if (isGameScreenFrozen && frozenGameFrame != null) {
@@ -30,7 +42,14 @@ void draw() {
       drawGameScreen();
     }
     if (shouldFreezeAfterFrame) {
-      frozenGameFrame = get();
+      frozenGameFrame = isGameFullscreen
+        ? get(
+          (int) gameFullscreenOffsetX,
+          (int) gameFullscreenOffsetY,
+          GAME_WIDTH,
+          GAME_HEIGHT
+        )
+        : get(0, 0, GAME_WIDTH, GAME_HEIGHT);
       isGameScreenFrozen = true;
       shouldFreezeAfterFrame = false;
     }
@@ -44,24 +63,32 @@ void draw() {
   if (!isGameScreenFrozen) {
     drawAppleMagnifierCursor();
   }
+  drawFullscreenBlackBars();
 }
 
 void mousePressed() {
+  useGameLogicalViewport();
+  if (isGameFullscreen
+    && !isInsideGameViewport(gameMouseX(), gameMouseY())
+    && !isAppleMinigameActive()) {
+    return;
+  }
   if (isPauseMenuOpen) {
-    handlePauseMenuMousePressed(mouseX, mouseY);
+    handlePauseMenuMousePressed(gameMouseX(), gameMouseY());
     return;
   }
   if (isGameScreenFrozen) {
-    if (isPauseButtonAvailable() && isPauseButtonHit(mouseX, mouseY)) {
+    if (isPauseButtonAvailable()
+      && isPauseButtonHit(gameMouseX(), gameMouseY())) {
       openPauseMenu();
     }
     return;
   }
-  if (isPauseButtonAvailable() && isPauseButtonHit(mouseX, mouseY)) {
+  if (isPauseButtonAvailable() && isPauseButtonHit(gameMouseX(), gameMouseY())) {
     openPauseMenu();
     return;
   }
-  if (beginAppleDeformationCandidate(mouseX, mouseY)
+  if (beginAppleDeformationCandidate(gameMouseX(), gameMouseY())
     || isAppleDeformationInputLocked()) {
     return;
   }
@@ -69,17 +96,19 @@ void mousePressed() {
 }
 
 void mouseDragged() {
+  useGameLogicalViewport();
   if (isPauseMenuOpen) {
-    handlePauseMenuMouseDragged(mouseX, mouseY);
+    handlePauseMenuMouseDragged(gameMouseX(), gameMouseY());
     return;
   }
   if (isGameScreenFrozen) {
     return;
   }
-  updateAppleDeformationDrag(mouseX, mouseY);
+  updateAppleDeformationDrag(gameMouseX(), gameMouseY());
 }
 
 void mouseReleased() {
+  useGameLogicalViewport();
   if (isPauseMenuOpen) {
     handlePauseMenuMouseReleased();
     return;
@@ -91,16 +120,21 @@ void mouseReleased() {
     isPauseMenuReleasePending = false;
     return;
   }
-  if (finishAppleDeformationMouse(mouseX, mouseY)) {
+  if (finishAppleDeformationMouse(gameMouseX(), gameMouseY())) {
     return;
   }
   handleGameMouseReleased();
 }
 
 void mouseWheel(processing.event.MouseEvent event) {
+  useGameLogicalViewport();
   if (isPauseMenuOpen) {
     if (isPauseAchievementsOpen) {
-      handleAppleCatalogMouseWheel(mouseX, mouseY, event.getCount());
+      handleAppleCatalogMouseWheel(
+        gameMouseX(),
+        gameMouseY(),
+        event.getCount()
+      );
     }
     return;
   }
@@ -111,6 +145,14 @@ void mouseWheel(processing.event.MouseEvent event) {
 }
 
 void keyPressed() {
+  useGameLogicalViewport();
+  if (isControlF4Pressed()) {
+    if (!isFullscreenShortcutDown) {
+      isFullscreenShortcutDown = true;
+      toggleGameFullscreen();
+    }
+    return;
+  }
   if (handleGameShortcutKeyPressed()) {
     return;
   }
@@ -121,6 +163,7 @@ void keyPressed() {
 }
 
 void keyTyped() {
+  useGameLogicalViewport();
   if (isPauseMenuOpen
     || isGameScreenFrozen
     || shouldFreezeAfterFrame
@@ -132,6 +175,10 @@ void keyTyped() {
 }
 
 void keyReleased() {
+  if (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_F4) {
+    isFullscreenShortcutDown = false;
+  }
+  useGameLogicalViewport();
   handleGameShortcutKeyReleased();
   if (isPauseMenuOpen) {
     handlePauseMenuKeyReleased();

@@ -270,7 +270,7 @@ void drawApple() {
   if (appleHasEyes) {
     image(eyeWhiteImage, appleCenterX, appleCenterY, GAME_APPLE_WIDTH, GAME_APPLE_HEIGHT);
 
-    float distanceToCursor = dist(mouseX, mouseY, appleCenterX, appleCenterY);
+    float distanceToCursor = dist(gameMouseX(), gameMouseY(), appleCenterX, appleCenterY);
     float lookAmount = constrain(distanceToCursor / (min(width, height) / 2.0), 0, 1);
     float pupilOffset = 8 * 2 * lookAmount;
     float pupilOffsetX = cos(appleEyeRotation) * pupilOffset;
@@ -304,8 +304,8 @@ boolean isMouseOverApple() {
     + (appleIsCut ? 20 : isRealApple ? -30 : 0) * getAppleZoomScale();
   float appleHitCenterY = appleCenterY
     + (appleIsCut ? 8 : isRealApple ? -30 : 0) * getAppleZoomScale();
-  return mouseX >= appleHitCenterX - appleWidth / 2.0
-    && mouseX <= appleHitCenterX + appleWidth / 2.0
-    && mouseY >= appleHitCenterY - appleHeight / 2.0
-    && mouseY <= appleHitCenterY + appleHeight / 2.0;
+  return gameMouseX() >= appleHitCenterX - appleWidth / 2.0
+    && gameMouseX() <= appleHitCenterX + appleWidth / 2.0
+    && gameMouseY() >= appleHitCenterY - appleHeight / 2.0
+    && gameMouseY() <= appleHitCenterY + appleHeight / 2.0;
 }

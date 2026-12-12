@@ -48,9 +48,9 @@ void handleAppleCuttingMousePressed() {
 }
 
 boolean isMouseOverAppleCutHalf(float halfCenterX) {
-  return abs(mouseX - halfCenterX)
+  return abs(gameMouseX() - halfCenterX)
       <= GAME_APPLE_WIDTH * APPLE_CUT_HALF_HIT_WIDTH_RATIO / 2.0
-    && abs(mouseY - appleCenterY)
+    && abs(gameMouseY() - appleCenterY)
       <= GAME_APPLE_HEIGHT * APPLE_CUT_HALF_HIT_HEIGHT_RATIO / 2.0;
 }
 

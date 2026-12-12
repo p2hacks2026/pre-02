@@ -44,10 +44,10 @@ void adjustAppleZoom(int direction) {
 }
 
 boolean isAppleZoomButtonAt(float centerY) {
-  return mouseX >= APPLE_ZOOM_BUTTON_X - APPLE_ZOOM_BUTTON_SIZE / 2
-    && mouseX <= APPLE_ZOOM_BUTTON_X + APPLE_ZOOM_BUTTON_SIZE / 2
-    && mouseY >= centerY - APPLE_ZOOM_BUTTON_SIZE / 2
-    && mouseY <= centerY + APPLE_ZOOM_BUTTON_SIZE / 2;
+  return gameMouseX() >= APPLE_ZOOM_BUTTON_X - APPLE_ZOOM_BUTTON_SIZE / 2
+    && gameMouseX() <= APPLE_ZOOM_BUTTON_X + APPLE_ZOOM_BUTTON_SIZE / 2
+    && gameMouseY() >= centerY - APPLE_ZOOM_BUTTON_SIZE / 2
+    && gameMouseY() <= centerY + APPLE_ZOOM_BUTTON_SIZE / 2;
 }
 
 void handleAppleZoomMousePressed() {

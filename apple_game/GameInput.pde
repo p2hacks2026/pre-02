@@ -1,7 +1,14 @@
 boolean[] gameKeysDown = new boolean[65536];
+boolean isGameFullscreen = false;
+boolean isFullscreenShortcutDown = false;
+float gameFullscreenOffsetX = 0;
+float gameFullscreenOffsetY = 0;
+int gameFullscreenWidth = 0;
+int gameFullscreenHeight = 0;
+java.awt.Rectangle gameWindowedBounds;
 
 void handleGameMousePressed() {
-  handleGameMousePressedAt(mouseX, mouseY);
+  handleGameMousePressedAt(gameMouseX(), gameMouseY());
 }
 
 void handleGameMousePressedAt(float pressX, float pressY) {
@@ -18,6 +25,9 @@ void handleGameMousePressedAt(float pressX, float pressY) {
   } else if (screenState == GAME_SCREEN && isExplosionAnimationPlaying) {
     return;
   } else if (screenState == GAME_SCREEN && isAppleSwordScene) {
+    if (hasAwakenedSword && mouseButton == LEFT) {
+      beginSecretSwordSwing();
+    }
     return;
   } else if (screenState == GAME_SCREEN
     && handleAppleBreakMousePressed(pressX, pressY)) {
@@ -149,14 +159,6 @@ void handleGameKeyPressed() {
   }
 
   if (isAppleMoveMode) {
-    if (isAppleSwordScene
-      && pressedKeyCode == java.awt.event.KeyEvent.VK_SPACE) {
-      if (!isSecretSwordSwingKeyDown) {
-        beginSecretSwordSwing();
-      }
-      isSecretSwordSwingKeyDown = true;
-      return;
-    }
     setAppleMoveKeyState(key, true);
     return;
   }
@@ -260,9 +262,6 @@ void handleGameKeyReleased() {
   if (screenState == GAME_SCREEN && isAppleClickAnimationPlaying()) {
     return;
   }
-  if (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
-    isSecretSwordSwingKeyDown = false;
-  }
 
   if (isCommandPromptOpen) {
     return;
@@ -301,6 +300,156 @@ void handleGameMouseWheel(processing.event.MouseEvent event) {
 boolean isControlRPressed() {
   return keyEvent.isControlDown()
     && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_R;
+}
+
+boolean isControlF4Pressed() {
+  return keyEvent.isControlDown()
+    && keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_F4;
+}
+
+void enterGameFullscreen() {
+  if (isGameFullscreen) {
+    return;
+  }
+
+  java.awt.Component nativeSurface = (java.awt.Component) surface.getNative();
+  java.awt.Window window = javax.swing.SwingUtilities.getWindowAncestor(nativeSurface);
+  if (!(window instanceof java.awt.Frame)) {
+    throw new IllegalStateException("全画面表示に切り替えるウィンドウを取得できません");
+  }
+
+  java.awt.Frame frame = (java.awt.Frame) window;
+  gameWindowedBounds = frame.getBounds();
+  java.awt.Rectangle screenBounds = frame.getGraphicsConfiguration().getBounds();
+  gameFullscreenWidth = screenBounds.width;
+  gameFullscreenHeight = screenBounds.height;
+  gameFullscreenOffsetX =
+    (screenBounds.width - GAME_WIDTH) / 2.0;
+  gameFullscreenOffsetY =
+    (screenBounds.height - GAME_HEIGHT) / 2.0;
+  frame.dispose();
+  frame.setUndecorated(true);
+  surface.setSize(screenBounds.width, screenBounds.height);
+  frame.setBounds(screenBounds);
+  frame.setVisible(true);
+  isGameFullscreen = true;
+  useGameLogicalViewport();
+}
+
+void exitGameFullscreen() {
+  if (!isGameFullscreen) {
+    return;
+  }
+
+  java.awt.Component nativeSurface = (java.awt.Component) surface.getNative();
+  java.awt.Window window = javax.swing.SwingUtilities.getWindowAncestor(nativeSurface);
+  if (!(window instanceof java.awt.Frame)) {
+    throw new IllegalStateException("全画面表示を解除するウィンドウを取得できません");
+  }
+  if (gameWindowedBounds == null) {
+    throw new IllegalStateException("ウィンドウ表示時のサイズを復元できません");
+  }
+
+  java.awt.Frame frame = (java.awt.Frame) window;
+  frame.dispose();
+  frame.setUndecorated(false);
+  width = gameFullscreenWidth;
+  height = gameFullscreenHeight;
+  surface.setSize(GAME_WIDTH, GAME_HEIGHT);
+  frame.setBounds(gameWindowedBounds);
+  frame.setVisible(true);
+
+  isGameFullscreen = false;
+  gameFullscreenOffsetX = 0;
+  gameFullscreenOffsetY = 0;
+  gameFullscreenWidth = 0;
+  gameFullscreenHeight = 0;
+  gameWindowedBounds = null;
+}
+
+void toggleGameFullscreen() {
+  if (isGameFullscreen) {
+    exitGameFullscreen();
+  } else {
+    enterGameFullscreen();
+  }
+}
+
+void useGameLogicalViewport() {
+  if (!isGameFullscreen) {
+    return;
+  }
+
+  width = GAME_WIDTH;
+  height = GAME_HEIGHT;
+}
+
+float gameMouseX() {
+  return isGameFullscreen
+    ? mouseX - gameFullscreenOffsetX
+    : mouseX;
+}
+
+float gameMouseY() {
+  return isGameFullscreen
+    ? mouseY - gameFullscreenOffsetY
+    : mouseY;
+}
+
+boolean isInsideGameViewport(float x, float y) {
+  return x >= 0 && x < GAME_WIDTH && y >= 0 && y < GAME_HEIGHT;
+}
+
+boolean isAppleMinigameActive() {
+  return isAppleSwordScene && hasAwakenedSword && !isAppleMinigameGameOver;
+}
+
+void drawFullscreenBlackBars() {
+  if (!isGameFullscreen) {
+    return;
+  }
+
+  pushMatrix();
+  resetMatrix();
+  pushStyle();
+  rectMode(CORNER);
+  noStroke();
+  fill(0);
+
+  float gameBottom = gameFullscreenOffsetY + GAME_HEIGHT;
+  float visibleGameTop = max(0, gameFullscreenOffsetY);
+  float visibleGameBottom = min(gameFullscreenHeight, gameBottom);
+  if (gameFullscreenOffsetY > 0) {
+    rect(0, 0, gameFullscreenWidth, gameFullscreenOffsetY);
+  }
+  if (gameBottom < gameFullscreenHeight) {
+    rect(
+      0,
+      gameBottom,
+      gameFullscreenWidth,
+      gameFullscreenHeight - gameBottom
+    );
+  }
+  if (gameFullscreenOffsetX > 0 && visibleGameBottom > visibleGameTop) {
+    rect(
+      0,
+      visibleGameTop,
+      gameFullscreenOffsetX,
+      visibleGameBottom - visibleGameTop
+    );
+  }
+  float gameRight = gameFullscreenOffsetX + GAME_WIDTH;
+  if (gameRight < gameFullscreenWidth && visibleGameBottom > visibleGameTop) {
+    rect(
+      gameRight,
+      visibleGameTop,
+      gameFullscreenWidth - gameRight,
+      visibleGameBottom - visibleGameTop
+    );
+  }
+
+  popStyle();
+  popMatrix();
 }
 
 void setGameKeyState(int keyCode, boolean isDown) {

@@ -2,6 +2,7 @@ final float APPLE_CATALOG_VIEWPORT_TOP = 88;
 final float APPLE_CATALOG_VIEWPORT_BOTTOM_MARGIN = 20;
 final float APPLE_CATALOG_CARD_HEIGHT = 90;
 final float APPLE_CATALOG_CARD_GAP = 10;
+final float APPLE_CATALOG_SECTION_HEADER_HEIGHT = 28;
 final float APPLE_CATALOG_SCROLLBAR_X = 534;
 final float APPLE_CATALOG_SCROLLBAR_WIDTH = 8;
 final float APPLE_CATALOG_SCROLLBAR_MIN_THUMB_HEIGHT = 30;
@@ -58,13 +59,32 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
   );
 
   imageMode(CORNER);
+  float contentY = 0;
+  String previousCategory = "";
   for (int i = 0; i < appleCatalogEntries.length; i++) {
     AppleCatalogEntry entry = appleCatalogEntries[i];
-    float cardY = viewportTop
-      + i * (APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP)
-      - appleCatalogScrollOffset;
+    String category = getAppleCatalogCategory(entry);
+    if (!category.equals(previousCategory)
+      && !category.equals("default")) {
+      float headerY = viewportTop + contentY - appleCatalogScrollOffset;
+      if (headerY >= viewportTop
+        && headerY + APPLE_CATALOG_SECTION_HEADER_HEIGHT
+          <= viewportTop + viewportHeight) {
+        drawAppleCatalogSectionHeader(
+          getAppleCatalogSectionTitle(category),
+          cardX,
+          headerY,
+          cardWidth
+        );
+      }
+      contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
+    }
+
+    float cardY = viewportTop + contentY - appleCatalogScrollOffset;
     if (cardY < viewportTop
       || cardY + APPLE_CATALOG_CARD_HEIGHT > viewportTop + viewportHeight) {
+      contentY += APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+      previousCategory = category;
       continue;
     }
 
@@ -108,15 +128,67 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     );
     fill(105);
     textSize(12);
+    String visibleMessage = entry.unlocked
+      || category.equals("command")
+      ? entry.message
+      : "？？？？？？？？？？";
     text(
-      entry.unlocked ? entry.message : "？？？？？？？？？？",
+      visibleMessage,
       cardX + 126,
       cardY + 39,
       cardWidth - 142,
       42
     );
+    contentY += APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+    previousCategory = category;
   }
   popStyle();
+}
+
+void drawAppleCatalogSectionHeader(
+  String title,
+  float x,
+  float y,
+  float width
+) {
+  pushStyle();
+  textAlign(LEFT, CENTER);
+  textSize(14);
+  fill(80);
+  text(title, x, y + APPLE_CATALOG_SECTION_HEADER_HEIGHT / 2.0);
+  float dividerX = x + textWidth(title) + 12;
+  stroke(205);
+  strokeWeight(1);
+  line(
+    dividerX,
+    y + APPLE_CATALOG_SECTION_HEADER_HEIGHT / 2.0,
+    x + width,
+    y + APPLE_CATALOG_SECTION_HEADER_HEIGHT / 2.0
+  );
+  popStyle();
+}
+
+String getAppleCatalogCategory(AppleCatalogEntry entry) {
+  if (entry.screenshotPath.equals("screenshots/default.png")) {
+    return "default";
+  }
+  if (entry.screenshotPath.startsWith("screenshots/keyboard/")) {
+    return "keyboard";
+  }
+  if (entry.screenshotPath.startsWith("screenshots/mouse/")) {
+    return "mouse";
+  }
+  return "command";
+}
+
+String getAppleCatalogSectionTitle(String category) {
+  if (category.equals("keyboard")) {
+    return "キーボード";
+  }
+  if (category.equals("mouse")) {
+    return "マウス";
+  }
+  return "コマンド";
 }
 
 float getAppleCatalogViewportTop(float panelTop) {
@@ -130,9 +202,18 @@ float getAppleCatalogViewportHeight() {
 }
 
 float getAppleCatalogContentHeight() {
-  return appleCatalogEntries.length
-    * (APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP)
-    - APPLE_CATALOG_CARD_GAP;
+  float contentHeight = 0;
+  String previousCategory = "";
+  for (int i = 0; i < appleCatalogEntries.length; i++) {
+    String category = getAppleCatalogCategory(appleCatalogEntries[i]);
+    if (!category.equals(previousCategory)
+      && !category.equals("default")) {
+      contentHeight += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
+    }
+    contentHeight += APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+    previousCategory = category;
+  }
+  return max(0, contentHeight - APPLE_CATALOG_CARD_GAP);
 }
 
 float getAppleCatalogMaxScrollOffset() {
@@ -143,12 +224,43 @@ float getAppleCatalogMaxScrollOffset() {
 }
 
 void snapAppleCatalogScrollOffsetToCard() {
-  float scrollStep = APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
-  appleCatalogScrollOffset = constrain(
-    round(appleCatalogScrollOffset / scrollStep) * scrollStep,
-    0,
-    getAppleCatalogMaxScrollOffset()
-  );
+  float maxScrollOffset = getAppleCatalogMaxScrollOffset();
+  float nearestOffset = maxScrollOffset;
+  float nearestDistance = abs(appleCatalogScrollOffset - maxScrollOffset);
+  for (int i = 0; i < appleCatalogEntries.length; i++) {
+    float cardOffset = constrain(
+      getAppleCatalogCardTopOffset(i),
+      0,
+      maxScrollOffset
+    );
+    float distance = abs(appleCatalogScrollOffset - cardOffset);
+    if (distance < nearestDistance) {
+      nearestOffset = cardOffset;
+      nearestDistance = distance;
+    }
+  }
+  appleCatalogScrollOffset = nearestOffset;
+}
+
+float getAppleCatalogCardTopOffset(int cardIndex) {
+  float contentY = 0;
+  String previousCategory = "";
+  for (int i = 0; i < cardIndex; i++) {
+    String category = getAppleCatalogCategory(appleCatalogEntries[i]);
+    if (!category.equals(previousCategory)
+      && !category.equals("default")) {
+      contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
+    }
+    contentY += APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+    previousCategory = category;
+  }
+
+  String category = getAppleCatalogCategory(appleCatalogEntries[cardIndex]);
+  if (!category.equals(previousCategory)
+    && !category.equals("default")) {
+    contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
+  }
+  return contentY;
 }
 
 float getAppleCatalogScrollbarThumbHeight(

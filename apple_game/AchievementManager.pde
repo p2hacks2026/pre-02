@@ -174,23 +174,10 @@ PImage frozenGameFrame;
 
 boolean handleGameShortcutKeyPressed() {
   int pressedKeyCode = keyEvent.getKeyCode();
-  boolean freezeKey = key == '['
-    || pressedKeyCode == java.awt.event.KeyEvent.VK_OPEN_BRACKET;
-  if (freezeKey) {
-    if (!isFreezeToggleKeyDown) {
-      isFreezeToggleKeyDown = true;
-      toggleGameScreenFreeze();
-    }
-    return true;
-  }
-
-  boolean screenshotKey = key == ']'
-    || pressedKeyCode == java.awt.event.KeyEvent.VK_CLOSE_BRACKET;
-  if (screenshotKey) {
-    if (!isScreenshotKeyDown) {
-      isScreenshotKeyDown = true;
-      saveGameScreenshot();
-    }
+  if (key == '['
+    || key == ']'
+    || pressedKeyCode == java.awt.event.KeyEvent.VK_OPEN_BRACKET
+    || pressedKeyCode == java.awt.event.KeyEvent.VK_CLOSE_BRACKET) {
     return true;
   }
   return false;

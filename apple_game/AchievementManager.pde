@@ -37,7 +37,7 @@ void setupAppleCatalog() {
   String[][] definitions = {
     {"screenshots/keyboard/a.png", "怒れるリンゴ", "いかれるリンゴを止めるものは誰もいない。", "初期状態でAキーを押す"},
     {"screenshots/keyboard/b.png", "ブルーなリンゴ", "本物の青りんご", "初期状態でBキーを押す"},
-    {"screenshots/keyboard/c.png", "カットリンゴ～みんなでおすそ分け～", "分けてうれしい", "初期状態でCキーを押す"},
+    {"screenshots/keyboard/c.png", "カットリンゴ～みんなでおすそ分け～", "分けてうれしい", "Cキーでノーマルアップルを押して、ハーフリンゴを二つ表示した"},
     {"screenshots/keyboard/d.png", "落ち行くリンゴ", "落としていいのは落される覚悟のあるやつだけだ", "初期状態でDキーを押す"},
     {"screenshots/keyboard/e.png", "目リンゴ", "リンゴはいつだってあなたを見ている", "初期状態でEキーを押す"},
     {"screenshots/keyboard/f.png", "飛ぶリンゴ", "落ちるのなら飛ぶことだってできるだろう", "初期状態でFキーを押す"},
@@ -50,7 +50,7 @@ void setupAppleCatalog() {
     {"screenshots/keyboard/m.png", "動くリンゴ", "歩みを止めるな。画面の上の彼方まで。", "初期状態でMキーを押す"},
     {"screenshots/keyboard/m_1m30s.png", "生き残ったリンゴ", "愛するあなたが故郷で待ってる", "mキーのゲームで1分半生き残る"},
     {"screenshots/keyboard/m_2m.png", "英雄のリンゴ", "ここまで耐えられるあなたも英雄", "mキーのゲームで2分生き延びる"},
-    {"screenshots/keyboard/m_gameover.png", "腐りゆくリンゴ", "早めに捨てよう", "初期状態でMキーを押す"},
+    {"screenshots/keyboard/m_gameover.png", "腐りゆくリンゴ", "早めに捨てよう", "Ｍキーゲームをゲームオーバーにしたとき。"},
     {"screenshots/keyboard/m_mini.png", "引き抜いたリンゴ", "この封印された剣を引き抜けたというのか", "mキーで剣を拾った。"},
     {"screenshots/keyboard/n.png", "命名されしリンゴ", "大事に育てよう", "Nキーでなずけをする"},
     {"screenshots/keyboard/o.png", "ドア付きリンゴ", "誰かが住んでるのかな？", "doorアニメーションが流れる"},
@@ -156,9 +156,9 @@ void unlockAppleCatalogInitialKey(char pressedKey) {
   }
   if (normalizedKey == 'm') {
     unlockAppleCatalogEntryByScreenshotPath("screenshots/keyboard/m.png");
-    unlockAppleCatalogEntryByScreenshotPath(
-      "screenshots/keyboard/m_gameover.png"
-    );
+    return;
+  }
+  if (normalizedKey == 'c') {
     return;
   }
   unlockAppleCatalogEntryByScreenshotPath(

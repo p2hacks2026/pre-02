@@ -1,7 +1,7 @@
 final float APPLE_CATALOG_VIEWPORT_TOP = 88;
 final float APPLE_CATALOG_VIEWPORT_BOTTOM_MARGIN = 20;
-final float APPLE_CATALOG_CARD_HEIGHT = 90;
-final float APPLE_CATALOG_CARD_GAP = 10;
+final float APPLE_CATALOG_CARD_HEIGHT = 80;
+final float APPLE_CATALOG_CARD_GAP = 5;
 final float APPLE_CATALOG_SECTION_HEADER_HEIGHT = 28;
 final float APPLE_CATALOG_SCROLLBAR_X = 534;
 final float APPLE_CATALOG_SCROLLBAR_WIDTH = 8;
@@ -10,8 +10,15 @@ final float APPLE_CATALOG_SCROLLBAR_MIN_THUMB_HEIGHT = 30;
 float appleCatalogScrollOffset = 0;
 boolean isAppleCatalogScrollbarDragging = false;
 float appleCatalogScrollbarGrabOffset = 0;
+boolean isAppleCatalogUpKeyDown = false;
+boolean isAppleCatalogDownKeyDown = false;
+boolean hasAppleCatalogKeyRepeated = false;
+int appleCatalogKeyLastScrollAt = 0;
+final int APPLE_CATALOG_KEY_INITIAL_REPEAT_DELAY_MS = 300;
+final int APPLE_CATALOG_KEY_REPEAT_DELAY_MS = 90;
 
 void drawAppleCatalogScreen(float panelLeft, float panelTop) {
+  updateAppleCatalogKeyScroll();
   pushStyle();
   float viewportTop = getAppleCatalogViewportTop(panelTop);
   float viewportHeight = getAppleCatalogViewportHeight();
@@ -103,7 +110,7 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
       imageMode(CENTER);
       float imageScale = min(
         108.0 / entry.screenshot.width,
-        78.0 / entry.screenshot.height
+        70.0 / entry.screenshot.height
       );
       image(
         entry.screenshot,
@@ -122,9 +129,9 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     text(
       entry.unlocked ? entry.name : "？？？",
       cardX + 126,
-      cardY + 12,
+      cardY + 7,
       cardWidth - 142,
-      24
+      20
     );
     fill(105);
     textSize(12);
@@ -135,7 +142,7 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     text(
       visibleMessage,
       cardX + 126,
-      cardY + 39,
+      cardY + 30,
       cardWidth - 142,
       42
     );
@@ -227,40 +234,31 @@ void snapAppleCatalogScrollOffsetToCard() {
   float maxScrollOffset = getAppleCatalogMaxScrollOffset();
   float nearestOffset = maxScrollOffset;
   float nearestDistance = abs(appleCatalogScrollOffset - maxScrollOffset);
+  float contentY = 0;
+  String previousCategory = "";
   for (int i = 0; i < appleCatalogEntries.length; i++) {
-    float cardOffset = constrain(
-      getAppleCatalogCardTopOffset(i),
-      0,
-      maxScrollOffset
-    );
+    String category = getAppleCatalogCategory(appleCatalogEntries[i]);
+    if (!category.equals(previousCategory)
+      && !category.equals("default")) {
+      float headerOffset = constrain(contentY, 0, maxScrollOffset);
+      float distance = abs(appleCatalogScrollOffset - headerOffset);
+      if (distance < nearestDistance) {
+        nearestOffset = headerOffset;
+        nearestDistance = distance;
+      }
+      contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
+    }
+
+    float cardOffset = constrain(contentY, 0, maxScrollOffset);
     float distance = abs(appleCatalogScrollOffset - cardOffset);
     if (distance < nearestDistance) {
       nearestOffset = cardOffset;
       nearestDistance = distance;
     }
-  }
-  appleCatalogScrollOffset = nearestOffset;
-}
-
-float getAppleCatalogCardTopOffset(int cardIndex) {
-  float contentY = 0;
-  String previousCategory = "";
-  for (int i = 0; i < cardIndex; i++) {
-    String category = getAppleCatalogCategory(appleCatalogEntries[i]);
-    if (!category.equals(previousCategory)
-      && !category.equals("default")) {
-      contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
-    }
     contentY += APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
     previousCategory = category;
   }
-
-  String category = getAppleCatalogCategory(appleCatalogEntries[cardIndex]);
-  if (!category.equals(previousCategory)
-    && !category.equals("default")) {
-    contentY += APPLE_CATALOG_SECTION_HEADER_HEIGHT;
-  }
-  return contentY;
+  appleCatalogScrollOffset = nearestOffset;
 }
 
 float getAppleCatalogScrollbarThumbHeight(
@@ -309,6 +307,70 @@ void handleAppleCatalogMouseWheel(float pointX, float pointY, float wheelCount) 
     0,
     getAppleCatalogMaxScrollOffset()
   );
+  snapAppleCatalogScrollOffsetToCard();
+}
+
+void handleAppleCatalogKeyPressed(int pressedKeyCode) {
+  if (pressedKeyCode == java.awt.event.KeyEvent.VK_UP) {
+    if (!isAppleCatalogUpKeyDown) {
+      isAppleCatalogUpKeyDown = true;
+      scrollAppleCatalogBy(-1);
+      appleCatalogKeyLastScrollAt = millis();
+      hasAppleCatalogKeyRepeated = false;
+    }
+  } else if (pressedKeyCode == java.awt.event.KeyEvent.VK_DOWN) {
+    if (!isAppleCatalogDownKeyDown) {
+      isAppleCatalogDownKeyDown = true;
+      scrollAppleCatalogBy(1);
+      appleCatalogKeyLastScrollAt = millis();
+      hasAppleCatalogKeyRepeated = false;
+    }
+  }
+}
+
+void handleAppleCatalogKeyReleased(int releasedKeyCode) {
+  if (releasedKeyCode == java.awt.event.KeyEvent.VK_UP) {
+    isAppleCatalogUpKeyDown = false;
+  } else if (releasedKeyCode == java.awt.event.KeyEvent.VK_DOWN) {
+    isAppleCatalogDownKeyDown = false;
+  }
+  if (!isAppleCatalogUpKeyDown && !isAppleCatalogDownKeyDown) {
+    hasAppleCatalogKeyRepeated = false;
+  }
+}
+
+void updateAppleCatalogKeyScroll() {
+  if (isAppleCatalogUpKeyDown == isAppleCatalogDownKeyDown) {
+    return;
+  }
+  int repeatDelay = hasAppleCatalogKeyRepeated
+    ? APPLE_CATALOG_KEY_REPEAT_DELAY_MS
+    : APPLE_CATALOG_KEY_INITIAL_REPEAT_DELAY_MS;
+  int now = millis();
+  if (now - appleCatalogKeyLastScrollAt < repeatDelay) {
+    return;
+  }
+
+  scrollAppleCatalogBy(isAppleCatalogDownKeyDown ? 1 : -1);
+  appleCatalogKeyLastScrollAt = now;
+  hasAppleCatalogKeyRepeated = true;
+}
+
+void scrollAppleCatalogBy(int direction) {
+  float scrollStep = APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+  appleCatalogScrollOffset = constrain(
+    appleCatalogScrollOffset + direction * scrollStep,
+    0,
+    getAppleCatalogMaxScrollOffset()
+  );
+  snapAppleCatalogScrollOffsetToCard();
+}
+
+void resetAppleCatalogKeyScrollState() {
+  isAppleCatalogUpKeyDown = false;
+  isAppleCatalogDownKeyDown = false;
+  hasAppleCatalogKeyRepeated = false;
+  appleCatalogKeyLastScrollAt = 0;
 }
 
 boolean beginAppleCatalogScrollbarDrag(

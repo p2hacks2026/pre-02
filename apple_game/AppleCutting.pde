@@ -29,6 +29,9 @@ void handleAppleCuttingMousePressed() {
   if (!appleIsCutIntoHalves) {
     if (isMouseOverApple()) {
       appleIsCutIntoHalves = true;
+      unlockAppleCatalogEntryByScreenshotPath(
+        "screenshots/keyboard/c.png"
+      );
     }
     return;
   }

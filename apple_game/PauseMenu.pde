@@ -240,6 +240,7 @@ void handlePauseMenuMousePressed(float pointX, float pointY) {
     && pointY >= closeY && pointY <= closeY + 38) {
     if (isPauseAchievementsOpen) {
       isPauseAchievementsOpen = false;
+      resetAppleCatalogKeyScrollState();
     } else {
       closePauseMenu();
     }
@@ -361,10 +362,12 @@ void clearPauseInputState() {
   setAppleMoveKeyState('A', false);
   setAppleMoveKeyState('S', false);
   setAppleMoveKeyState('D', false);
+  resetAppleCatalogKeyScrollState();
 }
 
 void handlePauseMenuKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+  handleAppleCatalogKeyReleased(keyEvent.getKeyCode());
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, false);
   }
@@ -377,6 +380,7 @@ void closePauseMenu() {
   isPauseMenuOpen = false;
   isPauseVolumeDragging = false;
   isPauseAchievementsOpen = false;
+  resetAppleCatalogKeyScrollState();
 }
 
 void returnToTitleFromPause() {

@@ -184,7 +184,13 @@ void keyPressed() {
   if (handleGameShortcutKeyPressed()) {
     return;
   }
-  if (isPauseMenuOpen || isGameScreenFrozen) {
+  if (isPauseMenuOpen) {
+    if (isPauseAchievementsOpen) {
+      handleAppleCatalogKeyPressed(keyEvent.getKeyCode());
+    }
+    return;
+  }
+  if (isGameScreenFrozen) {
     return;
   }
   handleGameKeyPressed();

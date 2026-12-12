@@ -183,6 +183,9 @@ void updateAppleMinigame() {
         now + APPLE_MINIGAME_HIT_INVULNERABILITY_MS;
       if (appleMinigameHp <= 0) {
         isAppleMinigameGameOver = true;
+        unlockAppleCatalogEntryByScreenshotPath(
+          "screenshots/keyboard/m_gameover.png"
+        );
         isMoveUpPressed = false;
         isMoveLeftPressed = false;
         isMoveDownPressed = false;

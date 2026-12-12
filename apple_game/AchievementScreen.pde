@@ -1,6 +1,6 @@
 final float APPLE_CATALOG_VIEWPORT_TOP = 88;
 final float APPLE_CATALOG_VIEWPORT_BOTTOM_MARGIN = 20;
-final float APPLE_CATALOG_CARD_HEIGHT = 94;
+final float APPLE_CATALOG_CARD_HEIGHT = 90;
 final float APPLE_CATALOG_CARD_GAP = 10;
 final float APPLE_CATALOG_SCROLLBAR_X = 534;
 final float APPLE_CATALOG_SCROLLBAR_WIDTH = 8;
@@ -53,14 +53,13 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
   );
 
   imageMode(CORNER);
-  clip(cardX, viewportTop, cardWidth, viewportHeight);
   for (int i = 0; i < appleCatalogEntries.length; i++) {
     AppleCatalogEntry entry = appleCatalogEntries[i];
     float cardY = viewportTop
       + i * (APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP)
       - appleCatalogScrollOffset;
-    if (cardY + APPLE_CATALOG_CARD_HEIGHT < viewportTop
-      || cardY > viewportTop + viewportHeight) {
+    if (cardY < viewportTop
+      || cardY + APPLE_CATALOG_CARD_HEIGHT > viewportTop + viewportHeight) {
       continue;
     }
 
@@ -99,7 +98,6 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     textSize(15);
     text(entry.message, cardX + 126, cardY + 66);
   }
-  noClip();
   popStyle();
 }
 
@@ -123,6 +121,15 @@ float getAppleCatalogMaxScrollOffset() {
   return max(
     0,
     getAppleCatalogContentHeight() - getAppleCatalogViewportHeight()
+  );
+}
+
+void snapAppleCatalogScrollOffsetToCard() {
+  float scrollStep = APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP;
+  appleCatalogScrollOffset = constrain(
+    round(appleCatalogScrollOffset / scrollStep) * scrollStep,
+    0,
+    getAppleCatalogMaxScrollOffset()
   );
 }
 
@@ -167,7 +174,8 @@ void handleAppleCatalogMouseWheel(float pointX, float pointY, float wheelCount) 
     return;
   }
   appleCatalogScrollOffset = constrain(
-    appleCatalogScrollOffset + wheelCount * 52,
+    appleCatalogScrollOffset
+      + wheelCount * (APPLE_CATALOG_CARD_HEIGHT + APPLE_CATALOG_CARD_GAP),
     0,
     getAppleCatalogMaxScrollOffset()
   );

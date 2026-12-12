@@ -72,7 +72,6 @@ void restartAppleMinigame() {
   lastAppleMoveDirectionY = -1;
   isSecretSwordSwinging = false;
   isSecretSwordSwingKeyDown = false;
-  secretSwordSwingReadyAt = millis();
   isAppleMoveMode = true;
   isAppleSwordScene = true;
   hasAwakenedSword = true;

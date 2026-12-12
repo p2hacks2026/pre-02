@@ -10,7 +10,9 @@ int appleMinigameStartedAt = 0;
 int appleMinigameLastUpdateAt = 0;
 int appleMinigameNextSpawnAt = 0;
 int appleMinigameInvulnerableUntil = 0;
-final int APPLE_MINIGAME_MAX_ENEMIES = 20;
+final int APPLE_MINIGAME_BASE_ENEMY_LIMIT = 20;
+final int APPLE_MINIGAME_MAX_ENEMY_LIMIT = 40;
+final int APPLE_MINIGAME_ENEMY_LIMIT_GROWTH_SECONDS = 20;
 final int APPLE_MINIGAME_HIT_INVULNERABILITY_MS = 1000;
 final float APPLE_MINIGAME_PLAYER_HITBOX_SCALE = 0.891;
 final float APPLE_MINIGAME_PLAYER_HITBOX_TOP_TRIM_RATIO = 0.10;
@@ -100,12 +102,19 @@ void updateAppleMinigame() {
     appleMinigameScore
   );
   int spawnInterval = max(
-    650,
-    2200 - (int)(gameTimeSeconds * 12)
+    500,
+    2200 - (int)(gameTimeSeconds * 5)
   );
-  float virusSpeed = 70 + min(100, gameTimeSeconds * 0.2);
-  if (now >= appleMinigameNextSpawnAt
-    && virusEnemies.size() < APPLE_MINIGAME_MAX_ENEMIES) {
+  float virusSpeed = 70 + gameTimeSeconds * 0.15;
+  int maxActiveEnemies = min(
+    APPLE_MINIGAME_MAX_ENEMY_LIMIT,
+    APPLE_MINIGAME_BASE_ENEMY_LIMIT
+      + (int)(gameTimeSeconds / APPLE_MINIGAME_ENEMY_LIMIT_GROWTH_SECONDS)
+  );
+  if (now >= appleMinigameNextSpawnAt) {
+    if (virusEnemies.size() >= maxActiveEnemies) {
+      removeOldestAppleMinigameVirus();
+    }
     spawnAppleMinigameVirus();
     appleMinigameNextSpawnAt = now + spawnInterval;
   }
@@ -175,6 +184,13 @@ void spawnAppleMinigameVirus() {
     spawnY = height + halfHeight;
   }
   virusEnemies.add(new VirusEnemy(spawnX, spawnY));
+}
+
+void removeOldestAppleMinigameVirus() {
+  if (virusEnemies.size() == 0) {
+    return;
+  }
+  virusEnemies.remove(0);
 }
 
 boolean isVirusTouchingApple(VirusEnemy virus) {

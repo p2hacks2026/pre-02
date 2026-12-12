@@ -63,6 +63,15 @@ void setupTitleScreen() {
   }
 }
 
+void startTitleBackgroundMusic() {
+  if (titleBackgroundMusicStarted) {
+    return;
+  }
+
+  titleBackgroundMusic.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
+  titleBackgroundMusicStarted = true;
+}
+
 void drawTitleScreen() {
   drawTitleText(255);
   image(appleImage, titleAppleX, titleAppleY, TITLE_APPLE_WIDTH, TITLE_APPLE_HEIGHT);
@@ -81,10 +90,7 @@ void handleTitleScreenMousePressed() {
     return;
   }
 
-  if (!titleBackgroundMusicStarted) {
-    titleBackgroundMusic.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
-    titleBackgroundMusicStarted = true;
-  }
+  startTitleBackgroundMusic();
 
   float titleAppleHitRadius = TITLE_APPLE_WIDTH * 0.35;
   if (dist(mouseX, mouseY, titleAppleX, titleAppleY) <= titleAppleHitRadius) {
@@ -99,6 +105,7 @@ void handleTitleScreenKeyPressed(int pressedKeyCode, char pressedKey) {
     || pressedKeyCode == java.awt.event.KeyEvent.VK_ENTER
     || pressedKey == ENTER
     || pressedKey == RETURN) {
+    startTitleBackgroundMusic();
     beginTitleAppleFall();
   }
 }

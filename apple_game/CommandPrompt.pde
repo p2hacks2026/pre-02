@@ -1,5 +1,6 @@
 boolean isCommandPromptOpen = false;
 boolean suppressNextCommandSlashTyped = false;
+boolean suppressNextCommandPromptKeyTyped = false;
 String commandPromptInput = "";
 ArrayList<String> commandPromptHistory = new ArrayList<String>();
 int commandPromptHistoryIndex = 0;
@@ -9,6 +10,7 @@ int commandMessageStartedAt = 0;
 PFont commandPromptFont;
 final int COMMAND_MESSAGE_VISIBLE_DURATION_MS = 5000;
 final int COMMAND_MESSAGE_FADE_DURATION_MS = 500;
+final int COMMAND_PROMPT_YEN_KEY_CODE = 0x0200;
 
 void startCommandPrompt() {
   isCommandPromptOpen = true;
@@ -16,9 +18,34 @@ void startCommandPrompt() {
   commandPromptHistoryIndex = commandPromptHistory.size();
   commandPromptDraft = commandPromptInput;
   suppressNextCommandSlashTyped = true;
+  suppressNextCommandPromptKeyTyped = false;
 }
 
 void handleCommandPromptKeyPressed(int pressedKeyCode, char pressedKey) {
+  boolean isUnmappedShiftedCharacter = pressedKey == CODED
+    && keyEvent.isShiftDown()
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_SHIFT
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_CONTROL
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_ALT
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_META
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_ALT_GRAPH
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_UP
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_DOWN
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_LEFT
+    && pressedKeyCode != java.awt.event.KeyEvent.VK_RIGHT;
+  boolean isShiftedBackslash = keyEvent.isShiftDown()
+    && (pressedKeyCode == java.awt.event.KeyEvent.VK_BACK_SLASH
+      || pressedKeyCode == COMMAND_PROMPT_YEN_KEY_CODE
+      || pressedKey == '_'
+      || pressedKey == '＿'
+      || pressedKey == '|'
+      || pressedKey == '\\');
+  if (isUnmappedShiftedCharacter || isShiftedBackslash) {
+    commandPromptInput += "_";
+    suppressNextCommandPromptKeyTyped = true;
+    return;
+  }
+
   if (pressedKeyCode == java.awt.event.KeyEvent.VK_UP) {
     if (commandPromptHistoryIndex == commandPromptHistory.size()) {
       commandPromptDraft = commandPromptInput;
@@ -59,6 +86,26 @@ void handleCommandPromptKeyPressed(int pressedKeyCode, char pressedKey) {
 }
 
 void handleCommandPromptKeyTyped() {
+  if (suppressNextCommandPromptKeyTyped) {
+    suppressNextCommandPromptKeyTyped = false;
+    if (key == CODED || key == '|' || key == '_' || key == '＿'
+      || key == '\\') {
+      return;
+    }
+  }
+
+  if (key == '|' || key == '_' || key == '＿' || key == '\\') {
+    commandPromptInput += "_";
+    return;
+  }
+
+  if (keyEvent.isShiftDown()
+    && (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_BACK_SLASH
+      || keyEvent.getKeyCode() == COMMAND_PROMPT_YEN_KEY_CODE)) {
+    commandPromptInput += "_";
+    return;
+  }
+
   if (suppressNextCommandSlashTyped) {
     suppressNextCommandSlashTyped = false;
     if (key == '/'
@@ -142,6 +189,7 @@ void submitCommandPrompt() {
 void resetCommandPrompt() {
   isCommandPromptOpen = false;
   suppressNextCommandSlashTyped = false;
+  suppressNextCommandPromptKeyTyped = false;
   commandPromptInput = "";
 }
 
@@ -155,8 +203,6 @@ void drawCommandPrompt() {
   noStroke();
   fill(0, 0, 0, 145);
   rect(0, 0, width, height);
-
-  drawCommandPromptSuggestions();
 
   textFont(commandPromptFont);
   float inputTop = 540;
@@ -180,7 +226,7 @@ void drawCommandPrompt() {
   if (isInputTruncated) {
     visibleInput = "/" + "..." + inputSuffix;
   }
-  String caret = (millis() / 500) % 2 == 0 ? "_" : "";
+  String caret = "_";
   fill(255);
   text(visibleInput + caret, 32, inputTop + inputHeight / 2.0);
   popStyle();

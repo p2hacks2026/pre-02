@@ -6,6 +6,10 @@ void drawGameScreen() {
   if (isAppleMoveMode) {
     updateAppleMoveMode();
   }
+  if (isAppleSwordScene) {
+    drawAppleSwordScene();
+    return;
+  }
   updateAppleReaction();
   if (isAppleCuttingMode) {
     drawAppleCuttingState();
@@ -32,6 +36,7 @@ void drawGameScreen() {
   }
   drawHeartReaction();
   drawFallingApples();
+  drawPartyApples();
 
   boolean canShowResetHint = (isGameInputLocked
       || hasSpawnedFallingApple

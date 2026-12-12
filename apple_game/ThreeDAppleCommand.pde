@@ -1,15 +1,15 @@
 PShape threeDAppleModel;
 boolean isThreeDAppleMode = false;
 
-final float THREE_D_APPLE_MODEL_SCALE = 9.0;
-final float THREE_D_APPLE_MODEL_CENTER_X = 0;
-final float THREE_D_APPLE_MODEL_CENTER_Y = 18.1750965;
-final float THREE_D_APPLE_MODEL_CENTER_Z = 10.9160155;
+final float THREE_D_APPLE_MODEL_SCALE = 100.0;
+final float THREE_D_APPLE_MODEL_CENTER_X = 0.081691;
+final float THREE_D_APPLE_MODEL_CENTER_Y = 29.2429545;
+final float THREE_D_APPLE_MODEL_CENTER_Z = 0;
 
 void loadThreeDAppleAssets() {
-  threeDAppleModel = loadShape("3D_apple/りんご.obj");
+  threeDAppleModel = loadShape("3D_apple/3D_apple.obj");
   if (threeDAppleModel == null) {
-    throw new RuntimeException("3Dリンゴモデルを読み込めません: data/3D_apple/りんご.obj");
+    throw new RuntimeException("3Dリンゴモデルを読み込めません: data/3D_apple/3D_apple.obj");
   }
 }
 

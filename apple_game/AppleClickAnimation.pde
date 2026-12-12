@@ -100,18 +100,18 @@ boolean isAppleClickAnimationPlaying() {
   return appleClickAnimationFrame >= 0;
 }
 
-boolean handleAppleClickAnimationMousePressed() {
+boolean handleAppleClickAnimationMousePressed(float pressX, float pressY) {
   if (appleClickAnimationFrame >= 0) {
     if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME) {
       if (isAppleClickGrow19Displayed()) {
         appleBearSequenceFrame = 0;
       } else if (isAppleClickLeaf10Displayed()
-        && isMouseOverAppleClickLeaf10Target()) {
+        && isMouseOverAppleClickLeaf10Target(pressX, pressY)) {
         appleDropSequenceFrame = 0;
       } else if (isAppleClickDrop23Displayed()
-        && isMouseOverAppleClickDrop23Target()) {
+        && isMouseOverAppleClickDrop23Target(pressX, pressY)) {
         appleSproutSequenceFrame = 0;
-      } else if (isMouseOverAppleClickSprout7Target()) {
+      } else if (isMouseOverAppleClickSprout7Target(pressX, pressY)) {
         appleGrowSequenceFrame = 0;
       } else if (appleLeafSequenceFrame < 0) {
         appleLeafSequenceFrame = 0;
@@ -124,7 +124,7 @@ boolean handleAppleClickAnimationMousePressed() {
     return false;
   }
 
-  if (!isMouseOverAppleClickTarget()) {
+  if (!isMouseOverAppleClickTarget(pressX, pressY)) {
     return false;
   }
 
@@ -238,7 +238,13 @@ void drawAppleMagnifierCursor() {
 }
 
 boolean isMouseOverAppleClickTarget() {
+  return isMouseOverAppleClickTarget(mouseX, mouseY);
+}
+
+boolean isMouseOverAppleClickTarget(float pointX, float pointY) {
   return isMouseWithinCenteredRectangle(
+    pointX,
+    pointY,
     width / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_X,
     height / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y,
     APPLE_CLICK_TARGET_SIZE,
@@ -253,8 +259,14 @@ boolean isAppleClickTargetAvailable() {
 }
 
 boolean isMouseOverAppleClickLeaf10Target() {
+  return isMouseOverAppleClickLeaf10Target(mouseX, mouseY);
+}
+
+boolean isMouseOverAppleClickLeaf10Target(float pointX, float pointY) {
   return isAppleClickLeaf10Displayed()
     && isMouseWithinCenteredRectangle(
+      pointX,
+      pointY,
       width / 2.0,
       height / 2.0 + 220,
       60,
@@ -263,8 +275,14 @@ boolean isMouseOverAppleClickLeaf10Target() {
 }
 
 boolean isMouseOverAppleClickDrop23Target() {
+  return isMouseOverAppleClickDrop23Target(mouseX, mouseY);
+}
+
+boolean isMouseOverAppleClickDrop23Target(float pointX, float pointY) {
   return isAppleClickDrop23Displayed()
     && isMouseWithinCenteredRectangle(
+      pointX,
+      pointY,
       width / 2.0 + 20,
       height / 2.0 + 220,
       120,
@@ -273,8 +291,14 @@ boolean isMouseOverAppleClickDrop23Target() {
 }
 
 boolean isMouseOverAppleClickSprout7Target() {
+  return isMouseOverAppleClickSprout7Target(mouseX, mouseY);
+}
+
+boolean isMouseOverAppleClickSprout7Target(float pointX, float pointY) {
   return isAppleClickSprout7Displayed()
     && isMouseWithinCenteredRectangle(
+      pointX,
+      pointY,
       width / 2.0 + 20,
       height / 2.0 + 145,
       150,
@@ -313,13 +337,15 @@ boolean isAppleClickGrow19Displayed() {
 }
 
 boolean isMouseWithinCenteredRectangle(
+  float pointX,
+  float pointY,
   float centerX,
   float centerY,
   float rectWidth,
   float rectHeight
 ) {
-  return abs(mouseX - centerX) <= rectWidth / 2.0
-    && abs(mouseY - centerY) <= rectHeight / 2.0;
+  return abs(pointX - centerX) <= rectWidth / 2.0
+    && abs(pointY - centerY) <= rectHeight / 2.0;
 }
 
 void resetAppleClickAnimation() {

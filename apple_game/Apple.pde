@@ -194,6 +194,14 @@ void drawApple() {
         baseImage.width * sadScale,
         baseImage.height * sadScale
       );
+    } else if (isAppleDeforming && baseImage == appleImage) {
+      drawDeformedApple(
+        baseImage,
+        appleCenterX + appleOffsetX,
+        appleCenterY + appleOffsetY,
+        GAME_APPLE_WIDTH * appleScale,
+        GAME_APPLE_HEIGHT * appleScale
+      );
     } else {
       image(
         baseImage,

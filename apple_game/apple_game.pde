@@ -100,6 +100,10 @@ void mousePressed() {
     }
     return;
   }
+  if (isThreeDAppleMode) {
+    handleThreeDAppleMousePressed();
+    return;
+  }
   if (isPauseButtonAvailable() && isPauseButtonHit(gameMouseX(), gameMouseY())) {
     openPauseMenu();
     return;

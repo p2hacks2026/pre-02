@@ -34,7 +34,7 @@ boolean isAppleClickAnimationPlaying() {
   return appleClickAnimationFrame >= 0;
 }
 
-boolean handleAppleClickAnimationMousePressed() {
+boolean handleAppleClickAnimationMousePressed(float pressX, float pressY) {
   if (appleClickAnimationFrame >= 0) {
     if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
       && appleLeafSequenceFrame < 0) {
@@ -49,10 +49,10 @@ boolean handleAppleClickAnimationMousePressed() {
 
   float targetCenterX = width / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_X;
   float targetCenterY = height / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y;
-  if (mouseX < targetCenterX - APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseX > targetCenterX + APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseY < targetCenterY - APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseY > targetCenterY + APPLE_CLICK_TARGET_SIZE / 2.0) {
+  if (pressX < targetCenterX - APPLE_CLICK_TARGET_SIZE / 2.0
+    || pressX > targetCenterX + APPLE_CLICK_TARGET_SIZE / 2.0
+    || pressY < targetCenterY - APPLE_CLICK_TARGET_SIZE / 2.0
+    || pressY > targetCenterY + APPLE_CLICK_TARGET_SIZE / 2.0) {
     return false;
   }
 

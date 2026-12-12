@@ -1,7 +1,15 @@
 boolean[] gameKeysDown = new boolean[65536];
 
 void handleGameMousePressed() {
-  if (handleAppleClickAnimationMousePressed()) {
+  handleGameMousePressedAt(mouseX, mouseY);
+}
+
+void handleGameMousePressedAt(float pressX, float pressY) {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
+  if (handleAppleClickAnimationMousePressed(pressX, pressY)) {
     return;
   } else if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
@@ -11,7 +19,8 @@ void handleGameMousePressed() {
     return;
   } else if (screenState == GAME_SCREEN && isAppleSwordScene) {
     return;
-  } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
+  } else if (screenState == GAME_SCREEN
+    && handleAppleBreakMousePressed(pressX, pressY)) {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
@@ -29,17 +38,21 @@ void handleGameMousePressed() {
 }
 
 void handleGameKeyPressed() {
+  if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetAppleBreakReaction();
+    resetGameState();
+    return;
+  }
+
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
   int pressedKeyCode = keyEvent.getKeyCode();
   setGameKeyState(pressedKeyCode, true);
 
   if (screenState == TITLE_SCREEN) {
     handleTitleScreenKeyPressed(pressedKeyCode, key);
-    return;
-  }
-
-  if (screenState == GAME_SCREEN && isControlRPressed()) {
-    resetAppleBreakReaction();
-    resetGameState();
     return;
   }
 
@@ -166,6 +179,10 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
   if (screenState == GAME_SCREEN && isAppleClickAnimationPlaying()) {
     return;
   }
@@ -237,6 +254,9 @@ boolean isAppleInInitialState() {
 
 void handleGameKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
   if (screenState == GAME_SCREEN && isAppleClickAnimationPlaying()) {
     return;
   }
@@ -260,6 +280,9 @@ void handleGameKeyReleased() {
 }
 
 void handleGameMouseReleased() {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
   if (isAppleClickAnimationPlaying()) {
     return;
   }
@@ -267,7 +290,9 @@ void handleGameMouseReleased() {
 }
 
 void handleGameMouseWheel(processing.event.MouseEvent event) {
-  if (isCommandPromptOpen || isAppleClickAnimationPlaying()) {
+  if (isAppleDeformationInputLocked()
+    || isCommandPromptOpen
+    || isAppleClickAnimationPlaying()) {
     return;
   }
   handleAppleZoomWheel(event);

@@ -1,4 +1,5 @@
 void drawGameScreen() {
+  updateAppleDeformation();
   updateAppleClickAnimation();
   updateAppleRabbitMovement();
   if (isAppleZoomMode) {

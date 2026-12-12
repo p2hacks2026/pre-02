@@ -14,7 +14,7 @@ void loadAppleBreakAssets() {
   appleBreakSound = new SoundFile(this, "break_apple/busyu.mp3");
 }
 
-boolean handleAppleBreakMousePressed() {
+boolean handleAppleBreakMousePressed(float pressX, float pressY) {
   if (screenState != GAME_SCREEN
     || !appleIsVisible
     || isAppleCuttingMode
@@ -24,7 +24,7 @@ boolean handleAppleBreakMousePressed() {
     || appleIsQuarter
     || appleIsRabbit
     || appleColorImage != null
-    || !isMouseOverAppleRedArea()) {
+    || !isMouseOverAppleRedArea(pressX, pressY)) {
     return false;
   }
 
@@ -38,12 +38,12 @@ boolean handleAppleBreakMousePressed() {
   return true;
 }
 
-boolean isMouseOverAppleRedArea() {
+boolean isMouseOverAppleRedArea(float pointX, float pointY) {
   float appleScale = getAppleZoomScale();
   float imageLeft = appleCenterX - GAME_APPLE_WIDTH * appleScale / 2.0;
   float imageTop = appleCenterY - GAME_APPLE_HEIGHT * appleScale / 2.0;
-  float imageX = (mouseX - imageLeft) / (GAME_APPLE_WIDTH * appleScale) * appleImage.width;
-  float imageY = (mouseY - imageTop) / (GAME_APPLE_HEIGHT * appleScale) * appleImage.height;
+  float imageX = (pointX - imageLeft) / (GAME_APPLE_WIDTH * appleScale) * appleImage.width;
+  float imageY = (pointY - imageTop) / (GAME_APPLE_HEIGHT * appleScale) * appleImage.height;
   int pixelX = int(imageX);
   int pixelY = int(imageY);
 

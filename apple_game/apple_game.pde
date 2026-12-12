@@ -28,10 +28,21 @@ void draw() {
 }
 
 void mousePressed() {
+  if (beginAppleDeformationCandidate(mouseX, mouseY)
+    || isAppleDeformationInputLocked()) {
+    return;
+  }
   handleGameMousePressed();
 }
 
+void mouseDragged() {
+  updateAppleDeformationDrag(mouseX, mouseY);
+}
+
 void mouseReleased() {
+  if (finishAppleDeformationMouse(mouseX, mouseY)) {
+    return;
+  }
   handleGameMouseReleased();
 }
 

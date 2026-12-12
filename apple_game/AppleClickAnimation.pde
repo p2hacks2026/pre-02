@@ -1,20 +1,32 @@
-PImage appleClickLeafImage;
+PImage[] appleClickLeafFrames = new PImage[10];
 int appleClickAnimationFrame = -1;
+int appleLeafSequenceFrame = -1;
 
 final float APPLE_CLICK_ZOOM_PIVOT_OFFSET_X = 40;
 final float APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y = -130;
 final float APPLE_CLICK_TARGET_SIZE = 50;
 final int APPLE_CLICK_ANIMATION_FRAMES = 15;
 final int APPLE_CLICK_LEAF_FRAME = 16;
+final int APPLE_CLICK_SEQUENCE_FRAME_DURATION = 8;
+final int APPLE_CLICK_SEQUENCE_LAST_FRAME =
+  appleClickLeafFrames.length * APPLE_CLICK_SEQUENCE_FRAME_DURATION;
 
 void loadAppleClickAnimationAssets() {
-  appleClickLeafImage = loadRequiredImage("click_annimation/leaf1.PNG");
+  for (int i = 0; i < appleClickLeafFrames.length; i++) {
+    appleClickLeafFrames[i] = loadRequiredImage(
+      "click_annimation/leaf" + (i + 1) + ".PNG"
+    );
+  }
 }
 
 void updateAppleClickAnimation() {
   if (appleClickAnimationFrame >= 0
     && appleClickAnimationFrame < APPLE_CLICK_LEAF_FRAME) {
     appleClickAnimationFrame++;
+  }
+  if (appleLeafSequenceFrame >= 0
+    && appleLeafSequenceFrame < APPLE_CLICK_SEQUENCE_LAST_FRAME) {
+    appleLeafSequenceFrame++;
   }
 }
 
@@ -24,7 +36,11 @@ boolean isAppleClickAnimationPlaying() {
 
 boolean handleAppleClickAnimationMousePressed() {
   if (appleClickAnimationFrame >= 0) {
-    return false;
+    if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
+      && appleLeafSequenceFrame < 0) {
+      appleLeafSequenceFrame = 0;
+    }
+    return true;
   }
   if (screenState != GAME_SCREEN
     || isCommandPromptOpen) {
@@ -56,7 +72,11 @@ void drawAppleClickAnimation() {
   pushStyle();
   imageMode(CENTER);
   if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME) {
-    image(appleClickLeafImage, width / 2.0, height / 2.0);
+    int leafIndex = appleLeafSequenceFrame <= 0
+      ? 0
+      : (appleLeafSequenceFrame - 1) / APPLE_CLICK_SEQUENCE_FRAME_DURATION;
+    leafIndex = min(leafIndex, appleClickLeafFrames.length - 1);
+    image(appleClickLeafFrames[leafIndex], width / 2.0, height / 2.0);
   } else if (appleClickAnimationFrame >= 0) {
     float progress = appleClickAnimationFrame
       / (float)APPLE_CLICK_ANIMATION_FRAMES;
@@ -85,5 +105,6 @@ void drawAppleClickAnimation() {
 
 void resetAppleClickAnimation() {
   appleClickAnimationFrame = -1;
+  appleLeafSequenceFrame = -1;
   isGameInputLocked = false;
 }

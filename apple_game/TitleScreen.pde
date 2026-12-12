@@ -10,6 +10,8 @@ float titleTextX;
 float titleTextBaselineY;
 float titleAppleX;
 float titleAppleY;
+javax.sound.sampled.Clip titleBackgroundMusic;
+boolean titleBackgroundMusicStarted = false;
 
 void setupTitleScreen() {
   titleFont = createFont("SansSerif", TITLE_FONT_SIZE, true);
@@ -21,6 +23,58 @@ void setupTitleScreen() {
   titleTextBaselineY = (height - textAscent() - textDescent()) / 2 + textAscent();
   titleAppleX = 580;
   titleAppleY = 310;
+
+  try (
+    javax.sound.sampled.AudioInputStream sourceStream =
+      javax.sound.sampled.AudioSystem.getAudioInputStream(
+        new java.io.File(dataPath("bgm/apple_BGM.wav"))
+      )
+  ) {
+    javax.sound.sampled.AudioFormat sourceFormat = sourceStream.getFormat();
+    javax.sound.sampled.AudioFormat playbackFormat =
+      new javax.sound.sampled.AudioFormat(
+        javax.sound.sampled.AudioFormat.Encoding.PCM_SIGNED,
+        sourceFormat.getSampleRate(),
+        16,
+        sourceFormat.getChannels(),
+        sourceFormat.getChannels() * 2,
+        sourceFormat.getSampleRate(),
+        false
+      );
+    try (
+      javax.sound.sampled.AudioInputStream playbackStream =
+        javax.sound.sampled.AudioSystem.getAudioInputStream(playbackFormat, sourceStream)
+    ) {
+      titleBackgroundMusic = javax.sound.sampled.AudioSystem.getClip();
+      titleBackgroundMusic.open(playbackStream);
+      setTitleBackgroundMusicVolume(gameVolume);
+    }
+  } catch (
+    java.io.IOException
+    | javax.sound.sampled.UnsupportedAudioFileException
+    | javax.sound.sampled.LineUnavailableException exception
+  ) {
+    throw new RuntimeException("BGMを読み込めません: data/bgm/apple_BGM.wav", exception);
+  }
+}
+
+void startTitleBackgroundMusic() {
+  if (titleBackgroundMusicStarted) {
+    return;
+  }
+
+  titleBackgroundMusic.loop(javax.sound.sampled.Clip.LOOP_CONTINUOUSLY);
+  titleBackgroundMusicStarted = true;
+}
+
+void stopTitleBackgroundMusic() {
+  if (titleBackgroundMusic == null) {
+    return;
+  }
+
+  titleBackgroundMusic.stop();
+  titleBackgroundMusic.setFramePosition(0);
+  titleBackgroundMusicStarted = false;
 }
 
 void drawTitleScreen() {
@@ -41,6 +95,8 @@ void handleTitleScreenMousePressed() {
     return;
   }
 
+  startTitleBackgroundMusic();
+
   float titleAppleHitRadius = TITLE_APPLE_WIDTH * 0.35;
   if (dist(mouseX, mouseY, titleAppleX, titleAppleY) <= titleAppleHitRadius) {
     beginTitleAppleZoom();
@@ -54,6 +110,7 @@ void handleTitleScreenKeyPressed(int pressedKeyCode, char pressedKey) {
     || pressedKeyCode == java.awt.event.KeyEvent.VK_ENTER
     || pressedKey == ENTER
     || pressedKey == RETURN) {
+    startTitleBackgroundMusic();
     beginTitleAppleFall();
   }
 }

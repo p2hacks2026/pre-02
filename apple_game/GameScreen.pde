@@ -3,16 +3,21 @@ void drawGameScreen() {
     drawP2HacksThanksScreen();
     return;
   }
-
+  updateAppleDeformation();
+  updateAppleClickAnimation();
   updateAppleRabbitMovement();
   if (isAppleZoomMode) {
     updateAppleZoomButtonHold();
   }
-  if (isAppleMoveMode) {
+  if (isAppleMoveMode && !isAppleMinigameGameOver) {
     updateAppleMoveMode();
   }
   if (isAppleSwordScene) {
+    if (hasAwakenedSword) {
+      updateAppleMinigame();
+    }
     drawAppleSwordScene();
+    drawAppleClickAnimation();
     return;
   }
   updateAppleReaction();
@@ -36,9 +41,10 @@ void drawGameScreen() {
     drawAppleRotationAnimation();
   } else if (isAppleShakePlaying) {
     drawAppleShakeAnimation();
-  } else if (appleIsVisible) {
+  } else if (appleIsVisible && appleClickAnimationFrame < 0) {
     drawApple();
   }
+  drawAppleClickAnimation();
   drawHeartReaction();
   drawFallingApples();
   drawPartyApples();
@@ -76,7 +82,9 @@ void drawGameScreen() {
     if (isAppleZoomMode) {
       text("up_wheel：＋    down_wheel：ー", width / 2.0, height * 0.82);
     }
-    text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
+    if (appleClickAnimationFrame < 0) {
+      text("Ctrl+Rでリセット", width / 2.0, height * 0.875);
+    }
     popStyle();
   }
 

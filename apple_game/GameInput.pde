@@ -1,7 +1,17 @@
 boolean[] gameKeysDown = new boolean[65536];
 
 void handleGameMousePressed() {
-  if (screenState == TITLE_SCREEN) {
+  handleGameMousePressedAt(mouseX, mouseY);
+}
+
+void handleGameMousePressedAt(float pressX, float pressY) {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
+  if (handleAppleClickAnimationMousePressed(pressX, pressY)) {
+    return;
+  } else if (screenState == TITLE_SCREEN) {
     handleTitleScreenMousePressed();
   } else if (screenState == GAME_SCREEN && isCommandPromptOpen) {
     return;
@@ -9,7 +19,8 @@ void handleGameMousePressed() {
     return;
   } else if (screenState == GAME_SCREEN && isAppleSwordScene) {
     return;
-  } else if (screenState == GAME_SCREEN && handleAppleBreakMousePressed()) {
+  } else if (screenState == GAME_SCREEN
+    && handleAppleBreakMousePressed(pressX, pressY)) {
     return;
   } else if (screenState == GAME_SCREEN && hasSpawnedFallingApple) {
     startFallingApple();
@@ -27,6 +38,16 @@ void handleGameMousePressed() {
 }
 
 void handleGameKeyPressed() {
+  if (screenState == GAME_SCREEN && isControlRPressed()) {
+    resetAppleBreakReaction();
+    resetGameState();
+    return;
+  }
+
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
   int pressedKeyCode = keyEvent.getKeyCode();
   setGameKeyState(pressedKeyCode, true);
 
@@ -35,13 +56,18 @@ void handleGameKeyPressed() {
     return;
   }
 
-  if (screenState == GAME_SCREEN && isControlRPressed()) {
-    resetAppleBreakReaction();
-    resetGameState();
+  if (screenState != GAME_SCREEN) {
     return;
   }
 
-  if (screenState != GAME_SCREEN) {
+  if (isAppleMinigameGameOver) {
+    if (Character.toUpperCase(key) == 'R') {
+      restartAppleMinigame();
+    }
+    return;
+  }
+
+  if (isAppleClickAnimationPlaying()) {
     return;
   }
 
@@ -153,6 +179,14 @@ void handleGameKeyPressed() {
 }
 
 void handleGameKeyTyped() {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+
+  if (screenState == GAME_SCREEN && isAppleClickAnimationPlaying()) {
+    return;
+  }
+
   if (screenState == GAME_SCREEN && isCommandPromptOpen) {
     handleCommandPromptKeyTyped();
     return;
@@ -220,6 +254,12 @@ boolean isAppleInInitialState() {
 
 void handleGameKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+  if (screenState == GAME_SCREEN && isAppleClickAnimationPlaying()) {
+    return;
+  }
   if (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
     isSecretSwordSwingKeyDown = false;
   }
@@ -240,11 +280,19 @@ void handleGameKeyReleased() {
 }
 
 void handleGameMouseReleased() {
+  if (isAppleDeformationInputLocked()) {
+    return;
+  }
+  if (isAppleClickAnimationPlaying()) {
+    return;
+  }
   handleAppleZoomMouseReleased();
 }
 
 void handleGameMouseWheel(processing.event.MouseEvent event) {
-  if (isCommandPromptOpen) {
+  if (isAppleDeformationInputLocked()
+    || isCommandPromptOpen
+    || isAppleClickAnimationPlaying()) {
     return;
   }
   handleAppleZoomWheel(event);

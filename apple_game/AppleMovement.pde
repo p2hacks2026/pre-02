@@ -14,17 +14,20 @@ final float SECRET_APPLE_SCALE = 0.1573;
 final float SECRET_SWORD_SCALE = 0.156;
 final float SECRET_SWORD_VERTICAL_OFFSET = -30;
 final float SECRET_SWORD_HITBOX_SCALE = 0.20592;
-final int SECRET_SWORD_SWING_DURATION_MS = 450;
-final int SECRET_SWORD_SWING_COOLDOWN_MS = 5000;
-final float SECRET_SWORD_SWING_ANGLE = radians(170);
+final int SECRET_SWORD_SWING_DURATION_MS = 900;
+final int SECRET_SWORD_SWING_COOLDOWN_MS = 3000;
+final float SECRET_SWORD_SWING_ANGLE = radians(190);
 final float SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE = 0.10;
 final float SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE = 0.55;
+final float SECRET_SWORD_PIVOT_Y_RATIO = 0.25;
 boolean hasAwakenedSword = false;
 boolean isSecretSwordSwinging = false;
 boolean isSecretSwordSwingKeyDown = false;
 int secretSwordSwingStartedAt = 0;
 int secretSwordSwingReadyAt = 0;
 float secretSwordSwingStartAngle = 0;
+float secretSwordSwingDirectionX = 0;
+float secretSwordSwingDirectionY = -1;
 float lastAppleMoveDirectionX = 0;
 float lastAppleMoveDirectionY = -1;
 boolean isAppleRabbitMoving = false;
@@ -160,10 +163,12 @@ void beginSecretSwordSwing() {
   }
 
   secretSwordSwingStartedAt = now;
+  secretSwordSwingDirectionX = lastAppleMoveDirectionX;
+  secretSwordSwingDirectionY = lastAppleMoveDirectionY;
   secretSwordSwingStartAngle = atan2(
-    lastAppleMoveDirectionY,
-    lastAppleMoveDirectionX
-  ) + HALF_PI;
+    secretSwordSwingDirectionY,
+    secretSwordSwingDirectionX
+  ) + HALF_PI - SECRET_SWORD_SWING_ANGLE / 2.0;
   isSecretSwordSwinging = true;
 }
 
@@ -232,6 +237,8 @@ void resetAppleMoveMode() {
   secretSwordSwingStartedAt = 0;
   secretSwordSwingReadyAt = 0;
   secretSwordSwingStartAngle = 0;
+  secretSwordSwingDirectionX = 0;
+  secretSwordSwingDirectionY = -1;
   lastAppleMoveDirectionX = 0;
   lastAppleMoveDirectionY = -1;
 }
@@ -323,17 +330,33 @@ void drawAppleSwordScene() {
 void drawAppleAwakenedSword() {
   pushMatrix();
   translate(appleCenterX, appleCenterY);
-  if (isSecretSwordSwinging) {
-    rotate(getSecretSwordSwingAngle());
-  }
-  scale(1, -1);
 
   float swordImageWidth = width * SECRET_SWORD_SCALE;
   float swordImageHeight = height * SECRET_SWORD_SCALE;
-  float swordCenterX = GAME_APPLE_WIDTH * SECRET_APPLE_SCALE * 0.45
-    + swordImageWidth * 0.10;
-  float swordCenterY = GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE * 0.18;
+  float appleHalfWidth = (appleVisibleRightRatio - appleVisibleLeftRatio)
+    * GAME_APPLE_WIDTH * SECRET_APPLE_SCALE / 2.0;
+  float appleHalfHeight = (appleVisibleBottomRatio - appleVisibleTopRatio)
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE / 2.0;
+  float swordPivotX = appleHalfWidth;
+  float swordPivotY = 0;
+  float swordAngle = 0;
+  if (isSecretSwordSwinging) {
+    float swordDirectionX = secretSwordSwingDirectionX;
+    float swordDirectionY = secretSwordSwingDirectionY;
+    float appleFrontDistance = 1.0 / sqrt(
+      swordDirectionX * swordDirectionX
+        / (appleHalfWidth * appleHalfWidth)
+        + swordDirectionY * swordDirectionY
+        / (appleHalfHeight * appleHalfHeight)
+    );
+    swordPivotX = swordDirectionX * appleFrontDistance;
+    swordPivotY = swordDirectionY * appleFrontDistance;
+    swordAngle = getSecretSwordSwingAngle();
+  }
 
+  translate(swordPivotX, swordPivotY);
+  rotate(swordAngle);
+  scale(1, -1);
   if (isSecretSwordSwinging) {
     pushStyle();
     rectMode(CENTER);
@@ -341,8 +364,8 @@ void drawAppleAwakenedSword() {
     strokeWeight(2);
     fill(150, 245, 165, 65);
     rect(
-      swordCenterX,
-      swordCenterY + swordImageHeight * 0.16,
+      0,
+      swordImageHeight * (SECRET_SWORD_PIVOT_Y_RATIO + 0.16),
       width * SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE * SECRET_SWORD_SCALE,
       height * SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE * SECRET_SWORD_SCALE
     );
@@ -351,8 +374,8 @@ void drawAppleAwakenedSword() {
 
   image(
     awakenedSwordImage,
-    swordCenterX,
-    swordCenterY,
+    0,
+    swordImageHeight * SECRET_SWORD_PIVOT_Y_RATIO,
     swordImageWidth,
     swordImageHeight
   );

@@ -33,7 +33,7 @@ void drawGameScreen() {
     drawAppleRotationAnimation();
   } else if (isAppleShakePlaying) {
     drawAppleShakeAnimation();
-  } else if (appleIsVisible) {
+  } else if (appleIsVisible && appleClickAnimationFrame < 0) {
     drawApple();
   }
   drawAppleHitbox();

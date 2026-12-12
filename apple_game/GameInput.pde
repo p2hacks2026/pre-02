@@ -47,6 +47,13 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isAppleMinigameGameOver) {
+    if (Character.toUpperCase(key) == 'R') {
+      restartAppleMinigame();
+    }
+    return;
+  }
+
   if (isAppleClickAnimationPlaying()) {
     return;
   }

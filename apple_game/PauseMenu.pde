@@ -302,6 +302,9 @@ void handlePauseMenuMouseDragged(float pointX, float pointY) {
 
 void handlePauseMenuMouseReleased() {
   isPauseVolumeDragging = false;
+  if (isAppleCatalogScrollbarDragging) {
+    snapAppleCatalogScrollOffsetToCard();
+  }
   isAppleCatalogScrollbarDragging = false;
   isPauseMenuReleasePending = false;
 }

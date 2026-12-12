@@ -11,64 +11,19 @@ class AppleCatalogEntry {
 }
 
 AppleCatalogEntry[] appleCatalogEntries;
+final int APPLE_CATALOG_LOCKED_ENTRY_COUNT = 10;
 
 void setupAppleCatalog() {
-  java.io.File screenshotDirectory = new java.io.File(sketchPath("screenshots"));
-  java.io.File[] screenshotFiles = screenshotDirectory.listFiles();
-  if (screenshotFiles == null) {
-    throw new RuntimeException(
-      "図鑑画像フォルダーを読み込めません: "
-        + screenshotDirectory.getAbsolutePath()
-    );
-  }
-  java.util.Arrays.sort(screenshotFiles);
-
-  int screenshotCount = 0;
-  for (int i = 0; i < screenshotFiles.length; i++) {
-    java.io.File screenshotFile = screenshotFiles[i];
-    if (isAppleCatalogScreenshotFile(screenshotFile)) {
-      screenshotCount++;
-    }
-  }
-
-  appleCatalogEntries = new AppleCatalogEntry[screenshotCount + 1];
+  appleCatalogEntries = new AppleCatalogEntry[
+    1 + APPLE_CATALOG_LOCKED_ENTRY_COUNT
+  ];
   appleCatalogEntries[0] =
     new AppleCatalogEntry("リンゴ", "いつもの、普通のリンゴ。", appleImage);
 
-  int entryIndex = 1;
-  for (int i = 0; i < screenshotFiles.length; i++) {
-    java.io.File screenshotFile = screenshotFiles[i];
-    if (!isAppleCatalogScreenshotFile(screenshotFile)) {
-      continue;
-    }
-
-    PImage screenshot = loadImage(screenshotFile.getAbsolutePath());
-    if (screenshot == null) {
-      throw new RuntimeException(
-        "図鑑画像を読み込めません: " + screenshotFile.getAbsolutePath()
-      );
-    }
-    float imageScale = min(
-      108.0 / screenshot.width,
-      78.0 / screenshot.height
-    );
-    screenshot.resize(
-      max(1, round(screenshot.width * imageScale)),
-      max(1, round(screenshot.height * imageScale))
-    );
-    appleCatalogEntries[entryIndex++] = new AppleCatalogEntry(
-      screenshotFile.getName(),
-      "スクリーンショット",
-      screenshot
-    );
+  for (int i = 1; i < appleCatalogEntries.length; i++) {
+    appleCatalogEntries[i] =
+      new AppleCatalogEntry("？？？", "？？？？？？？？？？", null);
   }
-}
-
-boolean isAppleCatalogScreenshotFile(java.io.File screenshotFile) {
-  return screenshotFile.isFile()
-    && screenshotFile.getName()
-      .toLowerCase(java.util.Locale.ROOT)
-      .endsWith(".png");
 }
 
 boolean isScreenshotKeyDown = false;

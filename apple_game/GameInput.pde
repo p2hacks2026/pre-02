@@ -484,6 +484,7 @@ void drawFullscreenBlackBars() {
     return;
   }
 
+  noClip();
   pushMatrix();
   resetMatrix();
   pushStyle();

@@ -104,6 +104,10 @@ boolean isAppleClickAnimationPlaying() {
 }
 
 boolean handleAppleClickAnimationMousePressed(float pressX, float pressY) {
+  if (isPauseMenuOpen) {
+    return true;
+  }
+
   if (appleClickAnimationFrame >= 0) {
     if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME) {
       if (isAppleClickGrow19Displayed()) {
@@ -206,6 +210,14 @@ void drawAppleClickAnimation() {
 }
 
 void drawAppleMagnifierCursor() {
+  if (isPauseMenuOpen) {
+    if (isAppleMagnifierCursorActive) {
+      cursor(ARROW);
+    }
+    isAppleMagnifierCursorActive = false;
+    return;
+  }
+
   if (isAppleCuttingMode) {
     isAppleMagnifierCursorActive = false;
     return;
@@ -245,6 +257,10 @@ boolean isMouseOverAppleClickTarget() {
 }
 
 boolean isMouseOverAppleClickTarget(float pointX, float pointY) {
+  if (isPauseMenuOpen) {
+    return false;
+  }
+
   return isMouseWithinCenteredRectangle(
     pointX,
     pointY,
@@ -256,7 +272,8 @@ boolean isMouseOverAppleClickTarget(float pointX, float pointY) {
 }
 
 boolean isAppleClickTargetAvailable() {
-  return appleClickAnimationFrame < 0
+  return !isPauseMenuOpen
+    && appleClickAnimationFrame < 0
     && appleBreakStage == 0
     && (isAppleInInitialState() || appleBreakClickCount > 0);
 }
@@ -266,7 +283,8 @@ boolean isMouseOverAppleClickLeaf10Target() {
 }
 
 boolean isMouseOverAppleClickLeaf10Target(float pointX, float pointY) {
-  return isAppleClickLeaf10Displayed()
+  return !isPauseMenuOpen
+    && isAppleClickLeaf10Displayed()
     && isMouseWithinCenteredRectangle(
       pointX,
       pointY,
@@ -282,7 +300,8 @@ boolean isMouseOverAppleClickDrop23Target() {
 }
 
 boolean isMouseOverAppleClickDrop23Target(float pointX, float pointY) {
-  return isAppleClickDrop23Displayed()
+  return !isPauseMenuOpen
+    && isAppleClickDrop23Displayed()
     && isMouseWithinCenteredRectangle(
       pointX,
       pointY,
@@ -298,7 +317,8 @@ boolean isMouseOverAppleClickSprout7Target() {
 }
 
 boolean isMouseOverAppleClickSprout7Target(float pointX, float pointY) {
-  return isAppleClickSprout7Displayed()
+  return !isPauseMenuOpen
+    && isAppleClickSprout7Displayed()
     && isMouseWithinCenteredRectangle(
       pointX,
       pointY,

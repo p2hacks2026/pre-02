@@ -331,16 +331,50 @@ boolean isVirusHitBySword(
 void drawAppleMinigameViruses() {
   float imageWidth = GAME_APPLE_WIDTH * SECRET_APPLE_SCALE;
   float imageHeight = GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
+  pushStyle();
+  imageMode(CORNER);
   for (int i = 0; i < virusEnemies.size(); i++) {
     VirusEnemy virus = virusEnemies.get(i);
+    PImage enemyImage = virus.isVirus2 ? virus2Image : virusImage;
+    float enemyLeft = virus.x - imageWidth / 2.0;
+    float enemyTop = virus.y - imageHeight / 2.0;
+    float visibleLeft = max(0, enemyLeft);
+    float visibleTop = max(0, enemyTop);
+    float visibleRight = min(width, enemyLeft + imageWidth);
+    float visibleBottom = min(height, enemyTop + imageHeight);
+    if (visibleRight <= visibleLeft || visibleBottom <= visibleTop) {
+      continue;
+    }
+
+    int sourceLeft = max(
+      0,
+      floor((visibleLeft - enemyLeft) / imageWidth * enemyImage.width)
+    );
+    int sourceTop = max(
+      0,
+      floor((visibleTop - enemyTop) / imageHeight * enemyImage.height)
+    );
+    int sourceRight = min(
+      enemyImage.width,
+      ceil((visibleRight - enemyLeft) / imageWidth * enemyImage.width)
+    );
+    int sourceBottom = min(
+      enemyImage.height,
+      ceil((visibleBottom - enemyTop) / imageHeight * enemyImage.height)
+    );
     image(
-      virus.isVirus2 ? virus2Image : virusImage,
-      virus.x,
-      virus.y,
-      imageWidth,
-      imageHeight
+      enemyImage,
+      visibleLeft,
+      visibleTop,
+      visibleRight - visibleLeft,
+      visibleBottom - visibleTop,
+      sourceLeft,
+      sourceTop,
+      sourceRight,
+      sourceBottom
     );
   }
+  popStyle();
 }
 
 void drawAppleMinigameHud() {

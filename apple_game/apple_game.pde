@@ -1,4 +1,5 @@
 public void settings() {
+  pixelDensity(1);
   size(GAME_WIDTH, GAME_HEIGHT, P3D);
   smooth();
 }

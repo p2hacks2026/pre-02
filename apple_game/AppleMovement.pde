@@ -14,7 +14,7 @@ final float SECRET_APPLE_SCALE = 0.1573;
 final float SECRET_SWORD_SCALE = 0.156;
 final float SECRET_SWORD_VERTICAL_OFFSET = -30;
 final float SECRET_SWORD_HITBOX_SCALE = 0.20592;
-final int SECRET_SWORD_SWING_DURATION_MS = 900;
+final int SECRET_SWORD_SWING_DURATION_MS = 600;
 final int SECRET_SWORD_SWING_COOLDOWN_MS = 3000;
 final float SECRET_SWORD_SWING_ANGLE = radians(190);
 final float SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE = 0.10;
@@ -38,6 +38,7 @@ final float APPLE_RABBIT_MOVE_SPEED_PER_TICK = 4;
 void loadAppleMovementAssets() {
   sealedSwordImage = loadRequiredImage("apple_minigame/sword_sealed.PNG");
   awakenedSwordImage = loadRequiredImage("apple_minigame/sword_awaken.PNG");
+  loadAppleMinigameAssets();
 }
 
 boolean beginAppleMoveMode() {
@@ -241,6 +242,7 @@ void resetAppleMoveMode() {
   secretSwordSwingDirectionY = -1;
   lastAppleMoveDirectionX = 0;
   lastAppleMoveDirectionY = -1;
+  resetAppleMinigame();
 }
 
 void drawAppleMovementControls() {
@@ -256,6 +258,11 @@ void drawAppleMovementControls() {
 }
 
 void drawAppleSwordScene() {
+  if (isAppleMinigameGameOver) {
+    drawAppleMinigameGameOver();
+    return;
+  }
+
   if (!hasAwakenedSword) {
     float swordCenterY = height / 2.0 + SECRET_SWORD_VERTICAL_OFFSET;
     image(
@@ -265,21 +272,11 @@ void drawAppleSwordScene() {
       width * SECRET_SWORD_SCALE,
       height * SECRET_SWORD_SCALE
     );
-
-    pushStyle();
-    rectMode(CENTER);
-    stroke(90, 190, 255, 150);
-    strokeWeight(2);
-    fill(90, 190, 255, 45);
-    rect(
-      width / 2.0 + width * 0.02 * SECRET_SWORD_SCALE,
-      getSecretSwordHitboxCenterY(),
-      width * 0.49 * SECRET_SWORD_HITBOX_SCALE,
-      getSecretSwordHitboxHeight()
-    );
-    popStyle();
   }
 
+  if (hasAwakenedSword) {
+    drawAppleMinigameViruses();
+  }
   image(
     appleImage,
     appleCenterX,
@@ -288,74 +285,32 @@ void drawAppleSwordScene() {
     GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE
   );
 
-  float appleHitboxWidth = (appleVisibleRightRatio - appleVisibleLeftRatio)
-    * GAME_APPLE_WIDTH * SECRET_APPLE_SCALE;
-  float appleHitboxHeight = (appleVisibleBottomRatio - appleVisibleTopRatio)
-    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
-  float appleHitboxCenterX = appleCenterX
-    + (appleVisibleLeftRatio + appleVisibleRightRatio) / 2.0
-    * GAME_APPLE_WIDTH * SECRET_APPLE_SCALE;
-  float appleHitboxCenterY = appleCenterY
-    + (appleVisibleTopRatio + appleVisibleBottomRatio) / 2.0
-    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
-
-  pushStyle();
-  rectMode(CENTER);
-  stroke(255, 220, 40, 150);
-  strokeWeight(2);
-  fill(255, 235, 80, 45);
-  rect(
-    appleHitboxCenterX,
-    appleHitboxCenterY,
-    appleHitboxWidth,
-    appleHitboxHeight
-  );
-  popStyle();
-
   if (hasAwakenedSword) {
     drawAppleAwakenedSword();
     drawSecretSwordSwingControls();
+    drawAppleMinigameHud();
   }
 
-  pushStyle();
-  textAlign(LEFT, TOP);
-  textSize(16);
-  fill(50, 90);
-  text("Ctrl+Rでリセット", 12, 12);
-  popStyle();
+  if (!hasAwakenedSword) {
+    pushStyle();
+    textAlign(LEFT, TOP);
+    textSize(16);
+    fill(50, 90);
+    text("Ctrl+Rでリセット", 12, 12);
+    popStyle();
+  }
 
   drawAppleMovementControls();
 }
 
 void drawAppleAwakenedSword() {
   pushMatrix();
-  translate(appleCenterX, appleCenterY);
 
   float swordImageWidth = width * SECRET_SWORD_SCALE;
   float swordImageHeight = height * SECRET_SWORD_SCALE;
-  float appleHalfWidth = (appleVisibleRightRatio - appleVisibleLeftRatio)
-    * GAME_APPLE_WIDTH * SECRET_APPLE_SCALE / 2.0;
-  float appleHalfHeight = (appleVisibleBottomRatio - appleVisibleTopRatio)
-    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE / 2.0;
-  float swordPivotX = appleHalfWidth;
-  float swordPivotY = 0;
-  float swordAngle = 0;
-  if (isSecretSwordSwinging) {
-    float swordDirectionX = secretSwordSwingDirectionX;
-    float swordDirectionY = secretSwordSwingDirectionY;
-    float appleFrontDistance = 1.0 / sqrt(
-      swordDirectionX * swordDirectionX
-        / (appleHalfWidth * appleHalfWidth)
-        + swordDirectionY * swordDirectionY
-        / (appleHalfHeight * appleHalfHeight)
-    );
-    swordPivotX = swordDirectionX * appleFrontDistance;
-    swordPivotY = swordDirectionY * appleFrontDistance;
-    swordAngle = getSecretSwordSwingAngle();
-  }
-
-  translate(swordPivotX, swordPivotY);
-  rotate(swordAngle);
+  PVector swordPivot = getSecretSwordPivot();
+  translate(swordPivot.x, swordPivot.y);
+  rotate(isSecretSwordSwinging ? getSecretSwordSwingAngle() : 0);
   scale(1, -1);
   if (isSecretSwordSwinging) {
     pushStyle();
@@ -380,6 +335,38 @@ void drawAppleAwakenedSword() {
     swordImageHeight
   );
   popMatrix();
+}
+
+float getAppleSwordSceneHalfWidth() {
+  return (appleVisibleRightRatio - appleVisibleLeftRatio)
+    * GAME_APPLE_WIDTH * SECRET_APPLE_SCALE / 2.0;
+}
+
+float getAppleSwordSceneHalfHeight() {
+  return (appleVisibleBottomRatio - appleVisibleTopRatio)
+    * GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE / 2.0;
+}
+
+PVector getSecretSwordPivot() {
+  if (!isSecretSwordSwinging) {
+    return new PVector(
+      appleCenterX + getAppleSwordSceneHalfWidth(),
+      appleCenterY
+    );
+  }
+
+  float appleHalfWidth = getAppleSwordSceneHalfWidth();
+  float appleHalfHeight = getAppleSwordSceneHalfHeight();
+  float appleFrontDistance = 1.0 / sqrt(
+    secretSwordSwingDirectionX * secretSwordSwingDirectionX
+      / (appleHalfWidth * appleHalfWidth)
+      + secretSwordSwingDirectionY * secretSwordSwingDirectionY
+      / (appleHalfHeight * appleHalfHeight)
+  );
+  return new PVector(
+    appleCenterX + secretSwordSwingDirectionX * appleFrontDistance,
+    appleCenterY + secretSwordSwingDirectionY * appleFrontDistance
+  );
 }
 
 void drawSecretSwordSwingControls() {

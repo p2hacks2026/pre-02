@@ -4,12 +4,14 @@ void drawGameScreen() {
   if (isAppleZoomMode) {
     updateAppleZoomButtonHold();
   }
-  if (isAppleMoveMode) {
+  if (isAppleMoveMode && !isAppleMinigameGameOver) {
     updateAppleMoveMode();
   }
   if (isAppleSwordScene) {
+    if (hasAwakenedSword) {
+      updateAppleMinigame();
+    }
     drawAppleSwordScene();
-    drawAppleHitbox();
     return;
   }
   updateAppleReaction();

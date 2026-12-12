@@ -46,12 +46,13 @@ boolean isPauseButtonHit(float pointX, float pointY) {
 
 boolean isPauseButtonAvailable() {
   return screenState == GAME_SCREEN
+    && !isCommandPromptOpen
     && isAppleInInitialState()
     && !isAppleDeformationInputLocked();
 }
 
 void openPauseMenu() {
-  if (isPauseMenuOpen || screenState != GAME_SCREEN) {
+  if (isPauseMenuOpen || screenState != GAME_SCREEN || isCommandPromptOpen) {
     return;
   }
 

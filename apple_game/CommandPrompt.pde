@@ -118,6 +118,13 @@ void submitCommandPrompt() {
     return;
   }
 
+  if (requestedCommand.equalsIgnoreCase("3D")) {
+    resetAppleBreakReaction();
+    resetGameState();
+    startThreeDAppleMode();
+    return;
+  }
+
   if (commandPromptInput.equals("/explosion")) {
     resetAppleBreakReaction();
     resetGameState();
@@ -213,7 +220,7 @@ void drawCommandPromptSuggestions() {
     );
   }
 
-  String[] specialCommands = {"P2HACKS", "real", "sad", "party", "explosion"};
+  String[] specialCommands = {"P2HACKS", "real", "sad", "party", "3D", "explosion"};
   for (int i = 0; i < specialCommands.length; i++) {
     text(
       "/" + specialCommands[i],

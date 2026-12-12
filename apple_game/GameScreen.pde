@@ -3,6 +3,15 @@ void drawGameScreen() {
     drawP2HacksThanksScreen();
     return;
   }
+  if (isThreeDAppleMode) {
+    drawThreeDApple();
+    if (isCommandPromptOpen) {
+      drawCommandPrompt();
+    } else {
+      drawCommandMessage();
+    }
+    return;
+  }
   updateAppleDeformation();
   updateAppleClickAnimation();
   updateAppleRabbitMovement();

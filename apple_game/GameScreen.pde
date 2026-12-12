@@ -1,4 +1,8 @@
 void drawGameScreen() {
+  if (isP2HacksThanksScreen) {
+    drawP2HacksThanksScreen();
+    return;
+  }
   updateAppleDeformation();
   updateAppleClickAnimation();
   updateAppleRabbitMovement();

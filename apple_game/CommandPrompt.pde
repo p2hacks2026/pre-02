@@ -78,6 +78,12 @@ void submitCommandPrompt() {
   }
 
   String requestedCommand = commandPromptInput.substring(1);
+  if (requestedCommand.equalsIgnoreCase("P2HACKS")) {
+    resetGameState();
+    showP2HacksThanksScreen();
+    return;
+  }
+
   for (int i = 0; i < commandAppleColorNames.length; i++) {
     if (requestedCommand.equals(commandAppleColorNames[i])) {
       resetAppleBreakReaction();
@@ -144,33 +150,11 @@ void drawCommandPrompt() {
   rect(0, 0, width, height);
 
   textFont(commandPromptFont);
-  fill(255);
-  textAlign(LEFT, TOP);
-  textSize(20);
-  text("Ctrl+R：リセット", 20, 16);
-  textSize(16);
-  text("/black：黒リンゴ", 20, 42);
-  text("/explosion：爆破", 20, 64);
-  text("/orange：オレンジリンゴ", 20, 86);
-  text("/pink：ピンクリンゴ", 20, 108);
-  text("/purple：紫リンゴ", 20, 130);
-  text("/real：リアルリンゴ", 20, 152);
-  text("/sky：水色リンゴ", 20, 174);
-  text("/white：白リンゴ", 20, 196);
-  text("/yellow_green：黄緑リンゴ", 20, 218);
-  text("/sad：悲しいリンゴ", 20, 240);
-  text("/party：リンゴで画面を埋める", 20, 262);
-
   float inputTop = 540;
   float inputHeight = height - inputTop;
   noStroke();
   fill(0);
   rect(0, inputTop, width, inputHeight);
-
-  textSize(16);
-  textAlign(RIGHT, CENTER);
-  fill(245);
-  text("Enter: 送信", width - 30, inputTop + inputHeight / 2.0);
 
   textSize(20);
   textAlign(LEFT, CENTER);

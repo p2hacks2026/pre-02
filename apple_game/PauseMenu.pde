@@ -321,6 +321,9 @@ void setGameVolume(float volume) {
   if (appleBreakSound != null) {
     appleBreakSound.amp(gameVolume);
   }
+  if (appleMinigameDamageSound != null) {
+    appleMinigameDamageSound.amp(gameVolume);
+  }
   setTitleBackgroundMusicVolume(gameVolume);
 }
 

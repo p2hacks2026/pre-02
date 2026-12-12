@@ -1,6 +1,7 @@
 PImage virusImage;
 PImage virus2Image;
 PImage rottenAppleImage;
+SoundFile appleMinigameDamageSound;
 ArrayList<VirusEnemy> virusEnemies = new ArrayList<VirusEnemy>();
 boolean isAppleMinigameStarted = false;
 boolean isAppleMinigameGameOver = false;
@@ -41,6 +42,8 @@ void loadAppleMinigameAssets() {
   virusImage = loadRequiredImage("apple_minigame/virus.PNG");
   virus2Image = loadRequiredImage("apple_minigame/virus2.PNG");
   rottenAppleImage = loadRequiredImage("apple_minigame/rotten_apple.PNG");
+  appleMinigameDamageSound = new SoundFile(this, "apple_minigame/平手打ち1.mp3");
+  appleMinigameDamageSound.amp(gameVolume);
 }
 
 void resetAppleMinigame() {
@@ -165,6 +168,7 @@ void updateAppleMinigame() {
       && isVirusTouchingApple(virus)) {
       virusEnemies.remove(i);
       appleMinigameHp--;
+      appleMinigameDamageSound.play();
       appleMinigameInvulnerableUntil =
         now + APPLE_MINIGAME_HIT_INVULNERABILITY_MS;
       if (appleMinigameHp <= 0) {

@@ -1,4 +1,4 @@
-<img width="3279" height="123" alt="image" src="https://github.com/user-attachments/assets/5d5d6a09-9caf-421c-b006-2dbb785dcced" /># P2HACKS2025 アピールシート
+># P2HACKS2025 アピールシート
 
 ## プロダクト名
 リンゴがあります。

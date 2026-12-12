@@ -31,6 +31,7 @@ void draw() {
   if (isPauseMenuOpen) {
     drawPauseMenu();
   }
+  drawAppleMagnifierCursor();
 }
 
 void mousePressed() {

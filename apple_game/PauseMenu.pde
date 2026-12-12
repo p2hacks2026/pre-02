@@ -82,11 +82,15 @@ void drawPauseMenu() {
   fill(45);
   textAlign(LEFT, CENTER);
   textSize(30);
-  text("PAUSE", panelLeft + 42, panelTop + 48);
+  text(
+    isPauseAchievementsOpen ? "リンゴ図鑑" : "PAUSE",
+    panelLeft + 42,
+    panelTop + 48
+  );
 
   drawPauseCloseButton(panelLeft, panelTop);
   if (isPauseAchievementsOpen) {
-    drawPauseAchievementsPlaceholder(panelLeft, panelTop);
+    drawAppleCatalogScreen(panelLeft, panelTop);
   } else {
     drawPauseVolumeSection(panelLeft, panelTop);
     drawPauseFullscreenToggle(panelLeft, panelTop);
@@ -219,31 +223,7 @@ void drawPauseAchievementsItem(float panelLeft, float panelTop) {
   noStroke();
   fill(55);
   textSize(18);
-  text("実績  /  ACHIEVEMENTS", width / 2.0, itemY + 27);
-  fill(135);
-  textSize(14);
-  text("クリックして詳細を見る", width / 2.0, itemY + 54);
-  popStyle();
-}
-
-void drawPauseAchievementsPlaceholder(float panelLeft, float panelTop) {
-  pushStyle();
-  textAlign(CENTER, CENTER);
-  fill(55);
-  textSize(20);
-  text("実績  /  ACHIEVEMENTS", width / 2.0, panelTop + 158);
-  fill(125);
-  textSize(18);
-  text("COMING SOON", width / 2.0, panelTop + 215);
-  float buttonY = panelTop + 278;
-  rectMode(CORNER);
-  fill(255);
-  stroke(205);
-  strokeWeight(1);
-  rect(panelLeft + 58, buttonY, PAUSE_PANEL_WIDTH - 116, 56, 8);
-  fill(55);
-  textSize(17);
-  text("戻る", width / 2.0, buttonY + 28);
+  text("リンゴ図鑑", width / 2.0, itemY + 39);
   popStyle();
 }
 
@@ -255,18 +235,16 @@ void handlePauseMenuMousePressed(float pointX, float pointY) {
   float closeY = panelTop + 20;
   if (pointX >= closeX && pointX <= closeX + 38
     && pointY >= closeY && pointY <= closeY + 38) {
-    closePauseMenu();
+    if (isPauseAchievementsOpen) {
+      isPauseAchievementsOpen = false;
+    } else {
+      closePauseMenu();
+    }
     return;
   }
 
   if (isPauseAchievementsOpen) {
-    float backY = panelTop + 278;
-    if (pointX >= panelLeft + 58
-      && pointX <= panelLeft + PAUSE_PANEL_WIDTH - 58
-      && pointY >= backY
-      && pointY <= backY + 56) {
-      isPauseAchievementsOpen = false;
-    }
+    beginAppleCatalogScrollbarDrag(pointX, pointY, panelLeft, panelTop);
     return;
   }
 
@@ -308,7 +286,11 @@ void handlePauseMenuMousePressed(float pointX, float pointY) {
   }
 }
 
-void handlePauseMenuMouseDragged(float pointX) {
+void handlePauseMenuMouseDragged(float pointX, float pointY) {
+  if (isPauseAchievementsOpen && isAppleCatalogScrollbarDragging) {
+    handleAppleCatalogScrollbarDrag(pointY, (height - PAUSE_PANEL_HEIGHT) / 2.0);
+    return;
+  }
   if (isPauseVolumeDragging) {
     updatePauseVolumeFromMouse(pointX);
   }
@@ -316,6 +298,7 @@ void handlePauseMenuMouseDragged(float pointX) {
 
 void handlePauseMenuMouseReleased() {
   isPauseVolumeDragging = false;
+  isAppleCatalogScrollbarDragging = false;
   isPauseMenuReleasePending = false;
 }
 

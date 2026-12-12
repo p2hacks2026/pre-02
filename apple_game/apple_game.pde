@@ -1,10 +1,12 @@
 public void settings() {
   pixelDensity(1);
-  size(GAME_WIDTH, GAME_HEIGHT, P3D);
+  size(GAME_WINDOWED_WIDTH, GAME_WINDOWED_HEIGHT, P3D);
   smooth();
 }
 
 void setup() {
+  width = GAME_WIDTH;
+  height = GAME_HEIGHT;
   resetApplePosition();
   loadAppleAssets();
   setupAppleCatalog();
@@ -20,6 +22,7 @@ void draw() {
   if (isGameFullscreen) {
     background(0);
     translate(gameFullscreenOffsetX, gameFullscreenOffsetY);
+    scale(GAME_WINDOWED_SCALE);
     pushStyle();
     rectMode(CORNER);
     noStroke();
@@ -28,6 +31,7 @@ void draw() {
     popStyle();
   } else {
     background(255);
+    scale(GAME_WINDOWED_SCALE);
   }
   imageMode(CENTER);
 
@@ -53,14 +57,19 @@ void draw() {
       // Pixel reads use backing-pixel coordinates on high-density displays.
       float captureScaleX = pixelWidth / (float) g.width;
       float captureScaleY = pixelHeight / (float) g.height;
+      float gameRenderScale = GAME_WINDOWED_SCALE;
       int captureX = round(
         (isGameFullscreen ? gameFullscreenOffsetX : 0) * captureScaleX
       );
       int captureY = round(
         (isGameFullscreen ? gameFullscreenOffsetY : 0) * captureScaleY
       );
-      int captureWidth = round(GAME_WIDTH * captureScaleX);
-      int captureHeight = round(GAME_HEIGHT * captureScaleY);
+      int captureWidth = round(
+        GAME_WIDTH * gameRenderScale * captureScaleX
+      );
+      int captureHeight = round(
+        GAME_HEIGHT * gameRenderScale * captureScaleY
+      );
       frozenGameFrame = get(
         captureX,
         captureY,

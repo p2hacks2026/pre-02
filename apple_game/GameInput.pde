@@ -332,8 +332,8 @@ void enterGameFullscreen() {
     public void run() {
       try {
         nativeWindow.setUndecorated(true);
-        nativeWindow.setTopLevelPosition(displayX, displayY);
-        nativeWindow.setTopLevelSize(displayWidth, displayHeight);
+        nativeWindow.setPosition(displayX, displayY);
+        nativeWindow.setSize(displayWidth, displayHeight);
         isGameFullscreen = true;
       } finally {
         isGameFullscreenTransitionPending = false;
@@ -418,15 +418,17 @@ void useGameLogicalViewport() {
 }
 
 float gameMouseX() {
-  return isGameFullscreen
-    ? mouseX - gameFullscreenOffsetX
-    : mouseX;
+  if (isGameFullscreen) {
+    return (mouseX - gameFullscreenOffsetX) / GAME_WINDOWED_SCALE;
+  }
+  return mouseX / GAME_WINDOWED_SCALE;
 }
 
 float gameMouseY() {
-  return isGameFullscreen
-    ? mouseY - gameFullscreenOffsetY
-    : mouseY;
+  if (isGameFullscreen) {
+    return (mouseY - gameFullscreenOffsetY) / GAME_WINDOWED_SCALE;
+  }
+  return mouseY / GAME_WINDOWED_SCALE;
 }
 
 boolean isInsideGameViewport(float x, float y) {
@@ -460,8 +462,8 @@ void updateGameFullscreenViewport() {
 
   gameFullscreenWidth = surfaceWidth;
   gameFullscreenHeight = surfaceHeight;
-  gameFullscreenOffsetX = (surfaceWidth - GAME_WIDTH) / 2.0;
-  gameFullscreenOffsetY = (surfaceHeight - GAME_HEIGHT) / 2.0;
+  gameFullscreenOffsetX = (surfaceWidth - GAME_WINDOWED_WIDTH) / 2.0;
+  gameFullscreenOffsetY = (surfaceHeight - GAME_WINDOWED_HEIGHT) / 2.0;
 }
 
 void drawFullscreenBlackBars() {
@@ -476,7 +478,7 @@ void drawFullscreenBlackBars() {
   noStroke();
   fill(0);
 
-  float gameBottom = gameFullscreenOffsetY + GAME_HEIGHT;
+  float gameBottom = gameFullscreenOffsetY + GAME_WINDOWED_HEIGHT;
   float visibleGameTop = max(0, gameFullscreenOffsetY);
   float visibleGameBottom = min(gameFullscreenHeight, gameBottom);
   if (gameFullscreenOffsetY > 0) {
@@ -498,7 +500,7 @@ void drawFullscreenBlackBars() {
       visibleGameBottom - visibleGameTop
     );
   }
-  float gameRight = gameFullscreenOffsetX + GAME_WIDTH;
+  float gameRight = gameFullscreenOffsetX + GAME_WINDOWED_WIDTH;
   if (gameRight < gameFullscreenWidth && visibleGameBottom > visibleGameTop) {
     rect(
       gameRight,

@@ -1,4 +1,8 @@
 final int GAME_WIDTH = 800;
 final int GAME_HEIGHT = 600;
+final int GAME_WINDOWED_WIDTH = 960;
+final int GAME_WINDOWED_HEIGHT = 720;
+final float GAME_WINDOWED_SCALE =
+  GAME_WINDOWED_WIDTH / (float) GAME_WIDTH;
 final int GAME_APPLE_WIDTH = 560;
 final int GAME_APPLE_HEIGHT = 420;

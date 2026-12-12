@@ -1,4 +1,5 @@
 PImage virusImage;
+PImage virus2Image;
 PImage rottenAppleImage;
 ArrayList<VirusEnemy> virusEnemies = new ArrayList<VirusEnemy>();
 boolean isAppleMinigameStarted = false;
@@ -9,11 +10,15 @@ int appleMinigameHp = 3;
 int appleMinigameStartedAt = 0;
 int appleMinigameLastUpdateAt = 0;
 int appleMinigameNextSpawnAt = 0;
+int appleMinigameNextVirus2SpawnAt = 0;
 int appleMinigameInvulnerableUntil = 0;
 final int APPLE_MINIGAME_BASE_ENEMY_LIMIT = 20;
 final int APPLE_MINIGAME_MAX_ENEMY_LIMIT = 40;
 final int APPLE_MINIGAME_ENEMY_LIMIT_GROWTH_SECONDS = 20;
+final int APPLE_MINIGAME_VIRUS2_START_DELAY_MS = 60000;
 final int APPLE_MINIGAME_HIT_INVULNERABILITY_MS = 1000;
+final float APPLE_MINIGAME_BASE_VIRUS_SPEED = 70;
+final float APPLE_MINIGAME_VIRUS2_SPEED = APPLE_MINIGAME_BASE_VIRUS_SPEED * 1.5;
 final float APPLE_MINIGAME_PLAYER_HITBOX_SCALE = 0.891;
 final float APPLE_MINIGAME_PLAYER_HITBOX_TOP_TRIM_RATIO = 0.10;
 final float APPLE_MINIGAME_VIRUS_HITBOX_SCALE = 0.80;
@@ -23,15 +28,18 @@ final float APPLE_MINIGAME_VIRUS_HITBOX_TOP_TRIM_RATIO = 0.05;
 class VirusEnemy {
   float x;
   float y;
+  boolean isVirus2;
 
-  VirusEnemy(float spawnX, float spawnY) {
+  VirusEnemy(float spawnX, float spawnY, boolean spawnVirus2) {
     x = spawnX;
     y = spawnY;
+    isVirus2 = spawnVirus2;
   }
 }
 
 void loadAppleMinigameAssets() {
   virusImage = loadRequiredImage("apple_minigame/virus.PNG");
+  virus2Image = loadRequiredImage("apple_minigame/virus2.PNG");
   rottenAppleImage = loadRequiredImage("apple_minigame/rotten_apple.PNG");
 }
 
@@ -44,6 +52,7 @@ void resetAppleMinigame() {
   appleMinigameStartedAt = 0;
   appleMinigameLastUpdateAt = 0;
   appleMinigameNextSpawnAt = 0;
+  appleMinigameNextVirus2SpawnAt = 0;
   appleMinigameInvulnerableUntil = 0;
 }
 
@@ -57,6 +66,7 @@ void startAppleMinigame() {
   appleMinigameStartedAt = now;
   appleMinigameLastUpdateAt = now;
   appleMinigameNextSpawnAt = now;
+  appleMinigameNextVirus2SpawnAt = now + APPLE_MINIGAME_VIRUS2_START_DELAY_MS;
   appleMinigameInvulnerableUntil = 0;
 }
 
@@ -71,7 +81,7 @@ void restartAppleMinigame() {
   lastAppleMoveDirectionX = 0;
   lastAppleMoveDirectionY = -1;
   isSecretSwordSwinging = false;
-  isSecretSwordSwingKeyDown = false;
+  secretSwordSwingStartedAt = 0;
   isAppleMoveMode = true;
   isAppleSwordScene = true;
   hasAwakenedSword = true;
@@ -102,20 +112,27 @@ void updateAppleMinigame() {
   );
   int spawnInterval = max(
     500,
-    2200 - (int)(gameTimeSeconds * 5)
+    2200 - (int)(gameTimeSeconds * 10)
   );
-  float virusSpeed = 70 + gameTimeSeconds * 0.15;
   int maxActiveEnemies = min(
     APPLE_MINIGAME_MAX_ENEMY_LIMIT,
     APPLE_MINIGAME_BASE_ENEMY_LIMIT
       + (int)(gameTimeSeconds / APPLE_MINIGAME_ENEMY_LIMIT_GROWTH_SECONDS)
   );
   if (now >= appleMinigameNextSpawnAt) {
-    if (virusEnemies.size() >= maxActiveEnemies) {
-      removeOldestAppleMinigameVirus();
-    }
-    spawnAppleMinigameVirus();
+    spawnAppleMinigameVirus(false, maxActiveEnemies);
     appleMinigameNextSpawnAt = now + spawnInterval;
+  }
+  if (gameTimeSeconds >= APPLE_MINIGAME_VIRUS2_START_DELAY_MS / 1000.0
+    && now >= appleMinigameNextVirus2SpawnAt) {
+    float virus2GameTimeSeconds = gameTimeSeconds
+      - APPLE_MINIGAME_VIRUS2_START_DELAY_MS / 1000.0;
+    int virus2SpawnInterval = max(
+      500,
+      2200 - (int)(virus2GameTimeSeconds * 10)
+    );
+    spawnAppleMinigameVirus(true, maxActiveEnemies);
+    appleMinigameNextVirus2SpawnAt = now + virus2SpawnInterval;
   }
 
   PVector swordPivot = isSecretSwordSwinging
@@ -131,6 +148,9 @@ void updateAppleMinigame() {
     float dy = appleCenterY - virus.y;
     float distance = sqrt(dx * dx + dy * dy);
     if (distance > 0) {
+      float virusSpeed = virus.isVirus2
+        ? APPLE_MINIGAME_VIRUS2_SPEED
+        : APPLE_MINIGAME_BASE_VIRUS_SPEED + gameTimeSeconds * 0.15;
       virus.x += dx / distance * virusSpeed * elapsedSeconds;
       virus.y += dy / distance * virusSpeed * elapsedSeconds;
     }
@@ -162,7 +182,11 @@ void updateAppleMinigame() {
   }
 }
 
-void spawnAppleMinigameVirus() {
+void spawnAppleMinigameVirus(boolean isVirus2, int maxActiveEnemies) {
+  if (virusEnemies.size() >= maxActiveEnemies) {
+    removeOldestAppleMinigameVirus();
+  }
+
   float halfWidth = getAppleSwordSceneHalfWidth();
   float halfHeight = getAppleSwordSceneHalfHeight();
   int edge = (int) random(4);
@@ -182,7 +206,7 @@ void spawnAppleMinigameVirus() {
     spawnX = random(halfWidth, width - halfWidth);
     spawnY = height + halfHeight;
   }
-  virusEnemies.add(new VirusEnemy(spawnX, spawnY));
+  virusEnemies.add(new VirusEnemy(spawnX, spawnY, isVirus2));
 }
 
 void removeOldestAppleMinigameVirus() {
@@ -292,7 +316,13 @@ void drawAppleMinigameViruses() {
   float imageHeight = GAME_APPLE_HEIGHT * SECRET_APPLE_SCALE;
   for (int i = 0; i < virusEnemies.size(); i++) {
     VirusEnemy virus = virusEnemies.get(i);
-    image(virusImage, virus.x, virus.y, imageWidth, imageHeight);
+    image(
+      virus.isVirus2 ? virus2Image : virusImage,
+      virus.x,
+      virus.y,
+      imageWidth,
+      imageHeight
+    );
   }
 }
 

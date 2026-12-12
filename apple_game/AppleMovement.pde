@@ -14,14 +14,13 @@ final float SECRET_APPLE_SCALE = 0.1573;
 final float SECRET_SWORD_SCALE = 0.156;
 final float SECRET_SWORD_VERTICAL_OFFSET = -30;
 final float SECRET_SWORD_HITBOX_SCALE = 0.20592;
-final int SECRET_SWORD_SWING_DURATION_MS = 600;
+final int SECRET_SWORD_SWING_DURATION_MS = 450;
 final float SECRET_SWORD_SWING_ANGLE = radians(190);
 final float SECRET_SWORD_SWING_HITBOX_WIDTH_SCALE = 0.10;
 final float SECRET_SWORD_SWING_HITBOX_HEIGHT_SCALE = 0.55;
 final float SECRET_SWORD_PIVOT_Y_RATIO = 0.25;
 boolean hasAwakenedSword = false;
 boolean isSecretSwordSwinging = false;
-boolean isSecretSwordSwingKeyDown = false;
 int secretSwordSwingStartedAt = 0;
 float secretSwordSwingStartAngle = 0;
 float secretSwordSwingDirectionX = 0;
@@ -158,8 +157,21 @@ void beginSecretSwordSwing() {
   }
 
   secretSwordSwingStartedAt = millis();
-  secretSwordSwingDirectionX = lastAppleMoveDirectionX;
-  secretSwordSwingDirectionY = lastAppleMoveDirectionY;
+  float cursorDirectionX = gameMouseX() - appleCenterX;
+  float cursorDirectionY = gameMouseY() - appleCenterY;
+  float cursorDirectionMagnitude = sqrt(
+    cursorDirectionX * cursorDirectionX
+      + cursorDirectionY * cursorDirectionY
+  );
+  if (gameMouseX() >= 0 && gameMouseX() < width
+    && gameMouseY() >= 0 && gameMouseY() < height
+    && cursorDirectionMagnitude > 0) {
+    secretSwordSwingDirectionX = cursorDirectionX / cursorDirectionMagnitude;
+    secretSwordSwingDirectionY = cursorDirectionY / cursorDirectionMagnitude;
+  } else {
+    secretSwordSwingDirectionX = lastAppleMoveDirectionX;
+    secretSwordSwingDirectionY = lastAppleMoveDirectionY;
+  }
   secretSwordSwingStartAngle = atan2(
     secretSwordSwingDirectionY,
     secretSwordSwingDirectionX
@@ -228,7 +240,6 @@ void resetAppleMoveMode() {
   isMoveRightPressed = false;
   hasAwakenedSword = false;
   isSecretSwordSwinging = false;
-  isSecretSwordSwingKeyDown = false;
   secretSwordSwingStartedAt = 0;
   secretSwordSwingStartAngle = 0;
   secretSwordSwingDirectionX = 0;
@@ -371,7 +382,7 @@ void drawSecretSwordSwingControls() {
   rect(keyX, keyY, keyWidth, keyHeight, 7);
   fill(35);
   textSize(16);
-  text("SPACE", keyX, keyY);
+  text("左クリック", keyX, keyY);
   popStyle();
 }
 

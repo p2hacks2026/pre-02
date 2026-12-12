@@ -63,7 +63,7 @@ void openPauseMenu() {
 
 void drawPauseMenu() {
   if (isPauseVolumeDragging && mousePressed) {
-    updatePauseVolumeFromMouse(mouseX);
+    updatePauseVolumeFromMouse(gameMouseX());
   }
 
   pushStyle();
@@ -89,6 +89,7 @@ void drawPauseMenu() {
     drawPauseAchievementsPlaceholder(panelLeft, panelTop);
   } else {
     drawPauseVolumeSection(panelLeft, panelTop);
+    drawPauseFullscreenToggle(panelLeft, panelTop);
     drawPauseTitleButton(panelLeft, panelTop);
     drawPauseAchievementsItem(panelLeft, panelTop);
   }
@@ -147,6 +148,43 @@ void drawPauseVolumeSection(float panelLeft, float panelTop) {
   strokeWeight(1.5);
   fill(255);
   ellipse(knobX, PAUSE_VOLUME_Y, 24, 24);
+  popStyle();
+}
+
+void drawPauseFullscreenToggle(float panelLeft, float panelTop) {
+  float buttonX = panelLeft + 58;
+  float buttonY = panelTop + 167;
+  float buttonWidth = PAUSE_PANEL_WIDTH - 116;
+  float switchWidth = 42;
+  float switchHeight = 22;
+  float switchX = buttonX + buttonWidth - switchWidth - 14;
+  float switchY = buttonY + 6;
+
+  pushStyle();
+  rectMode(CORNER);
+  fill(255);
+  stroke(205);
+  strokeWeight(1);
+  rect(buttonX, buttonY, buttonWidth, 34, 8);
+
+  fill(55);
+  textAlign(LEFT, CENTER);
+  textSize(16);
+  text("全画面表示", buttonX + 16, buttonY + 17);
+  textAlign(RIGHT, CENTER);
+  fill(110);
+  text(isGameFullscreen ? "オン" : "ウィンドウ", switchX - 10, buttonY + 17);
+
+  noStroke();
+  fill(isGameFullscreen ? color(170, 83, 75) : color(190));
+  rect(switchX, switchY, switchWidth, switchHeight, switchHeight / 2);
+  fill(255);
+  ellipse(
+    isGameFullscreen ? switchX + switchWidth - 11 : switchX + 11,
+    switchY + switchHeight / 2,
+    16,
+    16
+  );
   popStyle();
 }
 
@@ -229,6 +267,16 @@ void handlePauseMenuMousePressed(float pointX, float pointY) {
       && pointY <= backY + 56) {
       isPauseAchievementsOpen = false;
     }
+    return;
+  }
+
+  float fullscreenToggleX = panelLeft + 58;
+  float fullscreenToggleY = panelTop + 167;
+  if (pointX >= fullscreenToggleX
+    && pointX <= fullscreenToggleX + PAUSE_PANEL_WIDTH - 116
+    && pointY >= fullscreenToggleY
+    && pointY <= fullscreenToggleY + 34) {
+    toggleGameFullscreen();
     return;
   }
 
@@ -320,16 +368,12 @@ void clearPauseInputState() {
   setAppleMoveKeyState('A', false);
   setAppleMoveKeyState('S', false);
   setAppleMoveKeyState('D', false);
-  isSecretSwordSwingKeyDown = false;
 }
 
 void handlePauseMenuKeyReleased() {
   setGameKeyState(keyEvent.getKeyCode(), false);
   if (isAppleMoveMode) {
     setAppleMoveKeyState(key, false);
-  }
-  if (keyEvent.getKeyCode() == java.awt.event.KeyEvent.VK_SPACE) {
-    isSecretSwordSwingKeyDown = false;
   }
 }
 

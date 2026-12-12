@@ -30,6 +30,11 @@ boolean handleAppleBreakMousePressed(float pressX, float pressY) {
   }
 
   appleBreakClickCount++;
+  if (appleBreakClickCount >= 30) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/mouse/click.png"
+    );
+  }
   appleBreakStage = min(appleBreakClickCount / 10, 3);
   if (appleBreakStage < 3) {
     appleBreakSound.play();

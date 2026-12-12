@@ -122,6 +122,9 @@ void updateAppleMoveMode() {
 
   if (isAppleSwordScene && !hasAwakenedSword && isAppleOverSecretSwordHitbox()) {
     hasAwakenedSword = true;
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/keyboard/m_mini.png"
+    );
   }
 
   if (isSecretSwordSwinging

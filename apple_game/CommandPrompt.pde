@@ -79,6 +79,9 @@ void submitCommandPrompt() {
 
   String requestedCommand = commandPromptInput.substring(1);
   if (requestedCommand.equalsIgnoreCase("P2HACKS")) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/command/P2HACKS.png"
+    );
     resetGameState();
     showP2HacksThanksScreen();
     return;
@@ -86,6 +89,9 @@ void submitCommandPrompt() {
 
   for (int i = 0; i < commandAppleColorNames.length; i++) {
     if (requestedCommand.equals(commandAppleColorNames[i])) {
+      unlockAppleCatalogEntryByScreenshotPath(
+        "screenshots/command/" + commandAppleColorNames[i] + ".png"
+      );
       resetAppleBreakReaction();
       resetGameState();
       appleColorImage = commandAppleColorImages[i];
@@ -95,6 +101,7 @@ void submitCommandPrompt() {
   }
 
   if (requestedCommand.equals("real")) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/command/real.png");
     resetAppleBreakReaction();
     resetGameState();
     appleColorImage = realAppleImage;
@@ -103,6 +110,7 @@ void submitCommandPrompt() {
   }
 
   if (requestedCommand.equals("sad")) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/command/sad.png");
     resetAppleBreakReaction();
     resetGameState();
     appleColorImage = sadAppleImage;
@@ -111,6 +119,7 @@ void submitCommandPrompt() {
   }
 
   if (requestedCommand.equals("party")) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/command/party.png");
     resetAppleBreakReaction();
     resetGameState();
     startPartyMode();
@@ -119,6 +128,7 @@ void submitCommandPrompt() {
   }
 
   if (requestedCommand.equalsIgnoreCase("3D")) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/3D.png");
     resetAppleBreakReaction();
     resetGameState();
     startThreeDAppleMode();
@@ -126,6 +136,9 @@ void submitCommandPrompt() {
   }
 
   if (commandPromptInput.equals("/explosion")) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/command/explosion.png"
+    );
     resetAppleBreakReaction();
     resetGameState();
     commandMessage = "";

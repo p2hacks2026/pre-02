@@ -24,6 +24,11 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     maxScrollOffset
   );
 
+  textAlign(LEFT, CENTER);
+  textSize(12);
+  fill(125);
+  text("条件を満たすとカードが解放されます", panelLeft + 42, panelTop + 72);
+
   rectMode(CORNER);
   noStroke();
   fill(238);
@@ -68,7 +73,7 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     strokeWeight(1);
     rect(cardX, cardY, cardWidth, APPLE_CATALOG_CARD_HEIGHT, 8);
 
-    if (entry.screenshot == null) {
+    if (!entry.unlocked) {
       textAlign(CENTER, CENTER);
       noStroke();
       fill(120);
@@ -92,11 +97,24 @@ void drawAppleCatalogScreen(float panelLeft, float panelTop) {
     textAlign(LEFT, CENTER);
     noStroke();
     fill(55);
-    textSize(18);
-    text(entry.name, cardX + 126, cardY + 30);
+    textAlign(LEFT, TOP);
+    textSize(16);
+    text(
+      entry.unlocked ? entry.name : "？？？",
+      cardX + 126,
+      cardY + 12,
+      cardWidth - 142,
+      24
+    );
     fill(105);
-    textSize(15);
-    text(entry.message, cardX + 126, cardY + 66);
+    textSize(12);
+    text(
+      entry.unlocked ? entry.message : "？？？？？？？？？？",
+      cardX + 126,
+      cardY + 39,
+      cardWidth - 142,
+      42
+    );
   }
   popStyle();
 }

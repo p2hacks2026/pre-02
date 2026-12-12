@@ -109,6 +109,16 @@ void updateAppleMinigame() {
 
   float gameTimeSeconds = (now - appleMinigameStartedAt) / 1000.0;
   appleMinigameScore = (int) gameTimeSeconds;
+  if (gameTimeSeconds >= 90) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/keyboard/m_1m30s.png"
+    );
+  }
+  if (gameTimeSeconds >= 120) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/keyboard/m_2m.png"
+    );
+  }
   appleMinigameHighScore = max(
     appleMinigameHighScore,
     appleMinigameScore

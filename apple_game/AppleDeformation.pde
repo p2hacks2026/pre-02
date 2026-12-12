@@ -243,6 +243,11 @@ boolean finishAppleDeformationMouse(float cursorX, float cursorY) {
     return true;
   }
 
+  if (isAppleDeformationCandidate && isAppleDeformationDragging) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/mouse/drag.png"
+    );
+  }
   isAppleDeformationCandidate = false;
   isAppleDeformationDragging = false;
   if (activeAppleDeformationField != null) {

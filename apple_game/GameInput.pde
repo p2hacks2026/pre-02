@@ -91,8 +91,13 @@ void handleGameKeyPressed() {
     return;
   }
 
+  if (isAppleInInitialState()) {
+    unlockAppleCatalogInitialKey(key);
+  }
+
   if ((key == '/' || pressedKeyCode == java.awt.event.KeyEvent.VK_SLASH)
     && isAppleInInitialState()) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/keyboard/slash.png");
     startCommandPrompt();
     return;
   }
@@ -165,7 +170,14 @@ void handleGameKeyPressed() {
   }
 
   if (pressedKey == 'Q') {
+    boolean wasNormalQuarterApple =
+      appleIsQuarter && !appleQuarterReverseVisible;
     handleQuarterAppleKeyPressed();
+    if (wasNormalQuarterApple && appleQuarterReverseVisible) {
+      unlockAppleCatalogEntryByScreenshotPath(
+        "screenshots/keyboard/q_reverse.png"
+      );
+    }
     return;
   }
 
@@ -202,6 +214,7 @@ void handleGameKeyTyped() {
   if (screenState == GAME_SCREEN
     && key == '/'
     && isAppleInInitialState()) {
+    unlockAppleCatalogEntryByScreenshotPath("screenshots/keyboard/slash.png");
     startCommandPrompt();
     suppressNextCommandSlashTyped = false;
     return;

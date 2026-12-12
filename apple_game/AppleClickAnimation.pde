@@ -89,6 +89,9 @@ void updateAppleClickAnimation() {
   if (appleBearSequenceFrame >= 0) {
     appleBearSequenceFrame++;
     if (appleBearSequenceFrame > APPLE_BEAR_SEQUENCE_LAST_FRAME) {
+      unlockAppleCatalogEntryByScreenshotPath(
+        "screenshots/mouse/leaf.png"
+      );
       resetAppleBreakReaction();
       resetGameState();
       return;

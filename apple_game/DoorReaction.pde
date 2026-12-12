@@ -30,6 +30,9 @@ void loadDoorReactionAssets() {
 }
 
 void startDoorReaction() {
+  unlockAppleCatalogEntryByScreenshotPath(
+    "screenshots/keyboard/o.png"
+  );
   doorReactionStage = DOOR_REACTION_OPENING;
   doorReactionFrameIndex = 0;
   lastDoorReactionFrameTime = millis();
@@ -55,6 +58,11 @@ void handleDoorReactionKeyPressed() {
 }
 
 void advanceDoorReaction() {
+  if (doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK) {
+    unlockAppleCatalogEntryByScreenshotPath(
+      "screenshots/keyboard/o_worm.png"
+    );
+  }
   doorReactionStage = doorReactionStage == DOOR_REACTION_WAITING_FOR_CLICK
     ? DOOR_REACTION_BUG_OPENING
     : DOOR_REACTION_REOPENING;

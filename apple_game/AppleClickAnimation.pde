@@ -1,15 +1,38 @@
 PImage[] appleClickLeafFrames = new PImage[10];
+PImage[] appleClickDropFrames = new PImage[23];
+PImage[] appleClickSproutFrames = new PImage[7];
+PImage[] appleClickGrowFrames = new PImage[19];
+PImage[] appleClickBearFrames = new PImage[12];
+PImage appleMagnifierCursorImage;
 int appleClickAnimationFrame = -1;
 int appleLeafSequenceFrame = -1;
+int appleDropSequenceFrame = -1;
+int appleSproutSequenceFrame = -1;
+int appleGrowSequenceFrame = -1;
+int appleBearSequenceFrame = -1;
+boolean isAppleMagnifierCursorActive = false;
 
 final float APPLE_CLICK_ZOOM_PIVOT_OFFSET_X = 40;
 final float APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y = -130;
 final float APPLE_CLICK_TARGET_SIZE = 50;
+final float APPLE_MAGNIFIER_CURSOR_SIZE = 64;
 final int APPLE_CLICK_ANIMATION_FRAMES = 15;
 final int APPLE_CLICK_LEAF_FRAME = 16;
 final int APPLE_CLICK_SEQUENCE_FRAME_DURATION = 8;
+final int APPLE_DROP_SEQUENCE_FRAME_DURATION = 5;
+final int APPLE_SPROUT_SEQUENCE_FRAME_DURATION = 5;
+final int APPLE_GROW_SEQUENCE_FRAME_DURATION = 5;
+final int APPLE_BEAR_SEQUENCE_FRAME_DURATION = 5;
 final int APPLE_CLICK_SEQUENCE_LAST_FRAME =
   appleClickLeafFrames.length * APPLE_CLICK_SEQUENCE_FRAME_DURATION;
+final int APPLE_DROP_SEQUENCE_LAST_FRAME =
+  appleClickDropFrames.length * APPLE_DROP_SEQUENCE_FRAME_DURATION;
+final int APPLE_SPROUT_SEQUENCE_LAST_FRAME =
+  appleClickSproutFrames.length * APPLE_SPROUT_SEQUENCE_FRAME_DURATION;
+final int APPLE_GROW_SEQUENCE_LAST_FRAME =
+  appleClickGrowFrames.length * APPLE_GROW_SEQUENCE_FRAME_DURATION;
+final int APPLE_BEAR_SEQUENCE_LAST_FRAME =
+  appleClickBearFrames.length * APPLE_BEAR_SEQUENCE_FRAME_DURATION;
 
 void loadAppleClickAnimationAssets() {
   for (int i = 0; i < appleClickLeafFrames.length; i++) {
@@ -17,6 +40,29 @@ void loadAppleClickAnimationAssets() {
       "click_annimation/leaf" + (i + 1) + ".PNG"
     );
   }
+  for (int i = 0; i < appleClickDropFrames.length; i++) {
+    appleClickDropFrames[i] = loadRequiredImage(
+      "click_annimation/drop" + (i + 1) + ".PNG"
+    );
+  }
+  for (int i = 0; i < appleClickSproutFrames.length; i++) {
+    appleClickSproutFrames[i] = loadRequiredImage(
+      "click_annimation/sprout" + (i + 1) + ".PNG"
+    );
+  }
+  for (int i = 0; i < appleClickGrowFrames.length; i++) {
+    appleClickGrowFrames[i] = loadRequiredImage(
+      "click_annimation/grow" + (i + 1) + ".PNG"
+    );
+  }
+  for (int i = 0; i < appleClickBearFrames.length; i++) {
+    appleClickBearFrames[i] = loadRequiredImage(
+      "click_annimation/bear" + (i + 1) + ".PNG"
+    );
+  }
+  appleMagnifierCursorImage = loadRequiredImage(
+    "click_annimation/magnifier.PNG"
+  );
 }
 
 void updateAppleClickAnimation() {
@@ -28,6 +74,26 @@ void updateAppleClickAnimation() {
     && appleLeafSequenceFrame < APPLE_CLICK_SEQUENCE_LAST_FRAME) {
     appleLeafSequenceFrame++;
   }
+  if (appleDropSequenceFrame >= 0
+    && appleDropSequenceFrame < APPLE_DROP_SEQUENCE_LAST_FRAME) {
+    appleDropSequenceFrame++;
+  }
+  if (appleSproutSequenceFrame >= 0
+    && appleSproutSequenceFrame < APPLE_SPROUT_SEQUENCE_LAST_FRAME) {
+    appleSproutSequenceFrame++;
+  }
+  if (appleGrowSequenceFrame >= 0
+    && appleGrowSequenceFrame < APPLE_GROW_SEQUENCE_LAST_FRAME) {
+    appleGrowSequenceFrame++;
+  }
+  if (appleBearSequenceFrame >= 0) {
+    appleBearSequenceFrame++;
+    if (appleBearSequenceFrame > APPLE_BEAR_SEQUENCE_LAST_FRAME) {
+      resetAppleBreakReaction();
+      resetGameState();
+      return;
+    }
+  }
 }
 
 boolean isAppleClickAnimationPlaying() {
@@ -36,9 +102,20 @@ boolean isAppleClickAnimationPlaying() {
 
 boolean handleAppleClickAnimationMousePressed() {
   if (appleClickAnimationFrame >= 0) {
-    if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
-      && appleLeafSequenceFrame < 0) {
-      appleLeafSequenceFrame = 0;
+    if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME) {
+      if (isAppleClickGrow19Displayed()) {
+        appleBearSequenceFrame = 0;
+      } else if (isAppleClickLeaf10Displayed()
+        && isMouseOverAppleClickLeaf10Target()) {
+        appleDropSequenceFrame = 0;
+      } else if (isAppleClickDrop23Displayed()
+        && isMouseOverAppleClickDrop23Target()) {
+        appleSproutSequenceFrame = 0;
+      } else if (isMouseOverAppleClickSprout7Target()) {
+        appleGrowSequenceFrame = 0;
+      } else if (appleLeafSequenceFrame < 0) {
+        appleLeafSequenceFrame = 0;
+      }
     }
     return true;
   }
@@ -47,12 +124,7 @@ boolean handleAppleClickAnimationMousePressed() {
     return false;
   }
 
-  float targetCenterX = width / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_X;
-  float targetCenterY = height / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y;
-  if (mouseX < targetCenterX - APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseX > targetCenterX + APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseY < targetCenterY - APPLE_CLICK_TARGET_SIZE / 2.0
-    || mouseY > targetCenterY + APPLE_CLICK_TARGET_SIZE / 2.0) {
+  if (!isMouseOverAppleClickTarget()) {
     return false;
   }
 
@@ -72,11 +144,38 @@ void drawAppleClickAnimation() {
   pushStyle();
   imageMode(CENTER);
   if (appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME) {
-    int leafIndex = appleLeafSequenceFrame <= 0
-      ? 0
-      : (appleLeafSequenceFrame - 1) / APPLE_CLICK_SEQUENCE_FRAME_DURATION;
-    leafIndex = min(leafIndex, appleClickLeafFrames.length - 1);
-    image(appleClickLeafFrames[leafIndex], width / 2.0, height / 2.0);
+    if (appleBearSequenceFrame >= 0) {
+      int bearIndex = appleBearSequenceFrame <= 0
+        ? 0
+        : (appleBearSequenceFrame - 1) / APPLE_BEAR_SEQUENCE_FRAME_DURATION;
+      bearIndex = min(bearIndex, appleClickBearFrames.length - 1);
+      image(appleClickBearFrames[bearIndex], width / 2.0, height / 2.0);
+    } else if (appleGrowSequenceFrame >= 0) {
+      int growIndex = appleGrowSequenceFrame <= 0
+        ? 0
+        : (appleGrowSequenceFrame - 1) / APPLE_GROW_SEQUENCE_FRAME_DURATION;
+      growIndex = min(growIndex, appleClickGrowFrames.length - 1);
+      image(appleClickGrowFrames[growIndex], width / 2.0, height / 2.0);
+    } else if (appleSproutSequenceFrame >= 0) {
+      int sproutIndex = appleSproutSequenceFrame <= 0
+        ? 0
+        : (appleSproutSequenceFrame - 1)
+          / APPLE_SPROUT_SEQUENCE_FRAME_DURATION;
+      sproutIndex = min(sproutIndex, appleClickSproutFrames.length - 1);
+      image(appleClickSproutFrames[sproutIndex], width / 2.0, height / 2.0);
+    } else if (appleDropSequenceFrame >= 0) {
+      int dropIndex = (appleDropSequenceFrame - 1)
+        / APPLE_DROP_SEQUENCE_FRAME_DURATION;
+      dropIndex = min(dropIndex, appleClickDropFrames.length - 1);
+      float dropCenterX = width / 2.0 + (dropIndex >= 12 ? 0 : -80);
+      image(appleClickDropFrames[dropIndex], dropCenterX, height / 2.0);
+    } else {
+      int leafIndex = appleLeafSequenceFrame <= 0
+        ? 0
+        : (appleLeafSequenceFrame - 1) / APPLE_CLICK_SEQUENCE_FRAME_DURATION;
+      leafIndex = min(leafIndex, appleClickLeafFrames.length - 1);
+      image(appleClickLeafFrames[leafIndex], width / 2.0 - 80, height / 2.0);
+    }
   } else if (appleClickAnimationFrame >= 0) {
     float progress = appleClickAnimationFrame
       / (float)APPLE_CLICK_ANIMATION_FRAMES;
@@ -103,8 +202,132 @@ void drawAppleClickAnimation() {
   popStyle();
 }
 
+void drawAppleMagnifierCursor() {
+  if (isAppleCuttingMode) {
+    isAppleMagnifierCursorActive = false;
+    return;
+  }
+
+  boolean shouldShowMagnifier = screenState == GAME_SCREEN
+    && !isCommandPromptOpen
+    && ((isAppleClickTargetAvailable() && isMouseOverAppleClickTarget())
+      || isMouseOverAppleClickLeaf10Target()
+      || isMouseOverAppleClickDrop23Target()
+      || isMouseOverAppleClickSprout7Target());
+  if (shouldShowMagnifier != isAppleMagnifierCursorActive) {
+    if (shouldShowMagnifier) {
+      noCursor();
+    } else {
+      cursor(ARROW);
+    }
+    isAppleMagnifierCursorActive = shouldShowMagnifier;
+  }
+
+  if (shouldShowMagnifier) {
+    pushStyle();
+    imageMode(CORNER);
+    image(
+      appleMagnifierCursorImage,
+      mouseX - 20,
+      mouseY - 20,
+      APPLE_MAGNIFIER_CURSOR_SIZE,
+      APPLE_MAGNIFIER_CURSOR_SIZE
+    );
+    popStyle();
+  }
+}
+
+boolean isMouseOverAppleClickTarget() {
+  return isMouseWithinCenteredRectangle(
+    width / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_X,
+    height / 2.0 + APPLE_CLICK_ZOOM_PIVOT_OFFSET_Y,
+    APPLE_CLICK_TARGET_SIZE,
+    APPLE_CLICK_TARGET_SIZE
+  );
+}
+
+boolean isAppleClickTargetAvailable() {
+  return appleClickAnimationFrame < 0
+    && appleBreakStage == 0
+    && (isAppleInInitialState() || appleBreakClickCount > 0);
+}
+
+boolean isMouseOverAppleClickLeaf10Target() {
+  return isAppleClickLeaf10Displayed()
+    && isMouseWithinCenteredRectangle(
+      width / 2.0,
+      height / 2.0 + 220,
+      60,
+      120
+    );
+}
+
+boolean isMouseOverAppleClickDrop23Target() {
+  return isAppleClickDrop23Displayed()
+    && isMouseWithinCenteredRectangle(
+      width / 2.0 + 20,
+      height / 2.0 + 220,
+      120,
+      60
+    );
+}
+
+boolean isMouseOverAppleClickSprout7Target() {
+  return isAppleClickSprout7Displayed()
+    && isMouseWithinCenteredRectangle(
+      width / 2.0 + 20,
+      height / 2.0 + 145,
+      150,
+      60
+    );
+}
+
+boolean isAppleClickLeaf10Displayed() {
+  return appleDropSequenceFrame < 0
+    && appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
+    && appleLeafSequenceFrame
+      >= APPLE_CLICK_SEQUENCE_LAST_FRAME - APPLE_CLICK_SEQUENCE_FRAME_DURATION + 1;
+}
+
+boolean isAppleClickDrop23Displayed() {
+  return appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
+    && appleSproutSequenceFrame < 0
+    && appleDropSequenceFrame
+      >= APPLE_DROP_SEQUENCE_LAST_FRAME - APPLE_DROP_SEQUENCE_FRAME_DURATION + 1;
+}
+
+boolean isAppleClickSprout7Displayed() {
+  return appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
+    && appleGrowSequenceFrame < 0
+    && appleSproutSequenceFrame
+      >= APPLE_SPROUT_SEQUENCE_LAST_FRAME
+        - APPLE_SPROUT_SEQUENCE_FRAME_DURATION + 1;
+}
+
+boolean isAppleClickGrow19Displayed() {
+  return appleClickAnimationFrame >= APPLE_CLICK_LEAF_FRAME
+    && appleBearSequenceFrame < 0
+    && appleGrowSequenceFrame
+      >= APPLE_GROW_SEQUENCE_LAST_FRAME
+        - APPLE_GROW_SEQUENCE_FRAME_DURATION + 1;
+}
+
+boolean isMouseWithinCenteredRectangle(
+  float centerX,
+  float centerY,
+  float rectWidth,
+  float rectHeight
+) {
+  return abs(mouseX - centerX) <= rectWidth / 2.0
+    && abs(mouseY - centerY) <= rectHeight / 2.0;
+}
+
 void resetAppleClickAnimation() {
   appleClickAnimationFrame = -1;
   appleLeafSequenceFrame = -1;
+  appleDropSequenceFrame = -1;
+  appleSproutSequenceFrame = -1;
+  appleGrowSequenceFrame = -1;
+  appleBearSequenceFrame = -1;
   isGameInputLocked = false;
 }

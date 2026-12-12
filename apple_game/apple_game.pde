@@ -25,6 +25,7 @@ void draw() {
   } else if (screenState == GAME_SCREEN) {
     drawGameScreen();
   }
+  drawAppleMagnifierCursor();
 }
 
 void mousePressed() {
